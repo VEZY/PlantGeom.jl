@@ -1,45 +1,51 @@
-// Mirror _compound_points using the vertex bindings authored in Julia.
-// The parent frame transports each petiolule and its blade together.
+// Mirror PlantGeom's parent-first axis frames. Children inherit both the
+// position and orientation at their exact attachment on the posed parent.
 (() => {
   "use strict";
-  const {sin, cos, hypot, atan2, PI} = Math;
-  const rad = PI / 180;
-  function section(s, bend, twist, w, h) {
-    const half = bend / 2;
-    const r = s * (half ? sin(half) / half : 1);
-    const normal = w * sin(twist) + h * cos(twist);
-    return [r * cos(half) + normal * sin(bend), w * cos(twist) - h * sin(twist),
-            -r * sin(half) + normal * cos(bend)];
+  const {sin, cos, hypot, atan2, PI} = Math, rad = PI / 180;
+  const perAxis = (value, id) => Array.isArray(value) ? value[Math.abs(id) - 1] : value;
+
+  // Frame columns are tangent, transverse and upper directions.
+  function turn(x, y, angle) {
+    const s = sin(angle), c = cos(angle);
+    return [x.map((a,i)=>c*a+s*y[i]), y.map((b,i)=>c*b-s*x[i])];
   }
+  function section(axis, t) {
+    const angle = axis.bend * t, half = angle / 2;
+    const distance = axis.length * t * (half ? sin(half) / half : 1);
+    const base = axis.base.map((a,i)=>a + distance*(cos(half)*axis.x[i]-sin(half)*axis.z[i]));
+    const [x, normal] = turn(axis.x, axis.z, -angle);
+    const [y, z] = turn(axis.y, normal, axis.twist * t);
+    return {base, x, y, z};
+  }
+
   window.compoundPose = (name, options, {bindings, faces}) => {
-    const pinnate = name === "pinnate";
-    const {length=1, width=length * (pinnate ? .62 : 1.05), bend=0, twist=0,
-           leaflet_bend=0, leaflet_twist=0} = options;
-    const carrier = length * (pinnate ? .72 : .40);
-    const points = [], wind = [], paths = new Map();
-    const perLeaf=(value,id)=>Array.isArray(value)?value[id-1]:value;
-    function at(u,v,id,dx,dy,w,h) {
-      const angle = rad * bend * u;
-      let a = 0, b = width * w, c = length * h;
-      if (id) {
-        const x = length * dx, y = width * dy, azimuth = atan2(y, x);
-        const [l, m, n] = section(hypot(x,y) * v, rad * perLeaf(leaflet_bend,id) * v,
-                                  rad * perLeaf(leaflet_twist,id) * v, b, c);
-        a = l * cos(azimuth) - m * sin(azimuth);
-        b = l * sin(azimuth) + m * cos(azimuth);
-        c = n;
+    const ratio = name === "pinnate" ? .62 : name === "bipinnate" ? .68 : 1.05;
+    const {length=1, width=length*ratio, bend=0, twist=0, branch_bend=0,
+           branch_twist=0, leaflet_bend=0, leaflet_twist=0} = options;
+    const axes = [], points = [], skeleton = [];
+    for (const spec of bindings.axes) {
+      const {id, parent, u, dx, dy} = spec;
+      let pose, b = bend, r = twist;
+      if (id === 0) {
+        pose = {base:[0,0,0], x:[1,0,0], y:[0,1,0], z:[0,0,1]};
+      } else {
+        pose = section(axes[parent], u);
+        [pose.x,pose.y] = turn(pose.x,pose.y,atan2(width*dy,length*dx));
+        b = perAxis(id < 0 ? branch_bend : leaflet_bend,id);
+        r = perAxis(id < 0 ? branch_twist : leaflet_twist,id);
       }
-      const [x, y, z] = section(carrier * u, angle, rad * twist * u, b, c);
-      return [x + a * cos(angle), y, z - a * sin(angle)];
+      axes.push({...spec,...pose,length:hypot(length*dx,width*dy),bend:b*rad,twist:r*rad});
+      skeleton.push(new Map());
     }
-    for (const [u, v, id, dx, dy, w, h] of bindings) {
-      points.push(...at(u,v,id,dx,dy,w,h));
-      wind.push(u, v, id);
-      if(!paths.has(id)) paths.set(id,new Map());
-      const path=paths.get(id), station=id ? v : u;
-      if(!path.has(station)) path.set(station,at(u,v,id,dx,dy,0,0));
+    const {vertices} = bindings;
+    for (const [index,t,w,h] of vertices) {
+      const path = skeleton[index];
+      if (!path.has(t)) path.set(t,section(axes[index],t));
+      const {base,y,z} = path.get(t);
+      for (let i=0;i<3;i++) points.push(base[i]+width*w*y[i]+length*h*z[i]);
     }
-    const skeleton=Array.from(paths.values(),path=>Array.from(path.values()));
-    return {points, faces, wind, skeleton};
+    return {points,faces,axes,vertices,
+            skeleton:skeleton.map(path=>Array.from(path.values(),s=>s.base))};
   };
 })();

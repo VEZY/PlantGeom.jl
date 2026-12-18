@@ -58,6 +58,7 @@ button:disabled {opacity:.5; cursor:default}
 .filters select {display:block; width:100%; margin-top:4px; font-size:13px; font-weight:400; text-overflow:ellipsis}
 .summary,.stage-caption,.mesh-pages {justify-content:space-between}
 .summary {margin:13px 0; font-size:13px; color:var(--subtle)}
+.links {display:flex; flex-wrap:wrap; gap:4px 16px}
 output,.mesh-pages {font-variant-numeric:tabular-nums}
 .mesh-detail {
   display:grid; grid-template-columns:1.16fr 1fr; background:var(--paper);
@@ -73,6 +74,7 @@ output,.mesh-pages {font-variant-numeric:tabular-nums}
   display:block; cursor:grab; touch-action:none; outline-offset:-4px;
 }
 .mesh-stage canvas:active {cursor:grabbing}
+.branched .mesh-stage canvas {height:clamp(300px,42vw,452px)}
 .mesh-stage canvas {grid-area:2/1}
 .mesh-stage [data-gpu] {pointer-events:none}
 .stage-caption {grid-area:1/1}
@@ -107,7 +109,8 @@ output,.mesh-pages {font-variant-numeric:tabular-nums}
 [data-record] {margin-top:7px}
 [data-record] div {max-height:105px; overflow:auto; margin:5px 0; border-left:2px solid var(--line); padding-left:9px}
 [data-record] div:empty {display:none}
-[data-snippet] {display:block; margin:14px 0 10px; white-space:pre-wrap}
+[data-snippet] {display:block; margin:14px 0 10px; white-space:pre-wrap; max-height:8em; overflow:auto}
+[data-license] {display:block; margin-top:10px; color:var(--subtle); font-size:12px}
 [data-copy] {background:#176548; color:white; border-color:#176548}
 [data-copy]:not(:disabled):hover {background:#104732}
 .mesh-pages {margin-top:18px; font-size:13px}
@@ -131,6 +134,12 @@ output,.mesh-pages {font-variant-numeric:tabular-nums}
 @media (max-width:635px) {
   .mesh-detail {grid-template-columns:1fr}
   .mesh-stage canvas {height:211px}
+  /* Keep the moving leaf and all five sliders together on narrow screens. */
+  .branched .mesh-stage canvas {height:clamp(220px,min(68vw,38svh),320px)}
+  .branched .mesh-info {display:flex; flex-direction:column}
+  .branched [data-origin], .branched [data-title] {order:-2}
+  .branched .pose {order:-1; margin:4px 0 8px; padding-top:0; border-top:0}
+  .branched .sliders {row-gap:4px}
   .mesh-info {padding:4px 17px 18px}
   .mesh-results {grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px}
   .mesh-pages button {font-size:12px; padding:9px 6px}

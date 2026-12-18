@@ -34,7 +34,10 @@
   </div>
   <div class="summary">
     <output aria-live="polite">Loading catalogue…</output>
-    <a data-open target="_blank" rel="noopener" hidden>Open full gallery ↗</a>
+    <div class="links">
+      <a data-example href="?mesh=bipinnate" hidden>Try a bipinnate leaf</a>
+      <a data-open target="_blank" rel="noopener" hidden>Open full gallery ↗</a>
+    </div>
   </div>
   <noscript>Enable JavaScript to inspect the shapes.</noscript>
   <p data-message role="status" hidden></p>
@@ -78,6 +81,7 @@
         <button data-copy>Copy Julia</button>
         <button data-export disabled>Save OBJ</button>
       </div>
+      <small data-license></small>
     </div>
   </section>
 
@@ -97,9 +101,9 @@
       <dt>Mechanical</dt>
       <dd>A deformation model can act on a defined reference state. Check its assumptions and parameters before predicting a response to load.</dd>
       <dt>Compound leaves</dt>
-      <dd>Bend the rachis or petiole, then adjust the leaflets in their own frames. Lobes share a single continuous blade.</dd>
+      <dd>Bend the main support to move the whole leaf. On a bipinnate leaf, bending one pinna carries its leaflets with it. Choose a leaflet under Edit to adjust just its midrib. With Skeleton on, you can also click a line to select it.</dd>
       <dt>Wind</dt>
-      <dd>WebGL 2 animates the preview only. Copy Julia and Save OBJ keep the selected static pose. Wireframe and XYZ axes return to that pose.</dd>
+      <dd>WebGL 2 animates the preview only. Copy Julia and Save OBJ keep the selected static pose. Wireframe, XYZ axes and Skeleton return to that pose.</dd>
       <dt>Evidence</dt>
       <dd>A model link records a declared use. Inferred labels are suggestions. An unknown reference state leaves the role of gravity in the drawing unresolved.</dd>
       <dt>Coordinates</dt>
