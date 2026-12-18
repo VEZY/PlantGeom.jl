@@ -33,38 +33,9 @@ using CairoMakie
 
 CairoMakie.activate!()
 
-stem_ref = RefMesh(
-    "stem",
-    GeometryBasics.mesh(
-        GeometryBasics.Cylinder(
-            Point(0.0, 0.0, 0.0),
-            Point(1.0, 0.0, 0.0),
-            0.5,
-        ),
-    ),
-    RGB(0.50, 0.38, 0.26),
-)
-
-leaf_ref = lamina_refmesh(
-    "leaf";
-    length=1.0,
-    max_width=1.0,
-    n_long=36,
-    n_half=7,
-    material=RGB(0.19, 0.61, 0.29),
-)
-
 prototypes = Dict(
-    :Internode => RefMeshPrototype(stem_ref),
-    :Leaf => PointMapPrototype(
-        leaf_ref;
-        defaults=(base_angle_deg=44.0, bend=0.25, tip_drop=0.06),
-        intrinsic_shape=params -> LaminaMidribMap(
-            base_angle_deg=params.base_angle_deg,
-            bend=params.bend,
-            tip_drop=params.tip_drop,
-        ),
-    ),
+    :Internode => organ_prototype(:internode),
+    :Leaf => organ_prototype(:cereal; bend=30),
 )
 ```
 
@@ -116,7 +87,7 @@ plant = let
             phyllotaxy=isodd(rank) ? 0.0 : 180.0,
             y_insertion_angle=54.0,
             prototype=:Leaf,
-            prototype_overrides=(bend=0.10 + 0.06 * rank, tip_drop=0.02 * rank),
+            prototype_overrides=(bend=10 + 4 * rank,),
         )
     end
 

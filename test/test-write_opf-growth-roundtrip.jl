@@ -74,10 +74,10 @@ end
 
     prototypes = Dict(
         :Internode => RefMeshPrototype(stem_ref, true),
-        :Leaf => PointMapPrototype(
+        :Leaf => PlantGeom.PointMapPrototype(
             leaf_ref;
             defaults=(base_angle_deg=42.0, bend=0.30, tip_drop=0.08),
-            intrinsic_shape=params -> LaminaMidribMap(
+            intrinsic_shape=params -> PlantGeom.LaminaMidribMap(
                 base_angle_deg=params.base_angle_deg,
                 bend=params.bend,
                 tip_drop=params.tip_drop,

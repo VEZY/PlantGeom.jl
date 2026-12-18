@@ -6,6 +6,25 @@
 
 [PlantGeom](https://github.com/VEZY/PlantGeom.jl), a package for everything 3D in plants.
 
+## Try a leaf
+
+```julia
+using PlantGeom
+
+blade = reference_mesh(:cereal; length=0.5, width=0.05, bend=32, twist=18)
+leaf = reference_mesh(:bipinnate; bend=25, branch_bend=20, leaflet_twist=15)
+drawings = mesh_catalogue(skeleton=:compound)
+posed = reference_mesh("feujaca"; bend=18, leaflet_bend=25)
+leaves = mesh_catalogue(mode=:mechanical)
+prototype = organ_prototype(:broadleaf; rest_bend=6, load=0.1, rigidity=0.002)
+```
+
+[Browse the organ library](docs/src/geometry/organ_library.md) to compare a
+fixed drawing, a measured profile and a leaf under its own weight.
+PlantGeom includes 908 drawings from the AMAPSim symbol library, AMAP (CIRAD),
+under [CC BY 4.0](data/AMAPSim-LICENSE.md). The code and procedural examples
+use the [MIT licence](LICENSE).
+
 ## Introduction
 
 The package is designed around [MultiScaleTreeGraph](https://github.com/VEZY/MultiScaleTreeGraph.jl) that serves as the basic structure for the plant topology and attributes.

@@ -3,6 +3,8 @@ module PlantGeom
 using MultiScaleTreeGraph
 
 # For 3D (OPF):
+import JSON
+import Tar
 import CoordinateTransformations
 import CoordinateTransformations: Transformation, IdentityTransformation, Translation, LinearMap, AffineMap, ComposedTransformation
 import CoordinateTransformations: compose, ∘, recenter
@@ -60,6 +62,15 @@ include("ops/write_ops.jl")
 include("meshes/summary_coordinates.jl")
 include("meshes/transformations.jl")
 include("meshes/extrusion.jl")
+include("organs/smb.jl")
+include("organs/leaves.jl")
+include("organs/compound.jl")
+include("organs/detect_blade.jl")
+include("organs/detect_compound.jl")
+include("organs/drawing_guides.jl")
+include("organs/flowers.jl")
+include("organs/catalogue.jl")
+include("organs/placement.jl")
 include("meshes/scene_merge.jl")
 include("ops/scene_units.jl")
 include("ops/scene_geometry.jl")
@@ -100,15 +111,16 @@ export pose, scale3, rotate_x, rotate_y, rotate_z
 export extrude_profile_mesh, extrude_profile_refmesh, extrude_tube_mesh
 export ExtrudedTubeGeometry
 export PointMappedGeometry, OrientedPointMap
-export RationalBezierCurve, LaminaMidribMap, lamina_midrib, lamina_mesh, lamina_refmesh
-export LaminaTwistRollMap, LaminaAnticlasticWaveMap, ComposedPointMap, compose_point_maps
-export PointMapFrame, with_point_map_frame
+export RationalBezierCurve, lamina_midrib, lamina_mesh, lamina_refmesh
+export compose_point_maps
+export with_point_map_frame
 export final_angle, local_flexion, calculate_segment_angles, update_segment_angles!, BiomechanicalBendingTransform
 export extrusion_make_path, extrusion_make_spline, extrusion_make_interpolation, extrusion_make_curve
 export lathe_gen_mesh, lathe_gen_refmesh, lathe_mesh, lathe_refmesh
 export circle_section_profile, leaflet_midrib_profile
 export Material, Phong
 export RefMesh
+export mesh_catalogue, reference_mesh, organ_prototype
 export (==), names
 export get_color
 export nvertices, nelements
@@ -118,7 +130,7 @@ export default_amap_geometry_convention
 export AmapReconstructionOptions
 export default_amap_reconstruction_options
 export AbstractMeshPrototype, AbstractParametricPrototype
-export RefMeshPrototype, PointMapPrototype, ExtrusionPrototype, RawMeshPrototype
+export RefMeshPrototype, ExtrusionPrototype, RawMeshPrototype
 export available_parameters, effective_parameters
 export transformation_from_attributes
 export geometry_from_attributes

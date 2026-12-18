@@ -1,5 +1,11 @@
 # Procedural / Extrusion Geometry
 
+For stems, leaves and fixed drawings, start with the [organ library](organ_library.md).
+Use the lower-level tools here to define a custom mapping. The point map types
+need a `PlantGeom.` prefix. In particular, the shape coefficients on
+`PlantGeom.LaminaMidribMap` differ from the angles in degrees accepted by
+`organ_prototype`.
+
 !!! info "Page Info"
     - **Audience:** Intermediate to Advanced
     - **Prerequisites:** comfortable with `RefMesh` basics and transforms
@@ -87,9 +93,9 @@ PlantGeom now includes a small midrib-driven lamina toolkit for that workflow:
 
 - `RationalBezierCurve`: NURBS-like weighted Bezier midrib
 - `lamina_midrib`: convenience weighted curve builder
-- `LaminaMidribMap`: point map that wraps a flat lamina around a midrib
-- `LaminaTwistRollMap`: local lamina torsion and edge-roll map
-- `LaminaAnticlasticWaveMap`: anticlastic margin map (one side up, the other down)
+- `PlantGeom.LaminaMidribMap`: point map that wraps a flat lamina around a midrib
+- `PlantGeom.LaminaTwistRollMap`: local lamina torsion and edge-roll map
+- `PlantGeom.LaminaAnticlasticWaveMap`: anticlastic margin map (one side up, the other down)
 - `BiomechanicalBendingTransform`: cantilever-style organ bending from Young's modulus
 - `compose_point_maps`: compose multiple point maps into one
 - `lamina_mesh` / `lamina_refmesh`: reusable flat blade reference mesh
@@ -104,7 +110,7 @@ When used through `PointMappedGeometry`, the input `RefMesh` coordinates are
 normalized to blade space automatically (`x → [0,1]`, centered `y`) before the
 point-map pipeline, so framed mappings remain stable across source mesh units.
 
-For cereal-like anticlastic ripples (opposite side displacement), use `LaminaAnticlasticWaveMap` with:
+For cereal-like anticlastic ripples (opposite side displacement), use `PlantGeom.LaminaAnticlasticWaveMap` with:
 
 - `lateral_strength=0.0`
 - `vertical_strength=1.0`
@@ -231,19 +237,19 @@ leaf_ref = lamina_refmesh(
 base_leaf = PointMappedGeometry(
     leaf_ref,
     with_point_map_frame(compose_point_maps(
-        LaminaTwistRollMap(tip_twist_deg=3.0, roll_strength=0.05),
-        LaminaMidribMap(base_angle_deg=46.0, bend=0.02, tip_drop=0.00),
+        PlantGeom.LaminaTwistRollMap(tip_twist_deg=3.0, roll_strength=0.05),
+        PlantGeom.LaminaMidribMap(base_angle_deg=46.0, bend=0.02, tip_drop=0.00),
     ); length=1.0, width=0.12, z_scale=1.0),
 )
 steeper_leaf = PointMappedGeometry(
     leaf_ref,
     with_point_map_frame(compose_point_maps(
-        LaminaTwistRollMap(
+        PlantGeom.LaminaTwistRollMap(
             tip_twist_deg=26.0,
             roll_strength=0.32,
             roll_exponent=1.2,
         ),
-        LaminaMidribMap(base_angle_deg=22.0, bend=1.0, tip_drop=1.0),
+        PlantGeom.LaminaMidribMap(base_angle_deg=22.0, bend=1.0, tip_drop=1.0),
     ); length=1.0, width=0.12, z_scale=1.0);
     transformation=PlantGeom.compose(
         PlantGeom.Translation(0.0, 0.22, 0.0),
@@ -296,7 +302,7 @@ leaf_specs = [
 for (i, spec) in enumerate(leaf_specs)
     leaf = Node(stem, NodeMTG(:+, :Leaf, i, 2))
     point_map = compose_point_maps(
-        LaminaAnticlasticWaveMap(
+        PlantGeom.LaminaAnticlasticWaveMap(
             amplitude=spec.wave_amp / 0.12,
             wavelength=spec.wave_len,
             edge_exponent=1.6,
@@ -307,12 +313,12 @@ for (i, spec) in enumerate(leaf_specs)
             lateral_strength=0.0,
             vertical_strength=1.0,
         ),
-        LaminaTwistRollMap(
+        PlantGeom.LaminaTwistRollMap(
             tip_twist_deg=spec.twist,
             roll_strength=spec.roll,
             roll_exponent=1.2,
         ),
-        LaminaMidribMap(
+        PlantGeom.LaminaMidribMap(
             base_angle_deg=spec.base_angle_deg,
             bend=spec.bend,
             tip_drop=spec.tip_drop,
@@ -339,7 +345,7 @@ stem_top_z = stem_path[end][3]
 terminal_leaf[:geometry] = PointMappedGeometry(
     blade_ref,
     with_point_map_frame(compose_point_maps(
-        LaminaAnticlasticWaveMap(
+        PlantGeom.LaminaAnticlasticWaveMap(
             amplitude=0.008 / 0.12,
             wavelength=0.20,
             edge_exponent=1.6,
@@ -350,12 +356,12 @@ terminal_leaf[:geometry] = PointMappedGeometry(
             lateral_strength=0.0,
             vertical_strength=1.0,
         ),
-        LaminaTwistRollMap(
+        PlantGeom.LaminaTwistRollMap(
             tip_twist_deg=10.0,
             roll_strength=0.20,
             roll_exponent=1.1,
         ),
-        LaminaMidribMap(
+        PlantGeom.LaminaMidribMap(
             base_angle_deg=62.0,
             bend=0.22,
             tip_drop=0.05,
@@ -374,7 +380,7 @@ plantviz(mtg, color=Dict("CerealBlade" => RGB(0.20, 0.60, 0.22), "ExtrudedTube" 
 ### Cereal Anticlastic Wave (Normal Direction)
 
 This focused comparison isolates the anticlastic effect only: same base blade and
-bending, with or without `LaminaAnticlasticWaveMap`.
+bending, with or without `PlantGeom.LaminaAnticlasticWaveMap`.
 
 ```@example procgeom
 compare_ref = lamina_refmesh(
@@ -389,8 +395,8 @@ compare_ref = lamina_refmesh(
 smooth_leaf = PointMappedGeometry(
     compare_ref,
     compose_point_maps(
-        LaminaTwistRollMap(tip_twist_deg=20.0, roll_strength=0.32, roll_exponent=1.15),
-        LaminaMidribMap(base_angle_deg=34.0, bend=0.56, tip_drop=0.16),
+        PlantGeom.LaminaTwistRollMap(tip_twist_deg=20.0, roll_strength=0.32, roll_exponent=1.15),
+        PlantGeom.LaminaMidribMap(base_angle_deg=34.0, bend=0.56, tip_drop=0.16),
     );
     transformation=PlantGeom.compose(
         PlantGeom.Translation(0.0, -0.20, 0.0),
@@ -401,7 +407,7 @@ smooth_leaf = PointMappedGeometry(
 wavy_leaf = PointMappedGeometry(
     compare_ref,
     compose_point_maps(
-        LaminaAnticlasticWaveMap(
+        PlantGeom.LaminaAnticlasticWaveMap(
             amplitude=0.022 / 0.14,
             wavelength=0.145,
             edge_exponent=1.7,
@@ -411,8 +417,8 @@ wavy_leaf = PointMappedGeometry(
             lateral_strength=0.0,
             vertical_strength=1.0,
         ),
-        LaminaTwistRollMap(tip_twist_deg=20.0, roll_strength=0.32, roll_exponent=1.15),
-        LaminaMidribMap(base_angle_deg=34.0, bend=0.56, tip_drop=0.16),
+        PlantGeom.LaminaTwistRollMap(tip_twist_deg=20.0, roll_strength=0.32, roll_exponent=1.15),
+        PlantGeom.LaminaMidribMap(base_angle_deg=34.0, bend=0.56, tip_drop=0.16),
     );
     transformation=PlantGeom.compose(
         PlantGeom.Translation(0.0, 0.20, 0.0),

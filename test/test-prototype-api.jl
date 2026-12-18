@@ -10,11 +10,11 @@
     @test minimum(p[1] for p in coords_ref) ≈ 0.0 atol = 1e-8
     @test maximum(p[1] for p in coords_ref) ≈ 1.0 atol = 1e-8
 
-    pproto = PointMapPrototype(
+    pproto = PlantGeom.PointMapPrototype(
         base_ref;
         defaults=(bend=0.2, tip_drop=0.1),
         attr_aliases=(bend=(:Bend, :bend), tip_drop=(:TipDrop,)),
-        intrinsic_shape=params -> LaminaMidribMap(base_angle_deg=35.0, bend=params.bend, tip_drop=params.tip_drop),
+        intrinsic_shape=params -> PlantGeom.LaminaMidribMap(base_angle_deg=35.0, bend=params.bend, tip_drop=params.tip_drop),
     )
 
     mtg = Node(NodeMTG(:/, :Plant, 1, 1))
