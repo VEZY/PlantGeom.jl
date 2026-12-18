@@ -24,6 +24,8 @@
   function drawingPose(p, {bindings, points:rest, faces}) {
     const poses=[], tips=[], points=[], vertices=[];
     const axes=bindings.axes.map(a=>({...a})), skeleton=axes.map(()=>[]);
+    // The overlay samples arcs for smooth lines. Export only real stations.
+    const jointPaths=axes.map(()=>[]), stations=axes.map(()=>[0]);
     const root={base:[0,0,0],x:[1,0,0],y:[0,1,0],z:[0,0,1]};
     const vector=({x,y,z},a,b,c)=>x.map((v,i)=>a*v+b*y[i]+c*z[i]);
     for (const {parent,axis,length,u0,u1,frame:f} of bindings.segments) {
@@ -39,11 +41,14 @@
         axes[axis].base=joint.base;
         axes[axis].u=parent<0 ? 0 : bindings.segments[parent].u1;
         path.push(joint.base);
+        jointPaths[axis].push(joint.base);
       }
       const steps=Math.ceil(12*(u1-u0));
       for(let j=1;j<steps;j++) path.push(section(pose,j/steps).base);
+      stations[axis].push(u1);
       const end=section(pose,1);
       path.push(end.base);
+      jointPaths[axis].push(end.base);
       poses.push(pose);
       tips.push(end);
     }
@@ -54,7 +59,7 @@
       vertices.push([axis,u0+t*(u1-u0)]);
     }
     const unchanged=poses.every(s=>!s.bend && !s.twist);
-    return {points:unchanged ? rest : points,faces,axes,vertices,skeleton};
+    return {points:unchanged ? rest : points,faces,axes,vertices,skeleton,jointPaths,stations};
   }
 
   // Some SMB drawings omit all or part of the rachis and the short stalks
@@ -137,6 +142,7 @@
       for (let i=0;i<3;i++) points.push(base[i]+width*w*y[i]+length*h*z[i]);
     }
     return {points,faces,axes,vertices,
+            stations:skeleton.map(path=>Array.from(path.keys())),
             skeleton:skeleton.map(path=>Array.from(path.values(),s=>s.base))};
   };
 })();
