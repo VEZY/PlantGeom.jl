@@ -1,0 +1,32 @@
+# PlantGeom 0.21.0
+
+## Organ library and interactive gallery
+
+PlantGeom now ships 828 organ shapes. Use `mesh_catalogue` to find a shape, `reference_mesh` to inspect a pose and `organ_prototype` to reuse it across nodes.
+
+```julia
+using PlantGeom
+
+mesh_catalogue(skeleton=:compound)
+reference_mesh("feujaca"; bend=18, leaflet_bend=20, leaflet_twist=8)
+organ_prototype(:cereal; length=0.50, width=0.05, bend=32, twist=18)
+```
+
+- [Browse the gallery](https://vezy.github.io/PlantGeom.jl/v0.21/organ-library/) or follow the [organ library tutorial](https://github.com/VEZY/PlantGeom.jl/blob/v0.21.0/docs/src/geometry/organ_library.md). The collection includes 10 procedural examples and 818 historical entries. All 908 retained drawing names preserve the original coordinates. The [AMAPSim symbol library, AMAP (CIRAD)](https://github.com/VEZY/PlantGeom.jl/blob/v0.21.0/data/AMAPSim-LICENSE.md) is distributed under CC BY 4.0.
+- Create or edit skeletons for 369 leaf and leaflet drawings, including 105 with initial guides. Save a JSON guide and reuse it in Julia with `skeleton="feujaca.skeleton.json"`. The gallery also exports static OBJ files and GLB files with skinning when a skeleton is available.
+- Prescribe bend and twist in degrees, model gravity on supported blades or articulate individual branches of a compound leaf. Historical drawings can already contain sag. An explicit assumption about the unloaded shape is required before applying gravity.
+
+## Breaking changes and migration
+
+- Prefer `organ_prototype` for new models. Advanced point-map code must qualify `PointMapPrototype`, `LaminaMidribMap`, `LaminaTwistRollMap`, `LaminaAnticlasticWaveMap`, `ComposedPointMap` and `PointMapFrame` with `PlantGeom.`.
+- With PlantSimEngine, pass the source MTG node to `grow_length!`, `grow_width!` and `set_growth_attributes!`. For example, use `grow_length!(source_node(model, status); delta=0.03)`. Inside a kernel, use `source_node(context)`. Supply initial simulation values explicitly.
+- Numeric reconstruction aliases skip absent values, `nothing` and `missing`. The first remaining value in priority order must be numeric. Invalid values raise `ArgumentError`.
+
+## Geometry fixes and performance
+
+- Correct extrusion winding, lamina orientation and normal transformations. Use `OrientedPointMap` to declare the handedness of a custom map.
+- Handle identity transforms directly during reconstruction, preserving precision for large translations.
+- Batch `NamedTuple` updates on columnar MTG nodes. MultiScaleTreeGraph 0.16.1 shares the row lookup across these writes. Version 0.16.0 remains supported.
+- Extend Meshes support through 0.60. Julia 1.10 remains the minimum.
+
+[Full changelog](https://github.com/VEZY/PlantGeom.jl/compare/v0.20.0...v0.21.0)
