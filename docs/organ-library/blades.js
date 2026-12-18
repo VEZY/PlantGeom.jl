@@ -43,7 +43,7 @@
       } else i=Math.min(n-1,Math.round(a*n));
       const t=(a-rib[i][0])/(rib[i+1][0]-rib[i][0]);
       const lerp=(l,r)=>l+(r-l)*t;
-      const u=lerp(d[i],d[i+1])/d[n];
+      const u=Math.max(0,lerp(d[i],d[i+1])/d[n]);
       const h=rest[j+2]-lerp(rib[i][2],rib[i+1][2]);
       const v=rest[j+1]*(guide ? 1 : p.width);
       const angle=angles[i], twist=(p.twist || 0)*rad*u;

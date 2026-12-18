@@ -30,7 +30,8 @@ end
     @test length(ids) == length(unique(ids)) == 908
     @test length(drawings) == 818
     @test all(r -> :fixed in r.modes && :mechanical ∉ r.modes && r.state == :unknown, drawings)
-    @test Set(r.name for r in drawings if :parametric in r.modes) == Set(["feulit2", "feumeri"])
+    @test Set(r.name for r in drawings if r.skeleton == :traced) == Set(["feulit2", "feumeri"])
+    @test all(r -> (:parametric in r.modes) == (r.skeleton != :none), drawings)
     @test isempty(intersect(ids, ["auto", "break", "entn106", "chap107", "internode"]))
     for (name, role) in (("feumeri", :leaf), ("fleumeri", :flower), ("frumeri", :fruit))
         r = only(filter(r -> r.name == name, drawings))

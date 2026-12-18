@@ -16,9 +16,9 @@ struct _CompoundBindings
     leaflets::Int
 end
 
-struct _CompoundPrototype{R<:RefMesh,D<:NamedTuple} <: AbstractParametricPrototype
+struct _CompoundPrototype{R<:RefMesh,B,D<:NamedTuple} <: AbstractParametricPrototype
     ref_mesh::R
-    bindings::_CompoundBindings
+    bindings::B
     defaults::D
 end
 

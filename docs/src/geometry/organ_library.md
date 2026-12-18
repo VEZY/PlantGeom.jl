@@ -302,7 +302,75 @@ fits each drawing to its own frame. OBJ export preserves the local coordinates
 of the displayed representative. When dimensions matter, load an alias by
 its exact name in Julia.
 
-## Reading a historical drawing
+## Find the skeleton in an AMAPSim drawing
+
+Select **Estimated compound** in the **Skeleton** filter and open
+`feujaca`. Turn on **Skeleton** in the viewer. The white line follows the
+rachis and the yellow lines run to the tips of the 24 side blades. Pick
+one line and change **Axis bend**. The orange axis and its blade move
+together. Adjust **Main bend** to move all twelve pairs. Turn on **Wind**
+to see the same attachment pattern in motion.
+
+Some drawings omit part of the rachis or leave a gap between the rachis
+and each blade. In **Parametric** mode the shaded preview adds thin links
+across these gaps. Switch to **Wireframe** to inspect the actual triangles.
+The links move with the wind and stay out of the Julia mesh and OBJ file.
+
+```@example fixed_drawing
+compound = mesh_catalogue(skeleton=:compound)
+blades = mesh_catalogue(skeleton=:blade)
+(multiple_axes=length(compound), single_axis=length(blades))
+```
+
+In Julia, the 24 side angles follow the order shown in **Edit**. Here
+only the third blade receives an extra 35° of bend.
+
+```@example fixed_drawing
+angles = zeros(24)
+angles[3] = 35
+leaf = reference_mesh("feujaca"; bend=18, leaflet_bend=angles, leaflet_twist=8)
+recipe = organ_prototype("feujaca"; bend=18, leaflet_bend=angles, leaflet_twist=8)
+leaf.name
+```
+
+Try `feaescu` for seven axes in a fan and `feutrif` for three blades.
+Switch to **Estimated blade** to try coffee (`feucafe`) or a pea leaflet
+(`folpisum`). Use `reference_mesh("feucafe"; bend=15, twist=8)` to
+add curvature to the original drawing. The original points, triangles
+and vertex order are available with `reference_mesh("feucafe")`.
+
+### How the estimate works
+
+PlantGeom considers drawings identified as leaves or leaflets. It skips
+fragments, clusters and drawings of veins alone. Flowers can have the
+same radial arrangement as a compound leaf, so geometry alone is not
+enough to select candidates.
+
+- **Multiple axes.** For the connectivity check, vertices at exactly the
+  same position count as one. Triangles sharing an edge form patches.
+  Separate blades may meet at a single point. The detector looks for a
+  shared fan or paired bases along a carrier, sometimes with a terminal
+  blade. It estimates each axis from its base, margins and tip. Original
+  vertices keep their 3D offsets from the nearest segment on their axis.
+- **Single axis.** The detector cuts the surface across the X direction
+  at regular intervals. It checks the width on both sides, gaps and folds,
+  then traces the height of the centre in the XZ plane. A separate narrow
+  stalk is allowed. Points extending slightly behind the insertion stay
+  attached to the fixed base.
+- **No guide.** If the evidence is ambiguous, keep the fixed drawing.
+  You can still supply an explicit midrib as shown below.
+
+These are geometric estimates. A lobe modelled as a separate patch can
+look like a leaflet. Check the overlay against your specimen before using
+the angles in a simulation. The estimates cannot recover missing tissue,
+unloaded curvature or stiffness. Wind is a visual effect.
+
+Only the guide type is indexed for browsing. When you request a pose,
+PlantGeom fits the axes to that drawing, including an alias at its own
+scale. Reuse an `organ_prototype` to share those attachments across nodes.
+After replacing source drawings, include `dev/index_drawing_guides.jl`
+and run `write_drawing_guide_index()` in the package environment. A fresh
+session reads the updated index. Tests re-run detection on the collection.
 
 ### Bend a drawing along a traced midrib
 
@@ -354,5 +422,5 @@ axes independently.
 
 To compare the browser and Julia poses, include `dev/check_organ_poses.jl`
 in the docs environment with Node on your path. Run `check_organ_poses()`
-to include the traced drawings or `check_organ_poses(historical=false)`
+to include the inferred and traced drawings or `check_organ_poses(historical=false)`
 to check the procedural examples alone.

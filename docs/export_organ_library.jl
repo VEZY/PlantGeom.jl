@@ -1,5 +1,17 @@
 import JSON, PlantGeom
 
+# Encode the change of frame for each measured segment. Indices into arrays
+# are zero-based in the browser. The root has no parent.
+function drawing_bindings(ref)
+    tree = PlantGeom._estimate_guide(ref, :compound)
+    b = PlantGeom._drawing_bindings(PlantGeom.GeometryBasics.coordinates(ref.mesh), tree)
+    axes = [(; id=i-1, parent=i == 1 ? -1 : 0) for i in eachindex(tree.paths)]
+    segments = [(; parent=s.parent-1, axis=s.axis-1, s.length, s.u0, s.u1,
+                  frame=Tuple(s.frame)) for s in b.segments]
+    vertices = [(k-1, t, offset...) for (k,t,offset) in b.vertices]
+    return (; axes, segments, vertices)
+end
+
 # Static chunks work over HTTP and file://. Ship only the selected shapes.
 function export_organ_library(folder; historical=true)
     rows = PlantGeom.mesh_catalogue(; historical)
@@ -33,7 +45,8 @@ function export_organ_library(folder; historical=true)
                           (; bend=18, twist=12, leaflet_bend=20, leaflet_twist=8) :
                       row.name == "broadleaf" ? (; length=0.25, width=0.10, rest_bend=6,
                                                     load=0.10, rigidity=0.002) : NamedTuple()
-            mesh = PlantGeom.reference_mesh(row.name; options...).mesh
+            ref = PlantGeom.reference_mesh(row.name; options...)
+            mesh = ref.mesh
             points = [v for p in gb.coordinates(mesh) for v in p]
             faces = Int[Int(i)-1 for f in gb.faces(mesh) for i in f]
             all(isfinite, points) && !isempty(faces) &&
@@ -46,11 +59,14 @@ function export_organ_library(folder; historical=true)
                 flat = PlantGeom._leaf_grid(Symbol(row.name)).mesh
                 rest = [v for p in gb.coordinates(flat) for v in p]
                 shapes[row.name] = (; points, faces, rest, options, segments=PlantGeom._LEAF_SEGMENTS)
-            elseif row.name in PlantGeom._TRACED_BLADES
+            elseif row.skeleton === :compound
+                bindings = drawing_bindings(ref)
+                shapes[row.name] = (; points=Float64.(points), faces, bindings, options)
+            elseif row.skeleton in (:traced, :blade)
                 # Match the guide's precision. A rounded Float32 abscissa on
                 # a joint can otherwise fall on the far side of the joint in JS.
                 points = Float64.(points)
-                guide = PlantGeom._drawing_midrib(PlantGeom.reference_mesh(row.name))
+                guide = PlantGeom._drawing_midrib(ref)
                 shapes[row.name] = (; points, faces, guide)
             else
                 shapes[row.name] = (; points, faces)

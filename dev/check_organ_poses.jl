@@ -29,9 +29,16 @@ function check_organ_poses(; historical=true)
             record(name, (; dims..., rest_bend=6, twist=15, load=0.1, rigidity=0.002))
         end
         if historical
-            for name in ("feumeri", "feulit2")
+            for row in PlantGeom.mesh_catalogue(mode=:parametric)
+                row.source === :amapsim || continue
+                name = row.name
                 record(name, (; bend=0))
                 record(name, (; bend=-8, twist=35))
+                if row.skeleton === :compound
+                    n = PlantGeom.organ_prototype(name; bend=0).bindings.leaflets
+                    record(name, (; bend=31, twist=12, leaflet_bend=collect(1:n),
+                                    leaflet_twist=collect(-n:-1)))
+                end
             end
         end
         write(joinpath(folder, "poses.json"), JSON.json(cases))

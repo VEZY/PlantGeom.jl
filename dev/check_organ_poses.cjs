@@ -9,6 +9,15 @@ for(const {name,params,points,faces} of cases) {
   require(folder+"/"+row.chunk);
   const shape = window.plantShapes[name];
   const pose = shape.bindings ? window.compoundPose(name,params,shape) : window.bladePose(shape,params);
+  if(shape.bindings?.segments) {
+    const preview=window.supportPreview(pose);
+    assert.equal(preview.vertices.length*3,preview.points.length);
+    assert.ok(preview.points.every(Number.isFinite));
+    assert.ok(preview.faces.every(i=>i>=0 && i<preview.vertices.length));
+    assert.deepEqual(preview.points.slice(0,points.length),pose.points);
+    assert.deepEqual(preview.faces.slice(0,faces.length),faces);
+    if(name==="feujaca") assert.ok(preview.faces.length>faces.length);
+  }
   assert.deepEqual(pose.faces,faces);
   assert.equal(pose.points.length,points.length);
   if(pose.axes) assert.equal(pose.vertices.length*3,points.length);

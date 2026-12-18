@@ -53,7 +53,7 @@ button:disabled {opacity:.5; cursor:default}
 .find {flex-wrap:nowrap}
 .find input {flex:1}
 .find button {white-space:nowrap}
-.filters {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; margin-top:10px}
+.filters {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.25fr); gap:10px; margin-top:10px}
 .filters label {color:var(--subtle); font-size:12px; font-weight:550}
 .filters select {display:block; width:100%; margin-top:4px; font-size:13px; font-weight:400; text-overflow:ellipsis}
 .summary,.stage-caption,.mesh-pages {justify-content:space-between}
@@ -120,18 +120,26 @@ output,.mesh-pages {font-variant-numeric:tabular-nums}
 .mesh-results canvas {display:block; width:100%; height:clamp(96px,14vw,144px)}
 .mesh-results span {display:block; margin:3px auto}
 .mesh-results code {font-size:12px; color:var(--subtle)}
+.mesh-results small {display:block; font-size:11px; color:var(--accent); margin-top:3px}
 .mesh-results .unavailable {padding:22px 0; font-size:12px}
 .guide {border-top:1px solid var(--line); margin-top:18px; padding:12px 0; font-size:13px}
 .guide dt {font-weight:600; margin-top:8px}
 .guide dd {margin:2px 0}
+@media (max-width:810px) {
+  .filters {grid-template-columns:repeat(6,minmax(0,1fr)); gap:7px 10px}
+  .filters label {grid-column:span 2}
+  .filters label:nth-last-child(-n+2) {grid-column:span 3}
+}
 @media (max-width:760px) {
-  .filters {grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px 10px}
   .mesh-detail {grid-template-columns:1fr 1fr}
   .mesh-info {padding:16px}
   .mesh-view {gap:5px}
   .mesh-view button {padding:8px 7px}
 }
 @media (max-width:635px) {
+  .filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .filters label, .filters label:nth-last-child(-n+2) {grid-column:auto}
+  .filters label:last-child {grid-column:1/-1}
   .mesh-detail {grid-template-columns:1fr}
   .mesh-stage canvas {height:211px}
   /* Keep the moving leaf and all five sliders together on narrow screens. */

@@ -30,12 +30,14 @@
       <label>Group<select id="group"><option value="">All groups</option></select></label>
       <label>Organ<select id="organ"><option value="">All organs</option></select></label>
       <label>Capability<select id="modes"><option value="">All capabilities</option></select></label>
+      <label>Skeleton<select id="skeleton"><option value="">All types</option></select></label>
     </div>
   </div>
   <div class="summary">
     <output aria-live="polite">Loading catalogue…</output>
     <div class="links">
       <a data-example href="?mesh=bipinnate" hidden>Try a bipinnate leaf</a>
+      <a data-estimate hidden>Inspect an AMAPSim skeleton</a>
       <a data-open target="_blank" rel="noopener" hidden>Open full gallery ↗</a>
     </div>
   </div>
@@ -69,6 +71,7 @@
         <label class="behavior">Behavior <select data-behavior aria-label="Leaf behavior"></select></label>
         <div class="sliders"></div>
         <small data-note></small>
+        <small data-bridges hidden>Thin links fill gaps in the shaded preview only. Wireframe, OBJ and Julia keep the original surfaces.</small>
         <small data-wind-note role="status"></small>
       </div>
       <details data-record>
@@ -100,6 +103,8 @@
       <dd>Shape controls can change the geometry, for example along a leaf midrib.</dd>
       <dt>Mechanical</dt>
       <dd>A deformation model can act on a defined reference state. Check its assumptions and parameters before predicting a response to load.</dd>
+      <dt>Skeleton</dt>
+      <dd>Estimated guides follow the mesh geometry. A blade has one estimated axis, a compound guide has several. Side axes may follow lobes or leaflets. Traced guides follow manually marked points. Procedural guides come from the shape generator. Drawings without a guide stay fixed.</dd>
       <dt>Compound leaves</dt>
       <dd>Bend the main support to move the whole leaf. On a bipinnate leaf, bending one pinna carries its leaflets with it. Choose a leaflet under Edit to adjust just its midrib. With Skeleton on, you can also click a line to select it.</dd>
       <dt>Wind</dt>

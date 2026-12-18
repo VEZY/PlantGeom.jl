@@ -104,8 +104,12 @@ function organ_prototype(name::Union{Symbol,AbstractString}; kwargs...)
         return _internode_prototype(; kwargs...)
     end
     ref = reference_mesh(key)
-    if key in _TRACED_BLADES && !haskey(kwargs, :midrib) &&
-       any(k -> haskey(kwargs, k), (:bend, :twist, :rest_bend, :load, :rigidity, :assume_unloaded))
+    if !haskey(kwargs, :midrib) && haskey(_DRAWING_INDEX, key) &&
+       any(k -> haskey(kwargs, k), (:bend, :twist, :leaflet_bend, :leaflet_twist,
+                                    :rest_bend, :load, :rigidity, :assume_unloaded))
+        if _guide_kind(key) === :compound
+            return _drawing_prototype(ref, _estimate_guide(ref, :compound); kwargs...)
+        end
         return organ_prototype(ref; midrib=_drawing_midrib(ref), kwargs...)
     end
     organ_prototype(ref; kwargs...)

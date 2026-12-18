@@ -104,12 +104,13 @@ struct _LeafGuide
     bindings::Vector{_LeafBinding}
     width::Float64
     assume_unloaded::Bool
+    basal_margin::Float64
 end
 
-function _leaf_binding(path, point)
+function _leaf_binding(path, point, basal_margin=0.0)
     x, y, z = point
     tolerance = 4eps(Float32) * last(path)[1]
-    all(isfinite, point) && -tolerance <= x <= last(path)[1] + tolerance ||
+    all(isfinite, point) && -max(tolerance, basal_margin) <= x <= last(path)[1] + tolerance ||
         throw(ArgumentError("The midrib must span every vertex along X"))
     i = clamp(searchsortedfirst(path, point; by=first) - 1, 1, length(path)-1)
     a, b = path[i], path[i+1]
@@ -138,10 +139,13 @@ function _leaf_prototype(ref::RefMesh; midrib, assume_unloaded::Bool=false,
     isfinite(last(distance)) || throw(ArgumentError("Invalid midrib length"))
     vertices = GeometryBasics.coordinates(ref.mesh)
     isempty(vertices) && throw(ArgumentError("An attached mesh requires vertices"))
-    bindings = [_leaf_binding(path, p) for p in vertices]
+    # A few SMB petioles straddle X=0. Keep the small overhang in the
+    # clamped first segment with zero twist, without moving the base.
+    basal_margin = _guide_kind(ref.name) === :blade ? 0.01 * last(path)[1] : 0.0
+    bindings = [_leaf_binding(path, p, basal_margin) for p in vertices]
     lo, hi = extrema(p -> p[2], vertices)
     isfinite(hi-lo) && hi > lo || throw(ArgumentError("A blade needs nonzero width"))
-    guide = _LeafGuide(path, distance, bindings, hi-lo, assume_unloaded)
+    guide = _LeafGuide(path, distance, bindings, hi-lo, assume_unloaded, basal_margin)
     _check_leaf_guide(guide, defaults)
     return _LeafPrototype(ref, defaults, guide)
 end
@@ -241,7 +245,7 @@ function _leaf_sections(pose::_LeafPose{_LeafGuide})
     end
     return function (binding::_LeafBinding)
         i, t = binding.segment, binding.fraction
-        u = (d[i] + t * lengths[i]) / last(d)
+        u = max(0.0, (d[i] + t * lengths[i]) / last(d))
         center = rib[i] + t * (rib[i+1] - rib[i])
         offset = SVector(0.0, binding.lateral * pose.width / guide.width, binding.relief * scale)
         twist = _axis_angle_world_rotation(axes[i], pose.twist * u)
@@ -252,7 +256,8 @@ end
 # Preserve PointMappedGeometry's callable contract for single-point inspection.
 # Bulk materialization evaluates sections just once and uses shared bindings.
 (p::_LeafPose{Nothing})(point) = _leaf_sections(p)(point)
-(p::_LeafPose{_LeafGuide})(point) = _leaf_sections(p)(_leaf_binding(p.guide.path, point))
+(p::_LeafPose{_LeafGuide})(point) =
+    _leaf_sections(p)(_leaf_binding(p.guide.path, point, p.guide.basal_margin))
 
 function apply_point_map_to_mesh(p::_LeafPose{Nothing}, params, mesh)
     return apply_point_map_to_mesh(_leaf_sections(p), params, mesh)

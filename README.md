@@ -13,6 +13,8 @@ using PlantGeom
 
 blade = reference_mesh(:cereal; length=0.5, width=0.05, bend=32, twist=18)
 leaf = reference_mesh(:bipinnate; bend=25, branch_bend=20, leaflet_twist=15)
+drawings = mesh_catalogue(skeleton=:compound)
+posed = reference_mesh("feujaca"; bend=18, leaflet_bend=25)
 leaves = mesh_catalogue(mode=:mechanical)
 prototype = organ_prototype(:broadleaf; rest_bend=6, load=0.1, rigidity=0.002)
 ```

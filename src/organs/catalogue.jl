@@ -37,7 +37,8 @@ function _builtin_drawings()
                 organ == :leaf ? [:fixed, :parametric, :mechanical] : [:fixed]
         (; name, title, organ, species=String[], group=isempty(group) ? String[] : [group],
            evidence, confidence=:illustrative, uses=String[], aliases=String[], source=:builtin,
-           modes, state=:mechanical in modes ? :rest : :unknown)
+           modes, skeleton=organ == :leaf ? :procedural : :none,
+           state=:mechanical in modes ? :rest : :unknown)
     end |> collect
 end
 
@@ -46,7 +47,29 @@ _organ_list(s) = String.(split(s, '|'; keepempty=false))
 # Hand-picked guide stations in the pinned drawings. The original points
 # stay in the archive. A traced profile is not an unloaded specimen.
 const _TRACED_BLADES = ("feulit2", "feueucasal", "feumeri")
+
+# Browsing only reads this small, reproducible index. Build the actual guides
+# from a drawing's own triangles only when requesting a deformable prototype.
+const _GUIDE_INDEX = let path = joinpath(pkgdir(@__MODULE__), "data", "leaf_guides.tsv")
+    Base.include_dependency(path)
+    open(path) do io
+        readline(io)
+        Dict(String(name) => Symbol(kind) for (name, kind) in
+             (split(line, '\t') for line in eachline(io)))
+    end
+end
+_guide_kind(name) = name in _TRACED_BLADES ? :traced : get(_GUIDE_INDEX, name, :none)
+
+function _estimate_guide(ref, kind)
+    p = GeometryBasics.coordinates(ref.mesh)
+    f = GeometryBasics.faces(ref.mesh)
+    guide = kind === :compound ? _detect_compound(p, f) : _detect_blade(p, f)
+    isnothing(guide) && throw(ArgumentError("No reliable $kind guide for $(ref.name)"))
+    return guide
+end
+
 function _drawing_midrib(ref::RefMesh)
+    _guide_kind(ref.name) === :blade && return _estimate_guide(ref, :blade)
     ref.name in _TRACED_BLADES || throw(ArgumentError("No guide for $(ref.name)"))
     points = GeometryBasics.coordinates(ref.mesh)
     ids = ref.name == "feumeri" ? (3, 5, 10, 13, 16, 19, 21) : (2, 4, 6)
@@ -68,11 +91,12 @@ function _historical_drawings()
             name, organ, species, group, title, evidence, confidence, uses, decision, key =
                 split(line, '\t'; keepempty=true)
             decision == "keep" || continue
+            skeleton = _guide_kind(name)
             entry = (name=String(name), title=String(title), organ=Symbol(organ),
                      species=_organ_list(species), group=_organ_list(group),
                      evidence=String(evidence), confidence=Symbol(confidence),
                      uses=_organ_list(uses), aliases=String[], source=:amapsim,
-                     modes=name in _TRACED_BLADES ? [:fixed, :parametric] : [:fixed],
+                     modes=skeleton === :none ? [:fixed] : [:fixed, :parametric], skeleton,
                      state=:unknown)
             if name == key
                 push!(rows, entry)
@@ -90,7 +114,8 @@ function _historical_drawings()
 end
 
 """
-    mesh_catalogue(; historical=true, species=nothing, group=nothing, organ=nothing, mode=nothing)
+    mesh_catalogue(; historical=true, species=nothing, group=nothing, organ=nothing,
+                     mode=nothing, skeleton=nothing)
 
 List the shapes available locally. Filter by species or group (case-insensitive
 substring), organ or capability. For example, `mesh_catalogue(mode=:mechanical)`
@@ -99,9 +124,11 @@ lists templates that accept a load. An illustrative shape has no species calibra
 AMAPSim aliases are grouped for display. Set `historical=false` for procedural examples.
 Each `uses` entry records a declared association, including uses of aliases.
 Inferred labels are suggestions. A historical drawing has unknown mechanical state.
+Use `skeleton=:compound` or `:blade` for estimated axes, `:traced` for hand-picked
+stations, `:procedural` for generated guides and `:none` for unrigged drawings.
 """
 function mesh_catalogue(; historical::Bool=true, species=nothing, group=nothing,
-                        organ=nothing, mode=nothing)
+                        organ=nothing, mode=nothing, skeleton=nothing)
     rows = _builtin_drawings()
     if historical
         append!(rows, _historical_drawings())
@@ -110,6 +137,7 @@ function mesh_catalogue(; historical::Bool=true, species=nothing, group=nothing,
     filter!(rows) do r
         matches(species, r.species) && matches(group, r.group) &&
             (isnothing(organ) || r.organ == Symbol(organ)) &&
+            (isnothing(skeleton) || r.skeleton == Symbol(skeleton)) &&
             (isnothing(mode) || Symbol(mode) in r.modes)
     end
 end
@@ -153,9 +181,11 @@ This preview assumes a horizontal insertion along +X and gravity along −Z.
 For `:pinnate`, `:bipinnate` and `:palmate`, use `bend` and `twist` on the support and
 `leaflet_bend` and `leaflet_twist` on its leaflets. Use `branch_bend` and
 `branch_twist` for intermediate axes. All angles are in degrees.
-The drawings `"feumeri"` and `"feulit2"` support added
-curvature using approximate midrib landmarks. With no keywords the original
-coordinates are returned unchanged.
+For AMAPSim drawings such as `"feucafe"` or `"feujaca"`, angles add to the
+existing curvature. Use `mesh_catalogue(skeleton=:compound)` to find drawings
+with independent `leaflet_bend` and `leaflet_twist`. An explicit `midrib` takes
+precedence over estimated guides. With no keywords the original coordinates
+are returned unchanged.
 """
 function reference_mesh(name::Union{Symbol,AbstractString}; kwargs...)
     key = String(name)
@@ -163,10 +193,13 @@ function reference_mesh(name::Union{Symbol,AbstractString}; kwargs...)
         return _leaf_reference(Symbol(key); kwargs...)
     elseif key in ("pinnate", "palmate", "bipinnate")
         return _compound_reference(Symbol(key); kwargs...)
-    elseif key in _TRACED_BLADES && !isempty(kwargs)
+    elseif !isempty(kwargs) && haskey(_DRAWING_INDEX, key)
         ref = _fixed_reference(key)
-        guide = get(kwargs, :midrib, _drawing_midrib(ref))
-        return reference_mesh(ref; midrib=guide, kwargs...)
+        haskey(kwargs, :midrib) && return reference_mesh(ref; kwargs...)
+        if _guide_kind(key) === :compound
+            return _drawing_reference(ref, _estimate_guide(ref, :compound); kwargs...)
+        end
+        return reference_mesh(ref; midrib=_drawing_midrib(ref), kwargs...)
     end
     isempty(kwargs) || throw(ArgumentError("Fixed drawings cannot accept leaf shape parameters"))
     return _fixed_reference(key)
