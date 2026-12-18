@@ -104,16 +104,41 @@
   // Only entries from the generated index may name a data file, never URL input.
   const chunks=new Map();
   window.plantShapes=Object.create(null);
+  // A filtered page can span many files. Limit simultaneous requests to the
+  // local server and share a single retry across every card in the same file.
+  const waiting=[];
+  let loading=0;
+  function request(chunk) {
+    return new Promise((resolve,reject)=>{
+      const script=document.createElement("script");
+      script.src=chunk;
+      script.onload=resolve;
+      script.onerror=()=>{script.remove(); reject(Error("Missing data file"));};
+      document.head.append(script);
+    });
+  }
+  async function fetchChunk(chunk) {
+    if(loading>=3) await new Promise(resolve=>waiting.push(resolve));
+    else loading++;
+    try {
+      try {
+        await request(chunk);
+      } catch {
+        await new Promise(resolve=>setTimeout(resolve,150));
+        await request(chunk);
+      }
+    } finally {
+      if(waiting.length) waiting.shift()();
+      else loading--;
+    }
+  }
   async function load(row) {
     const {chunk,name}=row;
     if(!/^(?:\.\/)?(?:[\w-]+\/)*[\w-]+\.js$/.test(chunk)) throw Error("Invalid chunk");
     if(!chunks.has(chunk)) {
-      chunks.set(chunk,new Promise((resolve,reject) => {
-        const script=document.createElement("script");
-        script.src=chunk;
-        script.onload=resolve;
-        script.onerror=() => { chunks.delete(chunk); script.remove(); reject(Error("Missing data file")); };
-        document.head.append(script);
+      chunks.set(chunk,fetchChunk(chunk).catch(error=>{
+        chunks.delete(chunk);
+        throw error;
       }));
     }
     await chunks.get(chunk);
@@ -156,10 +181,16 @@
       terms.set(row,fold([row.title,row.name,row.organ,row.source,row.evidence,...row.group,...row.species,
                           ...row.aliases,...row.uses,...row.modes].join(" ")));
     }
+    const params=new URLSearchParams(location.search);
     for(const facet of facets) {
       const keys=new Set(rows.flatMap(r=>values(r,facet.id)));
       for(const key of [...keys].sort((a,b)=>a.localeCompare(b,"en")))
         facet.add(new Option(key ? label(key) : "Unspecified",key || "-"));
+      facet.disabled=keys.size<2;
+      if(facet.disabled && facet.id==="species") facet.options[0].textContent="No species data";
+      const requested=params.get(facet.id);
+      if(requested && !facet.disabled && (keys.has(requested) || (requested==="-" && keys.has(""))))
+        facet.value=requested;
     }
     let active, model, filtered, page=0, pitch, yaw, drag, pending=false, selection=0;
     const pressed=button=>button.getAttribute("aria-pressed")==="true";
@@ -176,6 +207,12 @@
       const url=new URL(location.href);
       if(row) url.searchParams.set("mesh",row.name);
       else url.searchParams.delete("mesh");
+      for(const field of facets) {
+        if(field.value) url.searchParams.set(field.id,field.value);
+        else url.searchParams.delete(field.id);
+      }
+      if(search.value.trim()) url.searchParams.set("q",search.value.trim());
+      else url.searchParams.delete("q");
       open.href=url.href;
       open.hidden=!embedded;
       try {history.replaceState(null,"",url);} catch { /* local file or sandboxed frame */ }
@@ -220,7 +257,11 @@
       get("[data-aliases]").textContent=row.aliases.length ? "Aliases · "+row.aliases.join(", ") : "";
       get("[data-snippet]").textContent=row.code;
       copy.textContent="Copy Julia";
-      for(const [canvas,item] of previews) canvas.parentElement.setAttribute("aria-pressed",item.row===row);
+      for(const [canvas,item] of previews) {
+        canvas.parentElement.setAttribute("aria-pressed",item.row===row);
+        // Selecting a failed card also repairs its siblings in the same file.
+        if(item.error && item.row.chunk===row.chunk) thumbnail(canvas,item);
+      }
       try {
         const shape=await load(row);
         if(token!==selection) return;
@@ -236,6 +277,9 @@
     }
 
     async function thumbnail(canvas,item) {
+      item.error?.remove();
+      item.error=null;
+      canvas.hidden=false;
       try {
         const model=await load(item.row);
         if(!canvas.isConnected) return;
@@ -244,10 +288,10 @@
       } catch {
         if(!canvas.isConnected) return;
         canvas.hidden=true;
-        const unavailable=document.createElement("span");
-        unavailable.className="unavailable";
-        unavailable.textContent="Unavailable";
-        canvas.after(unavailable);
+        item.error=document.createElement("span");
+        item.error.className="unavailable";
+        item.error.textContent="Select to retry";
+        canvas.after(item.error);
       }
     }
     function list(chosen) {
@@ -343,7 +387,8 @@
       }
     };
     save.onclick=()=>{if(model) saveOBJ(active.name,model);};
-    filter(new URLSearchParams(location.search).get("mesh"));
+    search.value=params.get("q") || "";
+    filter(params.get("mesh"));
     new ResizeObserver(()=>{
       paint();
       for(const [canvas,item] of previews)
