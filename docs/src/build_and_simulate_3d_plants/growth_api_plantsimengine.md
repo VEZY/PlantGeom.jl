@@ -68,7 +68,7 @@ leaf_ref = lamina_refmesh(
 
 prototypes = Dict(
     :Internode => RefMeshPrototype(stem_ref),
-    :Leaf => PointMapPrototype(
+    :Leaf => PlantGeom.PointMapPrototype(
         leaf_ref;
         defaults=(base_angle_deg=40.0, bend=0.24, tip_drop=0.07),
         attr_aliases=(
@@ -76,7 +76,7 @@ prototypes = Dict(
             bend=(:bend, :Bend),
             tip_drop=(:tip_drop, :TipDrop),
         ),
-        intrinsic_shape=params -> LaminaMidribMap(
+        intrinsic_shape=params -> PlantGeom.LaminaMidribMap(
             base_angle_deg=params.base_angle_deg,
             bend=params.bend,
             tip_drop=params.tip_drop,

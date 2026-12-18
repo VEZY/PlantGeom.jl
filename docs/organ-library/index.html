@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organ library · PlantGeom.jl</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="catalogue.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+<main data-mesh-bank>
+  <header>
+    <div class="eyebrow">PlantGeom.jl</div>
+    <h1>Organ library</h1>
+    <p>Explore plant shapes, inspect their geometry and reuse a drawing in Julia.</p>
+  </header>
+
+  <div class="toolbar" role="search" aria-label="Filter the organ library">
+    <div class="find">
+      <input type="search" aria-label="Search names, aliases and models"
+             placeholder="Search names, aliases or models" autocomplete="off">
+      <button data-clear>Clear filters</button>
+    </div>
+    <div class="filters">
+      <label>Species<select id="species"><option value="">All species</option></select></label>
+      <label>Group<select id="group"><option value="">All groups</option></select></label>
+      <label>Organ<select id="organ"><option value="">All organs</option></select></label>
+      <label>Capability<select id="modes"><option value="">All capabilities</option></select></label>
+    </div>
+  </div>
+  <div class="summary">
+    <output aria-live="polite">Loading catalogue…</output>
+    <a data-open target="_blank" rel="noopener" hidden>Open full gallery ↗</a>
+  </div>
+  <noscript>Enable JavaScript to inspect the shapes.</noscript>
+  <p data-message role="status" hidden></p>
+
+  <section class="mesh-detail" aria-label="Selected shape" hidden>
+    <div class="mesh-stage">
+      <div class="stage-caption">
+        <span data-size></span>
+        <span>Drag to rotate</span>
+      </div>
+      <canvas tabindex="0" aria-label="Rotate the selected mesh with the arrow keys. Press Home to reset."></canvas>
+      <p data-status role="status"></p>
+      <div class="mesh-view">
+        <button data-wire aria-pressed="false">Wireframe</button>
+        <button data-axes aria-pressed="false" title="Local coordinates of the original drawing">XYZ axes</button>
+        <button data-reset>Reset view</button>
+      </div>
+    </div>
+    <div class="mesh-info">
+      <div class="eyebrow" data-origin></div>
+      <h2 data-title></h2>
+      <div class="identity"><code data-name></code><span data-taxa></span></div>
+      <div data-modes></div>
+      <div data-evidence></div>
+      <details data-record>
+        <summary></summary>
+        <div data-uses></div>
+        <div data-aliases></div>
+      </details>
+      <code data-snippet></code>
+      <div class="mesh-actions">
+        <button data-copy>Copy Julia</button>
+        <button data-export disabled>Save OBJ</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="mesh-pages" aria-label="Results pages" hidden>
+    <button data-prev>← Previous</button>
+    <label>Page <select aria-label="Results page"></select> <span></span></label>
+    <button data-next>Next →</button>
+  </nav>
+  <div class="mesh-results" role="group" aria-label="Choose a drawing"></div>
+  <details class="guide">
+    <summary>How to read the library</summary>
+    <dl>
+      <dt>Fixed</dt>
+      <dd>The drawing already contains its shape. You can place and orient it.</dd>
+      <dt>Parametric</dt>
+      <dd>Shape controls can change the geometry, for example along a leaf midrib.</dd>
+      <dt>Mechanical</dt>
+      <dd>A deformation model can act on a defined reference state. Check its assumptions and parameters before predicting a response to load.</dd>
+      <dt>Evidence</dt>
+      <dd>A model link records a declared use. Inferred labels are suggestions. An unknown reference state leaves the role of gravity in the drawing unresolved.</dd>
+      <dt>Coordinates</dt>
+      <dd>Each shape fits its own preview. Colours are illustrative. XYZ shows the drawing’s local origin and axes. The OBJ keeps the selected reference coordinates and triangles. An alias can have a different original scale.</dd>
+    </dl>
+  </details>
+</main>
+</body>
+</html>

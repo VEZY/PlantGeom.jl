@@ -143,10 +143,10 @@ leaf_ref = lamina_refmesh(
 
 prototypes = Dict(
     :Internode => RefMeshPrototype(stem_ref),
-    :Leaf => PointMapPrototype(
+    :Leaf => PlantGeom.PointMapPrototype(
         leaf_ref;
         defaults=(base_angle_deg=42.0, bend=0.30, tip_drop=0.08),
-        intrinsic_shape=params -> LaminaMidribMap(
+        intrinsic_shape=params -> PlantGeom.LaminaMidribMap(
             base_angle_deg=params.base_angle_deg,
             bend=params.bend,
             tip_drop=params.tip_drop,
@@ -166,7 +166,7 @@ plantviz!(ax2, leaf_ref)
 f
 ```
 
-Note that the stem prototype just uses the reference mesh as is, while the leaf prototype uses the reference mesh along with the `LaminaMidribMap` to define how the final leaf geometry will be shaped based on attributes such as `base_angle_deg`, `bend`, and `tip_drop`.
+Note that the stem prototype just uses the reference mesh as is, while the leaf prototype uses the reference mesh along with the `PlantGeom.LaminaMidribMap` to define how the final leaf geometry will be shaped based on attributes such as `base_angle_deg`, `bend`, and `tip_drop`.
 
 The important idea here is:
 
@@ -467,10 +467,10 @@ leaf_ref = lamina_refmesh(
 
 prototypes = Dict(
     :Internode => RefMeshPrototype(stem_ref),
-    :Leaf => PointMapPrototype(
+    :Leaf => PlantGeom.PointMapPrototype(
         leaf_ref;
         defaults=(base_angle_deg=42.0, bend=0.30, tip_drop=0.08),
-        intrinsic_shape=params -> LaminaMidribMap(
+        intrinsic_shape=params -> PlantGeom.LaminaMidribMap(
             base_angle_deg=params.base_angle_deg,
             bend=params.bend,
             tip_drop=params.tip_drop,

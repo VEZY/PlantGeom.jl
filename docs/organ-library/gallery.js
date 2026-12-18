@@ -1,0 +1,356 @@
+// Orthographic previews with a depth buffer for folded blades and overlapping petals.
+(() => {
+  "use strict";
+  const tones = new Map([
+    ["leaf",[50,143,84]], ["leaflet",[64,141,72]], ["needle",[33,113,89]],
+    ["flower",[204,90,74]], ["inflorescence",[211,134,56]], ["fruit",[181,57,51]],
+    ["stem",[149,106,65]], ["branch",[134,100,66]], ["bark",[127,95,71]],
+    ["seed",[181,139,61]], ["cone",[139,95,49]], ["bud",[140,156,56]],
+  ]);
+  const defaults = row => [row.organ==="flower" ? 1.32 : .38, .52];
+  const fmt = n => n.toLocaleString("en-US");
+  const label = s => s.replaceAll("_"," ").replace(/^./, c=>c.toUpperCase());
+  const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+  const get = selector => document.querySelector(selector);
+  const embedded = window.self !== window.top;
+  document.documentElement.classList.toggle("embedded",embedded);
+
+  function draw(canvas, model, pitch, yaw, lines=false, axes=false) {
+    const ratio = canvas.tabIndex===0 ? 2 : 1.5;
+    const w = canvas.width = Math.round(canvas.clientWidth * ratio);
+    const h = canvas.height = Math.round(canvas.clientHeight * ratio);
+    if (!w || !h) return;
+    const ctx = canvas.getContext("2d");
+    const image = ctx.createImageData(w,h);
+    const depth = new Float32Array(w*h).fill(-Infinity);
+    const {points,faces} = model;
+    const screen = new Float64Array(points.length);
+    const ca = Math.cos(pitch), sa = Math.sin(pitch), cb = Math.cos(yaw), sb = Math.sin(yaw);
+    const tilt = .88, ct = Math.cos(tilt), st = Math.sin(tilt);
+    let left=Infinity, right=-Infinity, top=Infinity, bottom=-Infinity;
+    for (let i=0;i<points.length;i+=3) {
+      const x=points[i], y=points[i+1]*cb-points[i+2]*sb, z=points[i+1]*sb+points[i+2]*cb;
+      const u=x*ca-z*sa;
+      const a=screen[i]=u*ct-y*st, b=screen[i+1]=-u*st-y*ct;
+      screen[i+2]=x*sa+z*ca;
+      left=Math.min(left,a); right=Math.max(right,a);
+      top=Math.min(top,b); bottom=Math.max(bottom,b);
+    }
+    if (axes) {
+      // Keep (0,0,0) visible, including for offset historical drawings.
+      left=Math.min(0,left); right=Math.max(0,right);
+      top=Math.min(0,top); bottom=Math.max(0,bottom);
+    }
+    const pad=axes ? 50*ratio : 0;
+    const scale=.85*Math.min(Math.max(1,w-2*pad)/Math.max(1e-8,right-left),
+                             Math.max(1,h-2*pad)/Math.max(1e-8,bottom-top));
+    for(let i=0;i<screen.length;i+=3) {
+      screen[i]=(screen[i]-(left+right)*.5)*scale+w*.5;
+      screen[i+1]=(screen[i+1]-(top+bottom)*.5)*scale+h*.5;
+      screen[i+2]*=scale;
+    }
+    const rgb=tones.get(model.organ) || [64,135,125];
+    for(let i=0;i<faces.length;i+=3) {
+      const a=3*faces[i], b=3*faces[i+1], c=3*faces[i+2];
+      const x=screen[a], y=screen[a+1], z=screen[a+2];
+      const dx=screen[b]-x, dy=screen[b+1]-y, dz=screen[b+2]-z;
+      const ex=screen[c]-x, ey=screen[c+1]-y, ez=screen[c+2]-z;
+      const area=dx*ey-dy*ex;
+      if(Math.abs(area)<1e-7) continue;
+      const nx=dy*ez-dz*ey, ny=dz*ex-dx*ez;
+      const diffuse=Math.sign(area)*(.7*area-.36*nx-.61*ny)/Math.hypot(nx,ny,area);
+      const shade=.64+.52*Math.max(0,diffuse), highlight=32*Math.max(0,diffuse)**6;
+      const x0=Math.max(0,Math.floor(x+Math.min(0,dx,ex))), x1=Math.min(w-1,Math.ceil(x+Math.max(0,dx,ex)));
+      const y0=Math.max(0,Math.floor(y+Math.min(0,dy,ey))), y1=Math.min(h-1,Math.ceil(y+Math.max(0,dy,ey)));
+      const d0=Math.hypot(ex,ey), d1=Math.hypot(dx,dy), d2=Math.hypot(dx-ex,dy-ey);
+      for(let py=y0;py<=y1;py++) for(let px=x0;px<=x1;px++) {
+        const u=((px-x)*ey-(py-y)*ex)/area, v=(dx*(py-y)-dy*(px-x))/area;
+        if(u<0 || v<0 || u+v>1) continue;
+        const id=py*w+px, distance=z+u*dz+v*ez;
+        if(distance<depth[id]) continue;
+        depth[id]=distance;
+        const edge=lines && Math.min(u/d0,v/d1,(1-u-v)/d2)*Math.abs(area)<.65*ratio;
+        const light=shade*(1.09-.19*py/h);
+        for(let l=0;l<3;l++) image.data[4*id+l]=edge ? rgb[l]*.33 : rgb[l]*light+highlight;
+        image.data[4*id+3]=255;
+      }
+    }
+    ctx.putImageData(image,0,0);
+    if (!axes) return;
+    ctx.save();
+    ctx.translate(w*.5-(left+right)*.5*scale,h*.5-(top+bottom)*.5*scale);
+    ctx.scale(ratio,ratio);
+    ctx.lineWidth=2;
+    ctx.font="bold 12px system-ui";
+    ctx.textAlign="center";
+    ctx.textBaseline="middle";
+    function axis(label,x,y,color) {
+      ctx.strokeStyle=color;
+      ctx.beginPath();
+      ctx.moveTo(0,0);ctx.lineTo(34*x,34*y);ctx.stroke();
+      ctx.lineWidth=3;ctx.strokeStyle="white";ctx.strokeText(label,42*x,42*y);
+      ctx.lineWidth=2;ctx.fillStyle=color;ctx.fillText(label,42*x,42*y);
+    }
+    axis("X",ca*ct,-ca*st,"#ac3834");
+    axis("Y",-sb*sa*ct-cb*st,sb*sa*st-cb*ct,"#166447");
+    axis("Z",-cb*sa*ct+sb*st,cb*sa*st+sb*ct,"#225eb3");
+    ctx.beginPath();ctx.arc(0,0,3,0,2*Math.PI);
+    ctx.fillStyle="white";ctx.fill();
+    ctx.strokeStyle="#35463b";ctx.stroke();
+    ctx.restore();
+  }
+
+  // Classic scripts also work in a locally opened gallery with no HTTP server.
+  // Only entries from the generated index may name a data file, never URL input.
+  const chunks=new Map();
+  window.plantShapes=Object.create(null);
+  async function load(row) {
+    const {chunk,name}=row;
+    if(!/^(?:\.\/)?(?:[\w-]+\/)*[\w-]+\.js$/.test(chunk)) throw Error("Invalid chunk");
+    if(!chunks.has(chunk)) {
+      chunks.set(chunk,new Promise((resolve,reject) => {
+        const script=document.createElement("script");
+        script.src=chunk;
+        script.onload=resolve;
+        script.onerror=() => { chunks.delete(chunk); script.remove(); reject(Error("Missing data file")); };
+        document.head.append(script);
+      }));
+    }
+    await chunks.get(chunk);
+    const {points,faces}=window.plantShapes[name];
+    if(!points.length || points.length%3 || !faces.length || faces.length%3 ||
+       !points.every(Number.isFinite) ||
+       !faces.every(i=>Number.isSafeInteger(i) && i>=0 && i<points.length/3))
+      throw Error("Invalid geometry");
+    return {points,faces,organ:row.organ};
+  }
+
+  function saveOBJ(name,{points,faces}) {
+    const id=name.replace(/[^\w.-]/g,"_");
+    const obj=["o "+id];
+    for(let i=0;i<points.length;i+=3) obj.push("v "+points.slice(i,i+3).join(" "));
+    for(let i=0;i<faces.length;i+=3) obj.push("f "+faces.slice(i,i+3).map(n=>n+1).join(" "));
+    const a=document.createElement("a");
+    a.download=id+".obj";
+    a.href=URL.createObjectURL(new Blob([obj.join("\n")+"\n"],{type:"text/plain"}));
+    a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+
+  function library(rows) {
+    const search=get("input"), detail=get(".mesh-detail"), view=get(".mesh-stage canvas");
+    const wire=get("[data-wire]"), axes=get("[data-axes]"), copy=get("[data-copy]");
+    const save=get("[data-export]"), status=get("[data-status]"), message=get("[data-message]");
+    const results=get(".mesh-results"), previous=get("[data-prev]"), next=get("[data-next]");
+    const pages=get(".mesh-pages select"), open=get("[data-open]");
+    const facets=Array.from(document.querySelectorAll(".filters select"));
+    const perPage=16, previews=new Map();
+    const index=new Map(), terms=new Map();
+    function values(row,id) {
+      const data=row[id];
+      return !data.length ? [""] : Array.isArray(data) ? data : [data];
+    }
+    for(const row of rows) {
+      index.set(row.name,row);
+      for(const alias of row.aliases) if(!index.has(alias)) index.set(alias,row);
+      terms.set(row,fold([row.title,row.name,row.organ,row.source,row.evidence,...row.group,...row.species,
+                          ...row.aliases,...row.uses,...row.modes].join(" ")));
+    }
+    for(const facet of facets) {
+      const keys=new Set(rows.flatMap(r=>values(r,facet.id)));
+      for(const key of [...keys].sort((a,b)=>a.localeCompare(b,"en")))
+        facet.add(new Option(key ? label(key) : "Unspecified",key || "-"));
+    }
+    let active, model, filtered, page=0, pitch, yaw, drag, pending=false, selection=0;
+    const pressed=button=>button.getAttribute("aria-pressed")==="true";
+    function paint() {
+      if(!model || pending) return;
+      pending=true;
+      requestAnimationFrame(()=>{
+        pending=false;
+        if(model) draw(view,model,pitch,yaw,pressed(wire),pressed(axes));
+      });
+    }
+    function reset() { [pitch,yaw]=defaults(active); paint(); }
+    function share(row) {
+      const url=new URL(location.href);
+      if(row) url.searchParams.set("mesh",row.name);
+      else url.searchParams.delete("mesh");
+      open.href=url.href;
+      open.hidden=!embedded;
+      try {history.replaceState(null,"",url);} catch { /* local file or sandboxed frame */ }
+    }
+    async function show(row) {
+      const token=++selection;
+      active=row;
+      model=drag=null;
+      detail.hidden=!row;
+      share(row);
+      if(!row) return;
+      view.width=1;
+      reset();
+      save.disabled=true;
+      status.textContent="Loading shape…";
+      get("[data-size]").textContent="";
+      const source={smb:"AMAPsim SMB",builtin:"Built in",amapsim:"AMAPsim"}[row.source] || label(row.source);
+      get("[data-origin]").textContent=label(row.organ)+" · "+source;
+      get("[data-title]").textContent=row.title;
+      get("[data-name]").textContent=row.name;
+      get("[data-taxa]").textContent=[...new Set([...row.species,...row.group])].join(" · ");
+      get("[data-modes]").replaceChildren(...row.modes.map(mode=>{
+        const tag=document.createElement("span");
+        tag.textContent=label(mode);
+        return tag;
+      }));
+      const state=document.createElement("small");
+      state.textContent=row.state==="rest"
+        ? "Rest template · "+(row.name==="cereal"?"prescribed bend shown":"gravity applied")
+        : "Reference state · "+label(row.state);
+      get("[data-modes]").append(state);
+      get("[data-evidence]").textContent=[label(row.confidence),row.evidence].filter(Boolean).join(" · ");
+      const record=get("[data-record]");
+      record.open=false;
+      const links=row.uses.length, aliases=row.aliases.length;
+      record.querySelector("summary").textContent=[
+        links && (links===1 ? "1 model link" : links+" model links"),
+        aliases && (aliases===1 ? "1 alias" : aliases+" aliases"),
+      ].filter(Boolean).join(" · ");
+      record.hidden=!row.uses.length && !row.aliases.length;
+      get("[data-uses]").textContent=row.uses.join(" · ");
+      get("[data-aliases]").textContent=row.aliases.length ? "Aliases · "+row.aliases.join(", ") : "";
+      get("[data-snippet]").textContent=row.code;
+      copy.textContent="Copy Julia";
+      for(const [canvas,item] of previews) canvas.parentElement.setAttribute("aria-pressed",item.row===row);
+      try {
+        const shape=await load(row);
+        if(token!==selection) return;
+        model=shape;
+        save.disabled=false;
+        status.textContent="";
+        get("[data-size]").textContent=fmt(shape.points.length/3)+" vertices · "+
+          fmt(shape.faces.length/3)+(shape.faces.length===3 ? " triangle" : " triangles");
+        paint();
+      } catch {
+        if(token===selection) status.textContent="Shape unavailable. Select it again to retry.";
+      }
+    }
+
+    async function thumbnail(canvas,item) {
+      try {
+        const model=await load(item.row);
+        if(!canvas.isConnected) return;
+        item.model=model;
+        draw(canvas,model,...defaults(item.row));
+      } catch {
+        if(!canvas.isConnected) return;
+        canvas.hidden=true;
+        const unavailable=document.createElement("span");
+        unavailable.className="unavailable";
+        unavailable.textContent="Unavailable";
+        canvas.after(unavailable);
+      }
+    }
+    function list(chosen) {
+      results.replaceChildren();
+      previews.clear();
+      const last=Math.max(1,Math.ceil(filtered.length/perPage));
+      page=Math.min(last-1,Math.max(0,page));
+      previous.disabled=page===0;
+      next.disabled=page===last-1;
+      get(".mesh-pages").hidden=last===1;
+      get(".mesh-pages span").textContent="of "+last;
+      pages.replaceChildren();
+      for(let i=0;i<last;i++) pages.add(new Option(i+1,i));
+      pages.value=String(page);
+      const slice=filtered.slice(page*perPage,(page+1)*perPage);
+      show(chosen || slice[0]);
+      for(const row of slice) {
+        const button=document.createElement("button"), canvas=document.createElement("canvas");
+        const title=document.createElement("span"), id=document.createElement("code");
+        title.textContent=row.title;
+        id.textContent=row.name;
+        canvas.setAttribute("aria-hidden","true");
+        button.append(canvas,title,id);
+        button.setAttribute("aria-pressed",active===row);
+        button.onclick=()=>{
+          show(row);
+          if(detail.getBoundingClientRect().top<0 || embedded) detail.scrollIntoView({block:"start"});
+        };
+        const item={row};
+        previews.set(canvas,item);
+        results.append(button);
+        thumbnail(canvas,item);
+      }
+    }
+    function filter(initial) {
+      clearTimeout(timer);
+      const query=fold(search.value.trim()).split(/\s+/);
+      filtered=rows.filter(r=>facets.every(f=>!f.value ||
+        values(r,f.id).includes(f.value==="-"?"":f.value)) && query.every(t=>terms.get(r).includes(t)));
+      const chosen=index.get(initial || search.value.trim());
+      page=Math.max(0,Math.floor(filtered.indexOf(chosen)/perPage));
+      get("output").textContent=fmt(filtered.length)+" of "+fmt(rows.length)+(rows.length===1 ? " shape":" shapes");
+      message.textContent=!filtered.length ? "No matching shapes. Clear filters or change your search."
+        : initial && !chosen ? "This drawing is unavailable in this collection." : "";
+      message.hidden=!message.textContent;
+      list(filtered.includes(chosen) ? chosen : null);
+    }
+    let timer;
+    search.oninput=()=>{clearTimeout(timer);timer=setTimeout(filter,120);};
+    for(const facet of facets) facet.onchange=()=>filter();
+    get("[data-clear]").onclick=()=>{
+      search.value="";
+      facets.forEach(f=>f.value="");
+      filter();
+    };
+    previous.onclick=()=>{page--;list();};
+    next.onclick=()=>{page++;list();};
+    pages.onchange=()=>{page=Number(pages.value);list();};
+    get("[data-reset]").onclick=reset;
+    for(const toggle of [wire,axes]) toggle.onclick=()=>{
+      toggle.setAttribute("aria-pressed",!pressed(toggle));
+      paint();
+    };
+    view.onpointerdown=e=>{
+      if(!model || !e.isPrimary) return;
+      view.setPointerCapture(e.pointerId);
+      drag=[e.clientX,e.clientY,pitch,yaw];
+    };
+    view.onpointermove=e=>{
+      if(!drag || !e.isPrimary) return;
+      pitch=drag[2]+(e.clientX-drag[0])*.012;
+      yaw=drag[3]-(e.clientY-drag[1])*.012;
+      paint();
+    };
+    view.onlostpointercapture=()=>{drag=null;};
+    view.onkeydown=e=>{
+      if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Home"].includes(e.key)) return;
+      e.preventDefault();
+      if(e.key==="Home") return reset();
+      pitch+=e.key==="ArrowLeft" ? -.15 : e.key==="ArrowRight" ? .15 : 0;
+      yaw+=e.key==="ArrowDown" ? -.15 : e.key==="ArrowUp" ? .15 : 0;
+      paint();
+    };
+    copy.onclick=async()=>{
+      const code=get("[data-snippet]"), token=selection;
+      try {
+        await navigator.clipboard.writeText(code.textContent);
+        if(token===selection) copy.textContent="Copied";
+      } catch {
+        if(token!==selection) return;
+        window.getSelection().selectAllChildren(code);
+        copy.textContent="Select & copy";
+      }
+    };
+    save.onclick=()=>{if(model) saveOBJ(active.name,model);};
+    filter(new URLSearchParams(location.search).get("mesh"));
+    new ResizeObserver(()=>{
+      paint();
+      for(const [canvas,item] of previews)
+        if(item.model) draw(canvas,item.model,...defaults(item.row));
+    }).observe(get(".mesh-stage"));
+  }
+
+  if(window.plantCatalogue?.length) library(window.plantCatalogue);
+  else get("output").textContent="No shapes available. Check the catalogue build.";
+})();

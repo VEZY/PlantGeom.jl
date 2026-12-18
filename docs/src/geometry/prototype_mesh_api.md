@@ -1,5 +1,11 @@
 # Prototype Mesh API
 
+For stems, leaves and fixed drawings, start with the [organ library](organ_library.md).
+Use the lower-level tools here to define a custom mapping. The point map types
+need a `PlantGeom.` prefix. In particular, the shape coefficients on
+`PlantGeom.LaminaMidribMap` differ from the angles in degrees accepted by
+`organ_prototype`.
+
 !!! info "Page Info"
     - **Audience:** Intermediate to Advanced
     - **Prerequisites:** basic reconstruction and growth workflows
@@ -68,7 +74,7 @@ This means users no longer have to guess whether, for example, leaf bending happ
 | If you want to... | Use |
 | --- | --- |
 | Reuse one mesh shape and scale it from node size attributes | `RefMeshPrototype` |
-| Reuse one normalized mesh and deform it with point maps driven by parameters | `PointMapPrototype` |
+| Reuse one normalized mesh and deform it with point maps driven by parameters | `PlantGeom.PointMapPrototype` |
 | Generate geometry procedurally from a builder function | `ExtrusionPrototype` |
 | Use an imported mesh exactly as it is in the file | `RawMeshPrototype` |
 | Assign one geometry object manually for debugging or full control | direct `Geometry`, `PointMappedGeometry`, `ExtrudedTubeGeometry` |
@@ -84,7 +90,7 @@ Typical use:
 - simple leaf meshes
 - organs whose final geometry mainly differs by size and pose
 
-### `PointMapPrototype`
+### `PlantGeom.PointMapPrototype`
 
 Use this when you start from a normalized reference mesh, but the final shape depends on per-node parameters.
 
@@ -165,7 +171,7 @@ leaf_ref = lamina_refmesh(
 
 prototypes = Dict(
     :Internode => RefMeshPrototype(stem_ref),
-    :Leaf => PointMapPrototype(
+    :Leaf => PlantGeom.PointMapPrototype(
         leaf_ref;
         defaults=(base_angle_deg=42.0, bend=0.25, tip_drop=0.08),
         attr_aliases=(
@@ -173,7 +179,7 @@ prototypes = Dict(
             bend=(:bend, :Bend),
             tip_drop=(:tip_drop, :TipDrop),
         ),
-        intrinsic_shape=params -> LaminaMidribMap(
+        intrinsic_shape=params -> PlantGeom.LaminaMidribMap(
             base_angle_deg=params.base_angle_deg,
             bend=params.bend,
             tip_drop=params.tip_drop,
@@ -186,7 +192,7 @@ What is happening here:
 
 - `stem_ref` is just a shared mesh asset
 - `RefMeshPrototype(stem_ref)` tells PlantGeom to treat that asset as a normalized organ scaled from node size attributes
-- `PointMapPrototype(...)` says the leaf shape is built from one shared lamina plus a parametric midrib map
+- `PlantGeom.PointMapPrototype(...)` says the leaf shape is built from one shared lamina plus a parametric midrib map
 
 ### 2. Inspect what a prototype expects
 
@@ -312,8 +318,8 @@ manual_affine_leaf[:geometry] = PlantGeom.Geometry(
 manual_pointmapped_leaf[:geometry] = PlantGeom.PointMappedGeometry(
     leaf_ref,
     compose_point_maps(
-        LaminaTwistRollMap(tip_twist_deg=12.0, roll_strength=0.25),
-        LaminaMidribMap(base_angle_deg=42.0, bend=0.40, tip_drop=0.12),
+        PlantGeom.LaminaTwistRollMap(tip_twist_deg=12.0, roll_strength=0.25),
+        PlantGeom.LaminaMidribMap(base_angle_deg=42.0, bend=0.40, tip_drop=0.12),
     );
     transformation=pose(
         rotate=(z=-18.0,),
@@ -360,7 +366,7 @@ With `RawMeshPrototype`:
 After reading this page, the intended choice should be:
 
 - if you need **shared asset + size scaling**, use `RefMeshPrototype`
-- if you need **shared asset + parametric deformation**, use `PointMapPrototype`
+- if you need **shared asset + parametric deformation**, use `PlantGeom.PointMapPrototype`
 - if you need **generated local geometry**, use `ExtrusionPrototype`
 - if you need **manual one-off control**, stay with direct geometry assignment
 - if you need **imported mesh dimensions preserved**, use `RawMeshPrototype`
