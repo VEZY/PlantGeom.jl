@@ -1,11 +1,11 @@
 @testset "Organ catalogue and built-in drawings" begin
     builtin = mesh_catalogue(historical=false)
-    @test length(builtin) == 9
+    @test length(builtin) == 10
     @test all(r -> r.source == :builtin && isempty(r.species), builtin)
     @test Set(r.name for r in mesh_catalogue(mode=:mechanical)) ==
         Set(["cereal", "broadleaf", "lobed"])
     @test Set(r.name for r in mesh_catalogue(historical=false, mode=:parametric)) ==
-        Set(["cereal", "broadleaf", "lobed", "pinnate", "palmate"])
+        Set(["cereal", "broadleaf", "lobed", "pinnate", "palmate", "bipinnate"])
     @test only(mesh_catalogue(historical=false, group="coniF", organ=:needle)).name == "needle"
     @test isempty(mesh_catalogue(historical=false, species="Cherry"))
     for entry in builtin
@@ -40,23 +40,20 @@ end
     end
     pine = only(filter(r -> r.name == "aigu101", drawings))
     @test "Scots pine" in pine.species && "Conifers" in pine.group
-    if isnothing(PlantGeom._organ_artifact())
-        @test mesh_catalogue() == mesh_catalogue(historical=false)
-        @test_throws ArgumentError reference_mesh("feumeri")
-    else
-        @test pine in mesh_catalogue(group="Conifers", species="scots", organ=:needle)
-        @test all(id -> !isempty(GeometryBasics.faces(reference_mesh(id).mesh)), ids)
-        for id in PlantGeom._TRACED_BLADES
-            ref = reference_mesh(id)
-            bent = reference_mesh(id; bend=30, twist=-10)
-            @test GeometryBasics.coordinates(ref.mesh) ≈
-                GeometryBasics.coordinates(reference_mesh(id; bend=0).mesh)
-            @test last(GeometryBasics.coordinates(bent.mesh))[3] <
-                last(GeometryBasics.coordinates(ref.mesh))[3]
-            @test GeometryBasics.faces(ref.mesh) == GeometryBasics.faces(bent.mesh)
-            @test organ_prototype(id; twist=10) isa PlantGeom.AbstractParametricPrototype
-            @test_throws ArgumentError reference_mesh(id; load=0.1, rigidity=0.1)
-        end
+    @test Set(ids) == keys(PlantGeom._DRAWING_INDEX)
+    @test length(mesh_catalogue()) == 828
+    @test pine in mesh_catalogue(group="Conifers", species="scots", organ=:needle)
+    @test all(id -> !isempty(GeometryBasics.faces(reference_mesh(id).mesh)), ids)
+    for id in PlantGeom._TRACED_BLADES
+        ref = reference_mesh(id)
+        bent = reference_mesh(id; bend=30, twist=-10)
+        @test GeometryBasics.coordinates(ref.mesh) ≈
+            GeometryBasics.coordinates(reference_mesh(id; bend=0).mesh)
+        @test last(GeometryBasics.coordinates(bent.mesh))[3] <
+            last(GeometryBasics.coordinates(ref.mesh))[3]
+        @test GeometryBasics.faces(ref.mesh) == GeometryBasics.faces(bent.mesh)
+        @test organ_prototype(id; twist=10) isa PlantGeom.AbstractParametricPrototype
+        @test_throws ArgumentError reference_mesh(id; load=0.1, rigidity=0.1)
     end
 end
 

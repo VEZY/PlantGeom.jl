@@ -1,8 +1,7 @@
-# Run in the docs environment with Node on PATH. The optional collection
-# is checked only on request, and the temporary files stay local.
+# Run in the docs environment with Node on PATH.
 include(joinpath(@__DIR__, "..", "docs", "export_organ_library.jl"))
 
-function check_organ_poses(; historical=false)
+function check_organ_poses(; historical=true)
     gb = PlantGeom.GeometryBasics
     mktempdir() do folder
         export_organ_library(folder; historical)
@@ -13,12 +12,16 @@ function check_organ_poses(; historical=false)
             faces = Int[Int(i) - 1 for f in gb.faces(mesh) for i in f]
             push!(cases, (; name, params, points, faces))
         end
-        for name in ("pinnate", "palmate")
-            n = name == "pinnate" ? 7 : 5
+        for (name, n) in (("pinnate", 7), ("palmate", 5), ("bipinnate", 56))
             record(name, NamedTuple())
             record(name, (; bend=25, twist=12, leaflet_bend=30, leaflet_twist=-15))
             record(name, (; bend=-10, leaflet_bend=collect(1:n), leaflet_twist=collect(-n:-1)))
         end
+        record("bipinnate", (; bend=18, twist=8, branch_bend=20, branch_twist=6,
+                              leaflet_bend=14, leaflet_twist=8))
+        record("bipinnate", (; length=0.37, width=0.20, bend=32, twist=-25,
+                              branch_bend=collect(-40:10:30), branch_twist=[0,5,45,0,0,0,0,0],
+                              leaflet_bend=collect(-28:27), leaflet_twist=collect(1:56)))
         for name in ("cereal", "broadleaf", "lobed")
             dims = (; length=0.25, width=0.10)
             record(name, dims)

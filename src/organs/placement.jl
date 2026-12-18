@@ -27,12 +27,15 @@ Read a drawing with [`reference_mesh`](@ref) or browse [`mesh_catalogue`](@ref).
   tip toward local −Z. `twist` rotates sections around the midrib. Alternatively,
   set `rest_bend` and optionally a uniform line `load` and flexural `rigidity`
   (EI) in consistent units. This small-deflection model assumes world −Z gravity.
-* For `:pinnate` and `:palmate`, `bend` and `twist` act on the rachis or
+* For `:pinnate`, `:bipinnate` and `:palmate`, `bend` and `twist` act on the rachis or
   petiole. `leaflet_bend` and `leaflet_twist` take a scalar angle or one
   per leaflet. To define a layout, set `carrier` to the support's fraction
   of leaf length and pass a vector of `leaflets`. Each record specifies
   insertion fraction `u`, tip offsets `dx` and `dy` in fractions of length
-  and width, and blade `halfwidth` as a fraction of width.
+  and width, and blade `halfwidth` as a fraction of width. Replace `halfwidth`
+  with a nested `leaflets` list for an intermediate support. Each attachment
+  uses its parent's local frame. `branch_bend` and `branch_twist` control these
+  supports. Vector angles follow depth-first order within each type.
 * To deform an existing blade, supply a `midrib` polyline from the origin
   with strictly increasing X in the XZ plane, spanning the drawing. For example,
   `midrib=[(0,0,0), (0.5,0,0), (1,0,-0.1)]`. The first segment stays fixed.
@@ -95,7 +98,7 @@ function organ_prototype(name::Union{Symbol,AbstractString}; kwargs...)
     key = String(name)
     if key in ("cereal", "broadleaf", "lobed")
         return _leaf_prototype(Symbol(key); kwargs...)
-    elseif key in ("pinnate", "palmate")
+    elseif key in ("pinnate", "palmate", "bipinnate")
         return _compound_prototype(Symbol(key); kwargs...)
     elseif key == "internode"
         return _internode_prototype(; kwargs...)

@@ -1,9 +1,10 @@
 # Organ library
 
 Choose a shape, turn it around and copy the Julia expression that produced it.
-Select **Pinnate leaf** and turn on **Skeleton**. Change the rachis bend,
-then select one leaflet under **Edit** and change only its twist. Switch to
-**Palmate leaf** to see the same controls with a different attachment pattern.
+Try **Bipinnate leaf** and turn on **Skeleton**. Bend the main rachis and
+watch all eight side branches (pinnae) follow it. Click a blue pinna and
+change its bend. Only its seven leaflets follow. Pick one leaflet to twist
+it independently. Turn on **Wind** and adjust the sliders while it sways.
 
 ```@raw html
 <iframe :src="'../organ-library/index.html'" title="Interactive PlantGeom organ library" loading="lazy" style="border:0;width:100%;height:1120px"></iframe>
@@ -56,17 +57,24 @@ all five leaflets at the tip of the petiole. Bending the support carries the
 local coordinate frame at every attachment with it. Bending a single leaflet
 then changes its shape relative to that frame. Its neighbours stay in place.
 
+The **bipinnate** example adds an intermediate level. Each pinna has its
+own secondary rachis with three pairs of leaflets and a terminal leaflet.
+Try bending the third pinna down and following the seven leaflets it carries.
+
 ```@example compound_leaf
 using PlantGeom
 
 pinnate = reference_mesh(:pinnate; bend=18, twist=12,
     leaflet_bend=[20, 20, 55, 20, 20, 20, 20], leaflet_twist=8)
+bipinnate = reference_mesh(:bipinnate; bend=18, twist=8,
+    branch_bend=[20, 20, 55, 20, 20, 20, 20, 20], branch_twist=6,
+    leaflet_bend=14, leaflet_twist=8)
 palmate = reference_mesh(:palmate; bend=18, leaflet_bend=20)
 lobed = reference_mesh(:lobed; bend=18, twist=12)
-map(r -> r.name, (pinnate, palmate, lobed))
+map(r -> r.name, (pinnate, bipinnate, palmate, lobed))
 ```
 
-In the two templates each pair starts on the −Y side. Count from the
+In these examples each pair starts on the local −Y side. Count from the
 base towards the tip for a pinnate leaf and from the outside towards
 the centre for a palmate leaf. The terminal or central leaflet comes last.
 Angles in degrees can be shared across leaflets or supplied in that order.
@@ -91,11 +99,40 @@ prototype = organ_prototype(:pinnate; carrier=0.5, leaflets=layout,
 [p.name for p in available_parameters(prototype)]
 ```
 
-Use the prototype for a whole `:Leaf` node when the leaflets only supply
-geometry. Keep separate nodes if you need individual development or resource
-balances. The templates support one level of leaflet attachments and
-prescribed angles. They do not compute the weight each leaflet transmits
-to its support. The following examples use illustrative measurements.
+### Add as many levels as you need
+
+Replace `halfwidth` with `leaflets` to make an axis carry children of its
+own. Measure each insertion fraction `u` along the **immediate parent**.
+The offsets point along and across that parent's local frame at the
+insertion. Their units remain fractions of the whole leaf's length and
+width. The example below repeats one pattern on two branches. Each branch
+can bend independently even though the two share a description.
+
+```@example compound_leaf
+tips = [
+    (u=0.62, dx=0.05, dy=-0.08, halfwidth=0.025),
+    (u=0.62, dx=0.05, dy= 0.08, halfwidth=0.025),
+    (u=1.00, dx=0.10, dy= 0.00, halfwidth=0.030),
+]
+pair = [(u=0.8, dx=0.09, dy=side * 0.16, leaflets=tips) for side in (-1, 1)]
+branches = [(u=0.7, dx=0.15, dy=side * 0.26, leaflets=pair) for side in (-1, 1)]
+leaf = reference_mesh(:bipinnate; carrier=0.65, leaflets=branches,
+    bend=20, branch_bend=[10, 15, 25, 30, 15, 25], leaflet_twist=12)
+leaf.name
+```
+
+Angles are in degrees. A scalar applies to all axes of that kind.
+For a vector, visit each branch and all its descendants before the next
+sibling. Count supports and terminal blades separately. Here the first
+three branch angles control the first support and its two children.
+There are six supports and twelve terminal blades in all, in addition to
+the main rachis. The structure can repeat at any depth.
+
+Use the same keywords with `organ_prototype` for a whole `:Leaf` node
+when the leaflets supply geometry. Keep separate nodes if you need
+individual development or resource balances. The prototype shares the
+skeleton and vertex attachments across instances. These examples prescribe
+angles. They do not compute the weight each leaflet transmits to its support.
 
 ## Give a cereal blade a measured shape
 
@@ -228,43 +265,48 @@ Continue with [Growth API](../build_and_simulate_3d_plants/growth_api.md)
 to add leaves at successive ranks, or [Prototype Mesh API](prototype_mesh_api.md)
 to define your own geometry rule.
 
-## Explore the AMAPsim collection locally
+## Explore the AMAPSim collection
 
-The public gallery contains the built-in drawings. The optional collection
-uses the original SMB surfaces, which require separate access. It loads from
-a local Julia artifact and never downloads files when you start PlantGeom.
+The curated SMB drawings ship with PlantGeom. Julia reads a single drawing
+on demand, with no separate installation. The gallery loads shapes in
+small batches. Search by model or alias, or combine a species with an organ.
 
-If you have the matching archive, use a Julia session in the PlantGeom
-documentation environment. Replace the path with your local archive.
+```@example fixed_drawing
+cherry = mesh_catalogue(species="Wild cherry")
+[entry.name for entry in cherry]
+```
+
+The drawings come from the **AMAPSim symbol library, AMAP (CIRAD)**,
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Keep the credit and licence with a shared drawing and describe any edits.
+The OBJ header records the conversion and the expression for the exported
+pose. The ten procedural examples and PlantGeom code use the MIT licence.
+
+To save a stand-alone gallery, use the PlantGeom documentation environment.
 
 ```julia
 using PlantGeom
 root = pkgdir(PlantGeom)
-include(joinpath(root, "dev", "install_drawings.jl"))
-install_drawings("/path/to/AMAPSim-symbols.tar.gz")
-mesh_catalogue(species="Wild cherry")
 mesh_catalogue(group="Conifers", organ=:needle)
 flower = reference_mesh("fleu101")
 include(joinpath(root, "docs", "export_organ_library.jl"))
 folder = mktempdir(; cleanup=false)
-export_organ_library(folder; historical=true)
+export_organ_library(folder)
 joinpath(folder, "index.html")
 ```
 
-Open the returned file locally. Search by model or alias, or combine a
-species with an organ. Open the full gallery to share a filtered view.
+Open the returned file locally. Open the full gallery to share a filtered view.
 For example, append `?species=Wild+cherry` or `?group=Conifers&organ=needle`
 to its URL. Each item lists the associated models. The viewer
 fits each drawing to its own frame. OBJ export preserves the local coordinates
 of the displayed representative. When dimensions matter, load an alias by
-its exact name in Julia. Keep the archive and local preview private unless
-you have permission to redistribute the drawings.
+its exact name in Julia.
 
 ## Reading a historical drawing
 
 ### Bend a drawing along a traced midrib
 
-The local gallery includes estimated midrib guides for `feulit2` and
+The gallery includes estimated midrib guides for `feulit2` and
 `feumeri`. Switch from **Fixed** to **Parametric** to add bend and twist
 to the existing relief. The six vertices of `feulit2` still form four
 triangles, so the tip looks more angular than a finely sampled blade.
@@ -300,7 +342,7 @@ The inventory covers 1,024 historical drawing names. The search examined 246 DTA
 
 Of the remaining 908 names, 71 have usage evidence, 820 have inferred labels
 and 17 have an unknown organ. Grouping by organ leaves 818 historical cards
-and nine built-in examples. The 90 aliases cover 84 identical surfaces, five
+and ten built-in examples. The 90 aliases cover 84 identical surfaces, five
 uniform scale changes and one rounding difference. Different orientations,
 mirrored drawings and distinct needle outlines keep their own cards.
 
@@ -312,5 +354,5 @@ axes independently.
 
 To compare the browser and Julia poses, include `dev/check_organ_poses.jl`
 in the docs environment with Node on your path. Run `check_organ_poses()`
-for the public models or `check_organ_poses(historical=true)` locally
-to include the two traced drawings.
+to include the traced drawings or `check_organ_poses(historical=false)`
+to check the procedural examples alone.

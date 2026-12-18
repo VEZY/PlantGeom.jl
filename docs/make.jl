@@ -65,8 +65,7 @@ makedocs(;
     ]
 )
 
-# VitePress produces one output directory per deployment base. Keep private
-# shapes out of every publication, including previews on a populated depot.
+# VitePress produces one output directory per deployment base.
 for folder in readdir(joinpath(@__DIR__, "build"); join=true)
     isfile(joinpath(folder, "geometry", "organ_library.html")) || continue
     export_organ_library(joinpath(folder, "organ-library"))

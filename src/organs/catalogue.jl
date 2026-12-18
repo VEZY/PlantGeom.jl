@@ -1,9 +1,8 @@
-# These illustrations are part of PlantGeom. Historical coordinates live only
-# in the optional artifact. A catalogue query never reads a mesh.
 const _ORGAN_DRAWINGS = (
     ("cereal", "Cereal blade", :leaf, "Grasses", "A long blade, widest near its base."),
     ("broadleaf", "Tree leaf", :leaf, "Broadleaf trees", "A broad blade, widest at mid-length."),
     ("pinnate", "Pinnate leaf", :leaf, "", "Three leaflet pairs along a rachis and one terminal leaflet."),
+    ("bipinnate", "Bipinnate leaf", :leaf, "", "Eight pinnae each carry seven leaflets on a secondary rachis."),
     ("palmate", "Palmate leaf", :leaf, "", "Five leaflets meet at the tip of a shared petiole."),
     ("lobed", "Lobed leaf", :leaf, "", "One continuous blade. The lobes move with the midrib."),
     ("needle", "Conifer needle", :needle, "Conifers", "A narrow, tapered needle."),
@@ -13,28 +12,27 @@ const _ORGAN_DRAWINGS = (
 )
 _organ_table() = joinpath(pkgdir(@__MODULE__), "data", "amapsim.tsv")
 
-# Validate names once. Keep the installation path out of the precompiled image.
-const _HISTORICAL_NAMES = let table = _organ_table()
-    Base.include_dependency(table)
-    open(table) do io
-        readline(io)
-        names = Set{String}()
-        for line in eachline(io)
-            fields = split(line, '\t'; keepempty=true)
-            fields[9] == "keep" && push!(names, fields[1])
-        end
-        names
-    end
-end
+_drawing_archive() = joinpath(pkgdir(@__MODULE__), "data", "amapsim.tar")
 
-function _organ_artifact()
-    hash = Artifacts.artifact_hash("amapsim_symbols", joinpath(pkgdir(@__MODULE__), "Artifacts.toml"))
-    isnothing(hash) || !Artifacts.artifact_exists(hash) ? nothing : Artifacts.artifact_path(hash)
+# Index the uncompressed tar once during precompilation. Each request reads
+# just one SMB payload. No installation path or open file survives relocation.
+const _DRAWING_INDEX = let path = _drawing_archive()
+    Base.include_dependency(path)
+    entries = Dict{String,Tuple{Int64,Int64}}()
+    open(path) do io
+        Tar.list(io) do header
+            header.type == :file && endswith(header.path, ".smb") || return
+            name = chop(header.path; tail=4)
+            haskey(entries, name) && error("Duplicate drawing $name")
+            entries[name] = (position(io), header.size)
+        end
+    end
+    entries
 end
 
 function _builtin_drawings()
     map(_ORGAN_DRAWINGS) do (name, title, organ, group, evidence)
-        compound = name in ("pinnate", "palmate")
+        compound = name in ("pinnate", "palmate", "bipinnate")
         modes = compound ? [:fixed, :parametric] :
                 organ == :leaf ? [:fixed, :parametric, :mechanical] : [:fixed]
         (; name, title, organ, species=String[], group=isempty(group) ? String[] : [group],
@@ -46,7 +44,7 @@ end
 _organ_list(s) = String.(split(s, '|'; keepempty=false))
 
 # Hand-picked guide stations in the pinned drawings. The original points
-# stay in the local artifact. A traced profile is not an unloaded specimen.
+# stay in the archive. A traced profile is not an unloaded specimen.
 const _TRACED_BLADES = ("feulit2", "feueucasal", "feumeri")
 function _drawing_midrib(ref::RefMesh)
     ref.name in _TRACED_BLADES || throw(ArgumentError("No guide for $(ref.name)"))
@@ -98,14 +96,14 @@ List the shapes available locally. Filter by species or group (case-insensitive
 substring), organ or capability. For example, `mesh_catalogue(mode=:mechanical)`
 lists templates that accept a load. An illustrative shape has no species calibration.
 
-With the optional AMAPsim artifact installed, aliases are grouped for display.
+AMAPSim aliases are grouped for display. Set `historical=false` for procedural examples.
 Each `uses` entry records a declared association, including uses of aliases.
 Inferred labels are suggestions. A historical drawing has unknown mechanical state.
 """
 function mesh_catalogue(; historical::Bool=true, species=nothing, group=nothing,
                         organ=nothing, mode=nothing)
     rows = _builtin_drawings()
-    if historical && !isnothing(_organ_artifact())
+    if historical
         append!(rows, _historical_drawings())
     end
     matches(q, xs) = isnothing(q) || any(x -> occursin(lowercase(String(q)), lowercase(x)), xs)
@@ -131,30 +129,31 @@ function _fixed_reference(key::String)
         return RefMesh(key, _blossom_mesh(), RGB(0.90, 0.49, 0.39))
     end
 
-    # No path or extension supplied by the caller may escape the artifact.
-    if key in _HISTORICAL_NAMES
-        dir = _organ_artifact()
-        if !isnothing(dir) && isfile(joinpath(dir, key * ".smb"))
-            return RefMesh(key, _read_smb_mesh(read(joinpath(dir, key * ".smb"))))
-        end
+    entry = get(_DRAWING_INDEX, key, nothing)
+    isnothing(entry) && throw(ArgumentError("Unknown drawing $(repr(key)). See mesh_catalogue()."))
+    offset, size = entry
+    data = open(_drawing_archive()) do io
+        seek(io, offset)
+        read(io, size)
     end
-    throw(ArgumentError("Unavailable drawing $(repr(key)). See mesh_catalogue() and the optional AMAPsim collection."))
+    return RefMesh(key, _read_smb_mesh(data))
 end
 
 """
     reference_mesh(name; kwargs...)
 
-Get a fresh `RefMesh` for inspection, export or manual placement. The historical
-collection requires a local installation. Its SMB coordinates stay unchanged.
+Get a fresh `RefMesh` for inspection, export or manual placement. For an AMAPSim
+drawing, the original SMB coordinates are preserved by default.
 Use [`organ_prototype`](@ref) to place a shape on MTG nodes.
 
 For `:cereal`, `:broadleaf` and `:lobed`, supply developed `length`, maximum `width` and
 the shape parameters of [`organ_prototype`](@ref). For example,
 `reference_mesh(:cereal; length=0.5, width=0.05, bend=32, twist=15)`.
 This preview assumes a horizontal insertion along +X and gravity along −Z.
-For `:pinnate` and `:palmate`, use `bend` and `twist` on the support and
-`leaflet_bend` and `leaflet_twist` on its leaflets. All angles are in degrees.
-With the optional collection, `"feumeri"` and `"feulit2"` support added
+For `:pinnate`, `:bipinnate` and `:palmate`, use `bend` and `twist` on the support and
+`leaflet_bend` and `leaflet_twist` on its leaflets. Use `branch_bend` and
+`branch_twist` for intermediate axes. All angles are in degrees.
+The drawings `"feumeri"` and `"feulit2"` support added
 curvature using approximate midrib landmarks. With no keywords the original
 coordinates are returned unchanged.
 """
@@ -162,7 +161,7 @@ function reference_mesh(name::Union{Symbol,AbstractString}; kwargs...)
     key = String(name)
     if key in ("cereal", "broadleaf", "lobed")
         return _leaf_reference(Symbol(key); kwargs...)
-    elseif key in ("pinnate", "palmate")
+    elseif key in ("pinnate", "palmate", "bipinnate")
         return _compound_reference(Symbol(key); kwargs...)
     elseif key in _TRACED_BLADES && !isempty(kwargs)
         ref = _fixed_reference(key)

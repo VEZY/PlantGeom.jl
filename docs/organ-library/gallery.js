@@ -77,35 +77,40 @@
     }
     ctx.putImageData(image,0,0);
     if (!axes && !ribs) return;
+    const ox=(w*.5-(left+right)*.5*scale)/ratio, oy=(h*.5-(top+bottom)*.5*scale)/ratio;
+    const paths=[];
     ctx.save();
-    ctx.translate(w*.5-(left+right)*.5*scale,h*.5-(top+bottom)*.5*scale);
     ctx.scale(ratio,ratio);
     if(ribs) {
       const project=([x,y,z])=>{
         const u=x*ca-(y*sb+z*cb)*sa, v=y*cb-z*sb;
-        return [(u*ct-v*st)*scale/ratio,(-u*st-v*ct)*scale/ratio];
+        return [ox+(u*ct-v*st)*scale/ratio,oy+(-u*st-v*ct)*scale/ratio];
       };
       for(const [index,path] of model.skeleton.entries()) {
-        const [start,...rest]=path.map(project);
+        const id=model.axes?.[index].id ?? index;
+        const selected=id===model.selected, dense=id>0 && model.skeleton.length>24;
+        const points=path.map(project), start=points[0];
+        if(id) paths.push({id,points});
         ctx.beginPath();
         ctx.moveTo(...start);
-        for(const pt of rest) ctx.lineTo(...pt);
-        ctx.lineWidth=index ? 3.5 : 5;
+        for(let i=1;i<points.length;i++) ctx.lineTo(...points[i]);
+        ctx.lineWidth=selected || !id ? 5 : dense ? 2.4 : 3.5;
         ctx.strokeStyle="#263629";
         ctx.stroke();
-        ctx.lineWidth=index ? 1.7 : 2.8;
-        ctx.strokeStyle=index===model.selected ? "#ff8840" : index ? "#ffed92" : "#fcfaff";
+        ctx.lineWidth=selected || !id ? 2.8 : dense ? 1.2 : 1.7;
+        ctx.strokeStyle=selected ? "#ff8840" : id<0 ? "#70e2ff" : id ? "#ffed92" : "#fcfaff";
         ctx.stroke();
         ctx.beginPath();
-        ctx.arc(...start,3.8,0,Math.PI*2);
-        ctx.fillStyle="#e07128";
+        ctx.arc(...start,dense && !selected ? 1.8 : 3.8,0,Math.PI*2);
+        ctx.fillStyle=selected ? "#ff8840" : "#263629";
         ctx.fill();
         ctx.strokeStyle="#fff";
         ctx.lineWidth=1;
         ctx.stroke();
       }
     }
-    if(!axes) {ctx.restore();return;}
+    if(!axes) {ctx.restore();return paths;}
+    ctx.translate(ox,oy);
     ctx.lineWidth=2;
     ctx.font="bold 12px system-ui";
     ctx.textAlign="center";
@@ -124,6 +129,22 @@
     ctx.fillStyle="white";ctx.fill();
     ctx.strokeStyle="#35463b";ctx.stroke();
     ctx.restore();
+    return paths;
+  }
+
+  // Test in CSS pixels, in the same projection as the visible skeleton.
+  function nearestAxis(paths,x,y,tolerance) {
+    let best=tolerance*tolerance, hit;
+    for(const {id,points} of paths) {
+      for(let i=1;i<points.length;i++) {
+        const [a,b]=points[i-1], dx=points[i][0]-a, dy=points[i][1]-b;
+        const u=((x-a)*dx+(y-b)*dy)/(dx*dx+dy*dy || 1);
+        const t=Math.max(0,Math.min(1,u));
+        const d=(x-a-dx*t)**2+(y-b-dy*t)**2;
+        if(d<best) {best=d;hit=id;}
+      }
+    }
+    return hit;
   }
 
   // Classic scripts also work in a locally opened gallery with no HTTP server.
@@ -178,9 +199,17 @@
     return {...posed,organ:row.organ};
   }
 
-  function saveOBJ(name,{points,faces}) {
-    const id=name.replace(/[^\w.-]/g,"_");
-    const obj=["o "+id];
+  const project="https://github.com/VEZY/PlantGeom.jl";
+  const generated={credit:"PlantGeom.jl",license:"MIT",url:project+"/blob/main/LICENSE"};
+  const symbols={credit:"AMAPSim symbol library · AMAP (CIRAD)",license:"CC BY 4.0",
+                 url:"https://creativecommons.org/licenses/by/4.0/"};
+  const attribution=row=>row.source==="builtin" ? generated : symbols;
+  function saveOBJ(row,{points,faces}) {
+    const id=row.name.replace(/[^\w.-]/g,"_");
+    const {credit,license,url}=attribution(row);
+    const obj=["o "+id,"# "+credit,"# "+license+" "+url,"# "+project];
+    if(row.source!=="builtin") obj.push("# Converted from SMB to triangulated OBJ in the selected pose.");
+    obj.push("# "+get("[data-snippet]").textContent.replaceAll("\n"," "));
     for(let i=0;i<points.length;i+=3) obj.push("v "+points.slice(i,i+3).join(" "));
     for(let i=0;i<faces.length;i+=3) obj.push("f "+faces.slice(i,i+3).map(n=>n+1).join(" "));
     const a=document.createElement("a");
@@ -195,7 +224,7 @@
     const wire=get("[data-wire]"), axes=get("[data-axes]"), copy=get("[data-copy]");
     const save=get("[data-export]"), status=get("[data-status]"), message=get("[data-message]");
     const results=get(".mesh-results"), previous=get("[data-prev]"), next=get("[data-next]");
-    const pages=get(".mesh-pages select"), open=get("[data-open]");
+    const pages=get(".mesh-pages select"), open=get("[data-open]"), example=get("[data-example]");
     const facets=Array.from(document.querySelectorAll(".filters select"));
     const perPage=16, previews=new Map();
     const index=new Map(), terms=new Map();
@@ -220,7 +249,7 @@
       if(requested && !facet.disabled && (keys.has(requested) || (requested==="-" && keys.has(""))))
         facet.value=requested;
     }
-    let active, model, filtered, page=0, pitch, yaw, drag, pending=false, selection=0;
+    let active, model, filtered, page=0, pitch, yaw, drag, pending=false, selection=0, paths, selectAxis;
     const pressed=button=>button.getAttribute("aria-pressed")==="true";
     const panel=get(".pose"), sliders=get(".sliders"), mode=get("[data-behavior]");
     const wind=get("[data-wind]"), gpu=get("[data-gpu]"), ribs=get("[data-ribs]");
@@ -291,24 +320,28 @@
       if(panel.hidden) return;
       const opts=shape.options || {};
       const dims=mechanical ? {length:opts.length,width:opts.width} : {};
-      const leafletCount=compound ? shape.bindings.at(-1)[2] : 0;
-      let selected=0;
+      const skeleton=shape.bindings?.axes || [];
+      const branches=skeleton.filter(axis=>axis.id<0), leaflets=skeleton.filter(axis=>axis.id>0);
+      detail.classList.toggle("branched",branches.length>0);
+      let target=branches.length ? "branches" : "leaflets";
       const params={bend:opts.bend ?? opts.rest_bend ?? 0,twist:opts.twist || 0,
+                    branch_bend:opts.branch_bend || 0,branch_twist:opts.branch_twist || 0,
                     leaflet_bend:opts.leaflet_bend || 0,leaflet_twist:opts.leaflet_twist || 0,
                     load:opts.load ?? .1,rigidity:opts.rigidity ?? (opts.length===.5 ? .02 : .002)};
       mode.replaceChildren(...row.modes.map(m=>new Option(label(m),m)));
-      mode.value=opts.load ? "mechanical" : opts.bend ? "parametric" : "fixed";
+      mode.value=opts.load ? "mechanical" : compound || opts.bend ? "parametric" : "fixed";
       function update() {
         const p={...dims};
         if(mode.value==="mechanical") {
           Object.assign(p,{rest_bend:params.bend,twist:params.twist,load:params.load,rigidity:params.rigidity});
         } else if(mode.value==="parametric") {
           Object.assign(p,{bend:params.bend,twist:params.twist});
+          if(branches.length) Object.assign(p,{branch_bend:params.branch_bend,branch_twist:params.branch_twist});
           if(compound) Object.assign(p,{leaflet_bend:params.leaflet_bend,leaflet_twist:params.leaflet_twist});
         }
         const pose=compound ? window.compoundPose(row.name,p,shape) : window.bladePose(shape,p);
         if(shape.guide && mode.value==="fixed") pose.points=shape.points;
-        model={...pose,organ:row.organ,selected:mode.value==="fixed" ? null : selected || null};
+        model={...pose,organ:row.organ,selected:mode.value==="fixed" ? null : Number(target) || null};
         const args=Object.entries(p).map(([k,v])=>k+"="+JSON.stringify(v)).join(", ");
         get("[data-snippet]").textContent='reference_mesh("'+row.name+'"'+(args?"; "+args:"")+")";
         copy.textContent="Copy Julia";
@@ -316,16 +349,18 @@
       }
       function controls() {
         sliders.replaceChildren();
+        selectAxis=null;
         const gravity=mode.value==="mechanical";
-        const main=row.name==="pinnate"?"Rachis":row.name==="palmate"?"Petiole":"";
+        const main=row.name==="palmate" ? "Petiole" : compound ? "Rachis" : "";
+        const branch=target==="branches" || Number(target)<0;
         function adjust(key,title,max,min=-max,step=1,unit="°") {
-          const local=key.startsWith("leaflet_");
-          const value=params[key], single=local && selected;
-          const start=Array.isArray(value) ? value[(selected || 1)-1] : value;
+          const local=key.startsWith("leaflet_") || key.startsWith("branch_");
+          const value=params[key], single=local && Math.abs(Number(target));
+          const start=Array.isArray(value) ? value[(single || 1)-1] : value;
           const field=slider(title,start,min,max,step,unit,v=>{
             if(single) {
-              if(!Array.isArray(params[key])) params[key]=Array(leafletCount).fill(start);
-              params[key][selected-1]=v;
+              if(!Array.isArray(params[key])) params[key]=Array((branch ? branches : leaflets).length).fill(start);
+              params[key][single-1]=v;
             } else params[key]=v;
             update();
           });
@@ -338,18 +373,27 @@
             const label=document.createElement("label"), pick=document.createElement("select");
             label.className="behavior leaflet-select";
             label.append("Edit",pick);
-            pick.add(new Option("All leaflets",0));
-            for(let i=1;i<=leafletCount;i++) pick.add(new Option("Leaflet "+i,i));
-            pick.value=String(selected);
-            pick.onchange=()=>{
-              selected=Number(pick.value);
-              if(selected) {stopWind();ribs.setAttribute("aria-pressed","true");}
+            if(branches.length) pick.add(new Option("All pinnae","branches"));
+            pick.add(new Option("All leaflets","leaflets"));
+            for(const {id,parent} of [...branches,...leaflets]) {
+              const support=skeleton[parent].id;
+              const name=id<0 ? "Pinna "+(-id) : "Leaflet "+id;
+              pick.add(new Option(name+(support<0 ? " · Pinna "+(-support) : ""),id));
+            }
+            pick.value=String(target);
+            selectAxis=id=>{
+              target=id;
+              if(Number(id) && !running) ribs.setAttribute("aria-pressed","true");
               controls();
-              sliders.querySelector("select").focus();
+            };
+            pick.onchange=()=>{
+              selectAxis(pick.value);
+              sliders.querySelector("select").focus({preventScroll:true});
             };
             sliders.append(label);
-            adjust("leaflet_bend","Leaflet bend",75);
-            adjust("leaflet_twist","Leaflet twist",90);
+            const key=branch ? "branch_" : "leaflet_", name=branch ? "Pinna" : "Leaflet";
+            adjust(key+"bend",name+" bend",75);
+            adjust(key+"twist",name+" twist",90);
           }
           if(gravity) {
             const min=opts.length===.5 ? .01 : .001;
@@ -360,7 +404,9 @@
         if(running) addStrength();
         get("[data-note]").textContent=shape.guide ? "Estimated midrib · the drawing already includes its curvature."
           : gravity ? "Illustrative gravity load · updated relative to the unloaded blade."
-          : compound ? "Skeleton · support in white, leaflet midribs in yellow, selection in orange." : "";
+          : compound && mode.value!=="fixed" ? branches.length
+            ? "In Skeleton, click a blue pinna or a yellow leaflet. The selection turns orange."
+            : "In Skeleton, click a yellow leaflet to edit it. The selection turns orange." : "";
         update();
       }
       mode.onchange=controls;
@@ -371,7 +417,7 @@
       pending=true;
       requestAnimationFrame(()=>{
         pending=false;
-        if(model && !running) draw(view,model,pitch,yaw,pressed(wire),pressed(axes),pressed(ribs));
+        if(model && !running) paths=draw(view,model,pitch,yaw,pressed(wire),pressed(axes),pressed(ribs));
       });
     }
     function reset() { [pitch,yaw]=defaults(active); paint(); }
@@ -392,7 +438,9 @@
     async function show(row) {
       const token=++selection;
       active=row;
-      model=drag=null;
+      model=drag=paths=selectAxis=null;
+      example.hidden=!index.has("bipinnate") || row?.name==="bipinnate";
+      detail.classList.remove("branched");
       stopWind();
       panel.hidden=ribs.hidden=wind.hidden=true;
       ribs.setAttribute("aria-pressed","false");
@@ -404,8 +452,11 @@
       save.disabled=true;
       status.textContent="Loading shape…";
       get("[data-size]").textContent="";
-      const source={smb:"AMAPsim SMB",builtin:"Built in",amapsim:"AMAPsim"}[row.source] || label(row.source);
+      const source={smb:"AMAPSim SMB",builtin:"Built in",amapsim:"AMAPSim"}[row.source] || label(row.source);
       get("[data-origin]").textContent=label(row.organ)+" · "+source;
+      const {credit,license,url}=attribution(row), link=document.createElement("a");
+      Object.assign(link,{href:url,textContent:license,target:"_blank",rel:"noopener"});
+      get("[data-license]").replaceChildren(credit+" · ",link);
       get("[data-title]").textContent=row.title;
       get("[data-name]").textContent=row.name;
       get("[data-taxa]").textContent=[...new Set([...row.species,...row.group])].join(" · ");
@@ -542,6 +593,13 @@
       yaw=drag[3]-(e.clientY-drag[1])*.012;
       paint();
     };
+    view.onpointerup=e=>{
+      if(!drag || !e.isPrimary || running || !selectAxis || !pressed(ribs) || !paths) return;
+      if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>4) return;
+      const rect=view.getBoundingClientRect();
+      const hit=nearestAxis(paths,e.clientX-rect.left,e.clientY-rect.top,e.pointerType==="touch"?10:6);
+      if(hit) selectAxis(hit);
+    };
     view.onlostpointercapture=()=>{drag=null;};
     view.onkeydown=e=>{
       if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Home"].includes(e.key)) return;
@@ -562,7 +620,7 @@
         copy.textContent="Select & copy";
       }
     };
-    save.onclick=()=>{if(model) saveOBJ(active.name,model);};
+    save.onclick=()=>{if(model) saveOBJ(active,model);};
     search.value=params.get("q") || "";
     filter(params.get("mesh"));
     new ResizeObserver(()=>{

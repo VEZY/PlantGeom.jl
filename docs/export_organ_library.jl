@@ -1,18 +1,17 @@
 import JSON, PlantGeom
 
-# A per-page chunk keeps browsing and local file:// use independent of a Julia
-# server. Copy only the assets we own, never the source artifact or its paths.
-function export_organ_library(folder; historical=false)
-    historical && get(ENV, "CI", "false") == "true" &&
-        error("The historical drawing collection is for local previews only.")
+# Static chunks work over HTTP and file://. Ship only the selected shapes.
+function export_organ_library(folder; historical=true)
     rows = PlantGeom.mesh_catalogue(; historical)
-    historical && !any(r -> r.source === :amapsim, rows) &&
-        error("Install the optional AMAPsim collection before building a local preview.")
     isdir(folder) && !isempty(readdir(folder)) &&
         error("Export to an empty folder to avoid mixing collections.")
     mkpath(joinpath(folder, "data"))
     for file in ("index.html", "gallery.js", "gallery.css", "blades.js", "compound.js", "wind.js")
         cp(joinpath(@__DIR__, "organ-library", file), joinpath(folder, file))
+    end
+    if historical
+        cp(joinpath(pkgdir(PlantGeom), "data", "AMAPSim-LICENSE.md"),
+           joinpath(folder, "AMAPSim-LICENSE.md"))
     end
     # Keep known examples near the top and the unclassified shapes last.
     sort!(rows; by=r -> r.source === :builtin ? 0 :
@@ -27,6 +26,9 @@ function export_organ_library(folder; historical=false)
             # The snippet and OBJ describe exactly the geometry shown here.
             options = row.name == "cereal" ? (; length=0.5, width=0.05, bend=32, twist=18) :
                       row.name == "lobed" ? (; length=0.25, width=0.1625) :
+                      row.name == "bipinnate" ?
+                          (; bend=18, twist=8, branch_bend=20, branch_twist=6,
+                             leaflet_bend=14, leaflet_twist=8) :
                       row.name in ("pinnate", "palmate") ?
                           (; bend=18, twist=12, leaflet_bend=20, leaflet_twist=8) :
                       row.name == "broadleaf" ? (; length=0.25, width=0.10, rest_bend=6,
@@ -36,7 +38,7 @@ function export_organ_library(folder; historical=false)
             faces = Int[Int(i)-1 for f in gb.faces(mesh) for i in f]
             all(isfinite, points) && !isempty(faces) &&
                 all(i -> 0 <= i < length(points) ÷ 3, faces) || error("Invalid drawing $(row.name)")
-            if row.name in ("pinnate", "palmate")
+            if row.name in ("pinnate", "palmate", "bipinnate")
                 bindings = PlantGeom._compound_bindings(Symbol(row.name))
                 shapes[row.name] = (; bindings, faces, options)
             elseif :mechanical in row.modes

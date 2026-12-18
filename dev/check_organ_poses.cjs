@@ -11,10 +11,14 @@ for(const {name,params,points,faces} of cases) {
   const pose = shape.bindings ? window.compoundPose(name,params,shape) : window.bladePose(shape,params);
   assert.deepEqual(pose.faces,faces);
   assert.equal(pose.points.length,points.length);
-  assert.equal(pose.wind.length,points.length);
+  if(pose.axes) assert.equal(pose.vertices.length*3,points.length);
+  else assert.equal(pose.wind.length,points.length);
   for(let i=0;i<points.length;i++)
     assert.ok(Math.abs(pose.points[i]-points[i])<1e-7,name+" coordinate "+i);
-  const [carrier,...leaflets] = pose.skeleton;
-  for(const [base] of leaflets)
-    assert.ok(carrier.some(pt=>pt.every((v,i)=>Math.abs(v-base[i])<1e-10)));
+  for(let i=1; i<pose.skeleton.length; i++) {
+    const {parent}=pose.axes[i], base=pose.skeleton[i][0];
+    assert.ok(parent>=0 && parent<i);
+    assert.ok(pose.skeleton[parent].some(pt=>pt.every((v,k)=>Math.abs(v-base[k])<1e-10)),
+              name+" detached axis "+i);
+  }
 }

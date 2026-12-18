@@ -3,7 +3,7 @@ module PlantGeom
 using MultiScaleTreeGraph
 
 # For 3D (OPF):
-import Artifacts
+import Tar
 import CoordinateTransformations
 import CoordinateTransformations: Transformation, IdentityTransformation, Translation, LinearMap, AffineMap, ComposedTransformation
 import CoordinateTransformations: compose, ∘, recenter

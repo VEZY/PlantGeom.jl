@@ -3,8 +3,8 @@
   "use strict";
   const vertex = `#version 300 es
     layout(location=0) in vec3 point;
-    layout(location=1) in vec3 wind;  // rachis station, leaflet station, leaflet phase
-    layout(location=2) in vec3 pivot;
+    layout(location=1) in vec2 joint; // axis index, station along that axis
+    uniform highp sampler2D axes;     // two texels per axis, shared by every vertex
     uniform vec2 breeze;             // seconds, strength
     uniform vec3 rightAxis, upAxis;
     uniform vec4 frame;              // projected centre, clip scale
@@ -14,16 +14,29 @@
       return cos(a)*p + sin(a)*vec2(-p.y,p.x);
     }
     void main() {
-      float u=wind.x, v=wind.y, phase=wind.z, t=breeze.x;
-      float gust=.68*sin(2.6*t-1.3*u) + .32*sin(4.7*t-2.4*u);
-      float flutter=sin(7.4*t-2.9*v+phase);
-      // Local flutter dies away at the leaflet joint. All its vertices then
-      // inherit exactly the same motion as the attachment on the rachis.
-      vec3 p=point-pivot;
-      float leafletBend=breeze.y*v;
-      p.yz=turn(p.yz,leafletBend*(.22*flutter+.12*gust));
-      p.xz=turn(p.xz,leafletBend*.14*sin(5.3*t+phase-1.9*v));
-      p+=pivot;
+      vec3 p=point;
+      int axis=int(joint.x), columns=textureSize(axes,0).x/2;
+      float u=joint.y, t=breeze.x;
+      // Compose rotations from tip to root in the static pose. At a joint,
+      // skip the local motion entirely and inherit the parent's exact station.
+      while (axis>0) {
+        ivec2 pos=ivec2(2*(axis%columns),axis/columns);
+        vec4 pivot=texelFetch(axes,pos,0);
+        vec4 link=texelFetch(axes,pos+ivec2(1,0),0);
+        if (u>0.) {
+          float phase=link.y, blade=link.z;
+          float flutter=sin(mix(4.2,7.4,blade)*t-2.9*u+phase);
+          float gust=sin(2.6*t-1.3*link.x);
+          float bend=breeze.y*u*mix(.52,1.,blade);
+          p-=pivot.xyz;
+          p.yz=turn(p.yz,bend*(.22*flutter+.12*gust));
+          p.xz=turn(p.xz,bend*.14*sin(5.3*t+phase-1.9*u));
+          p+=pivot.xyz;
+        }
+        axis=int(pivot.w);
+        u=link.x;
+      }
+      float gust=.68*sin(2.6*t-1.3*u)+.32*sin(4.7*t-2.4*u);
       float mainBend=breeze.y*u;
       p.yz=turn(p.yz,mainBend*.15*sin(3.4*t-1.8*u));
       p.xz=turn(p.xz,mainBend*.14*gust);
@@ -42,34 +55,44 @@
       color=vec4(vec3(.196,.561,.329)*(.64+.52*light)+.125*pow(light,6.),1.);
     }`;
 
-  // Pack once per static pose. A phase identifies one leaflet, with its
-  // petiolule centre first at v=0. A simple blade just needs a base-to-tip u.
-  function attributes({points,wind}) {
+  // One fixed-size binding per vertex, even for nested pinnae. The shader
+  // walks the parent links, so the vertex layout never limits branching depth.
+  function attributes({points,wind,axes,vertices}) {
     let min=Infinity, max=-Infinity, radius=0;
-    const bases=new Map();
+    const origin=axes?.[0].base || [0,0,0];
     for(let i=0;i<points.length;i+=3) {
       min=Math.min(min,points[i]);
       max=Math.max(max,points[i]);
-      radius=Math.max(radius,Math.hypot(points[i],points[i+1],points[i+2]));
-      if(wind && wind[i+1]===0 && !bases.has(wind[i+2])) bases.set(wind[i+2],i);
+      radius=Math.max(radius,Math.hypot(points[i]-origin[0],points[i+1]-origin[1],
+                                       points[i+2]-origin[2]));
     }
-    const data=new Float32Array(points.length*3);
-    for(let i=0;i<points.length;i+=3) {
-      const base=wind && bases.get(wind[i+2]);
-      for(let j=0;j<3;j++) {
-        data[3*i+j]=points[i+j]/(radius || 1);
-        if(wind) data[3*i+3+j]=wind[i+j];
-        if(base!=null) data[3*i+6+j]=points[base+j]/(radius || 1);
-      }
-      if(!wind) data[3*i+3]=(points[i]-min)/(max-min || 1);
+    const data=new Float32Array(points.length/3*5);
+    for(let i=0;i<points.length/3;i++) {
+      for(let j=0;j<3;j++) data[5*i+j]=(points[3*i+j]-origin[j])/(radius || 1);
+      data[5*i+3]=axes ? vertices[i][0] : 0;
+      data[5*i+4]=axes ? vertices[i][1] : wind?.[3*i] ?? (points[3*i]-min)/(max-min || 1);
     }
-    return data;
+    const count=axes?.length || 1;
+    const columns=Math.ceil(Math.sqrt(count)), rows=Math.ceil(count/columns);
+    const links=new Float32Array(8*columns*rows);
+    for(let i=1;i<count;i++) {
+      const {parent,base,u,id}=axes[i];
+      // A strictly smaller index guarantees the shader always reaches the root.
+      if(!Number.isInteger(parent) || parent<0 || parent>=i)
+        throw Error("Wind axes must be in parent-first order");
+      for(let j=0;j<3;j++) links[8*i+j]=(base[j]-origin[j])/(radius || 1);
+      links[8*i+3]=parent;
+      links[8*i+4]=u;
+      links[8*i+5]=i*2.399963; // Distinct phase even for opposite leaflets.
+      links[8*i+6]=id>0 ? 1 : 0;
+    }
+    return {data,links,columns,rows};
   }
 
   window.plantWind=canvas=>{
     const gl=canvas.getContext("webgl2",{alpha:true,antialias:true});
     if(!gl) return null;
-    let program, vertices, indices, uniforms, current, data, camera;
+    let program, vertices, indices, texture, uniforms, current, data, camera;
     function release() {
       if(program) {
         gl.useProgram(null);
@@ -77,7 +100,8 @@
       }
       if(vertices) gl.deleteBuffer(vertices);
       if(indices) gl.deleteBuffer(indices);
-      program=vertices=indices=uniforms=current=data=camera=null;
+      if(texture) gl.deleteTexture(texture);
+      program=vertices=indices=texture=uniforms=current=data=camera=null;
     }
     function setup() {
       try {
@@ -102,10 +126,14 @@
         indices=gl.createBuffer();
         gl.bindBuffer(gl.ARRAY_BUFFER,vertices);
         gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices);
-        for(let i=0;i<3;i++) {
-          gl.enableVertexAttribArray(i);
-          gl.vertexAttribPointer(i,3,gl.FLOAT,false,36,12*i);
-        }
+        gl.enableVertexAttribArray(0);
+        gl.enableVertexAttribArray(1);
+        gl.vertexAttribPointer(0,3,gl.FLOAT,false,20,0);
+        gl.vertexAttribPointer(1,2,gl.FLOAT,false,20,12);
+        texture=gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D,texture);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
         return true;
       } catch(error) {
         release();
@@ -123,13 +151,13 @@
       gl.uniform3fv(uniforms.rightAxis,x);
       gl.uniform3fv(uniforms.upAxis,y);
       let l=Infinity,r=-Infinity,b=Infinity,t=-Infinity;
-      for(let i=0;i<data.length;i+=9) {
+      for(let i=0;i<data.length;i+=5) {
         const a=data[i]*x[0]+data[i+1]*x[1]+data[i+2]*x[2];
         const c=data[i]*y[0]+data[i+1]*y[1]+data[i+2]*y[2];
         l=Math.min(l,a); r=Math.max(r,a);
         b=Math.min(b,c); t=Math.max(t,c);
       }
-      const margin=(current.wind ? .39 : .24)*strength;
+      const margin=(current.axes ? .42 : .28)*strength;
       const scale=Math.min(w/Math.max((r-l)/.85,r-l+margin,1e-8),
                            h/Math.max((t-b)/.85,t-b+margin,1e-8));
       gl.uniform4f(uniforms.frame,(l+r)/2,(b+t)/2,2*scale/w,2*scale/h);
@@ -142,8 +170,11 @@
       if(canvas.width!==w) canvas.width=w;
       if(canvas.height!==h) canvas.height=h;
       if(current!==model) {
+        const packed=attributes(model);
         current=model;
-        data=attributes(model);
+        data=packed.data;
+        gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,2*packed.columns,packed.rows,0,
+                      gl.RGBA,gl.FLOAT,packed.links);
         gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);
         gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(model.faces),gl.STATIC_DRAW);
         camera=null;
