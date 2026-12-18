@@ -10,6 +10,8 @@
   const defaults = row => [row.organ==="flower" ? 1.32 : .38, .52];
   const fmt = n => n.toLocaleString("en-US");
   const label = s => s.replaceAll("_"," ").replace(/^./, c=>c.toUpperCase());
+  const guides={compound:"Estimated compound",blade:"Estimated blade",traced:"Traced",
+                procedural:"Procedural",none:"No guide"};
   const fold = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const get = selector => document.querySelector(selector);
   const embedded = window.self !== window.top;
@@ -190,7 +192,7 @@
     }
     await chunks.get(chunk);
     const shape=window.plantShapes[name];
-    const posed=shape.bindings ? window.compoundPose(name,shape.options,shape) : shape;
+    const posed=shape.bindings && !shape.points ? window.compoundPose(name,shape.options,shape) : shape;
     const {points,faces}=posed;
     if(!points.length || points.length%3 || !faces.length || faces.length%3 ||
        !points.every(Number.isFinite) ||
@@ -225,6 +227,7 @@
     const save=get("[data-export]"), status=get("[data-status]"), message=get("[data-message]");
     const results=get(".mesh-results"), previous=get("[data-prev]"), next=get("[data-next]");
     const pages=get(".mesh-pages select"), open=get("[data-open]"), example=get("[data-example]");
+    const estimate=get("[data-estimate]");
     const facets=Array.from(document.querySelectorAll(".filters select"));
     const perPage=16, previews=new Map();
     const index=new Map(), terms=new Map();
@@ -235,14 +238,21 @@
     for(const row of rows) {
       index.set(row.name,row);
       for(const alias of row.aliases) if(!index.has(alias)) index.set(alias,row);
-      terms.set(row,fold([row.title,row.name,row.organ,row.source,row.evidence,...row.group,...row.species,
+      terms.set(row,fold([row.title,row.name,row.organ,row.source,row.evidence,guides[row.skeleton],...row.group,...row.species,
                           ...row.aliases,...row.uses,...row.modes].join(" ")));
     }
+    const featured=index.get("feujaca")?.skeleton==="compound" ? index.get("feujaca")
+      : rows.find(row=>row.skeleton==="compound");
+    if(featured) estimate.href="?mesh="+encodeURIComponent(featured.name)+"&overlay=skeleton";
     const params=new URLSearchParams(location.search);
     for(const facet of facets) {
       const keys=new Set(rows.flatMap(r=>values(r,facet.id)));
-      for(const key of [...keys].sort((a,b)=>a.localeCompare(b,"en")))
-        facet.add(new Option(key ? label(key) : "Unspecified",key || "-"));
+      if(facet.id==="skeleton") {
+        for(const [key,name] of Object.entries(guides)) if(keys.has(key)) facet.add(new Option(name,key));
+      } else {
+        for(const key of [...keys].sort((a,b)=>a.localeCompare(b,"en")))
+          facet.add(new Option(key ? label(key) : "Unspecified",key || "-"));
+      }
       facet.disabled=keys.size<2;
       if(facet.disabled && facet.id==="species") facet.options[0].textContent="No species data";
       const requested=params.get(facet.id);
@@ -258,7 +268,7 @@
     function animate(now) {
       frame=0;
       if(!running || !visible || document.hidden) return;
-      if(!renderer.draw(model,pitch,yaw,now/1000,strength)) {
+      if(!renderer.draw(model.preview || model,pitch,yaw,now/1000,strength)) {
         stopWind();
         windNote.textContent="3D context lost. Try Wind again after recovery.";
         return;
@@ -281,6 +291,12 @@
       get("[data-strength]")?.remove();
       paint();
     }
+    function enableAngles() {
+      if(mode.value==="fixed" && active.source!=="builtin") {
+        mode.value="parametric";
+        mode.onchange();
+      }
+    }
     wind.onclick=()=>{
       if(running) return stopWind();
       renderer ||= window.plantWind(gpu);
@@ -288,7 +304,9 @@
         windNote.textContent="Wind requires WebGL 2. Static poses are still available.";
         return;
       }
+      enableAngles();
       for(const button of [wire,axes,ribs]) button.setAttribute("aria-pressed","false");
+      share(active);
       wind.setAttribute("aria-pressed","true");
       windNote.textContent="Visual wind · Julia and OBJ keep the static pose.";
       running=true;
@@ -322,14 +340,17 @@
       const dims=mechanical ? {length:opts.length,width:opts.width} : {};
       const skeleton=shape.bindings?.axes || [];
       const branches=skeleton.filter(axis=>axis.id<0), leaflets=skeleton.filter(axis=>axis.id>0);
-      detail.classList.toggle("branched",branches.length>0);
+      const historical=row.source!=="builtin";
+      const support=historical ? "Branch" : "Pinna", side=historical ? "Axis" : "Leaflet";
+      detail.classList.toggle("branched",branches.length>0 || leaflets.length>12);
       let target=branches.length ? "branches" : "leaflets";
       const params={bend:opts.bend ?? opts.rest_bend ?? 0,twist:opts.twist || 0,
                     branch_bend:opts.branch_bend || 0,branch_twist:opts.branch_twist || 0,
                     leaflet_bend:opts.leaflet_bend || 0,leaflet_twist:opts.leaflet_twist || 0,
                     load:opts.load ?? .1,rigidity:opts.rigidity ?? (opts.length===.5 ? .02 : .002)};
       mode.replaceChildren(...row.modes.map(m=>new Option(label(m),m)));
-      mode.value=opts.load ? "mechanical" : compound || opts.bend ? "parametric" : "fixed";
+      if(historical) mode.value=pressed(ribs) ? "parametric" : "fixed";
+      else mode.value=opts.load ? "mechanical" : compound || opts.bend ? "parametric" : "fixed";
       function update() {
         const p={...dims};
         if(mode.value==="mechanical") {
@@ -340,8 +361,12 @@
           if(compound) Object.assign(p,{leaflet_bend:params.leaflet_bend,leaflet_twist:params.leaflet_twist});
         }
         const pose=compound ? window.compoundPose(row.name,p,shape) : window.bladePose(shape,p);
-        if(shape.guide && mode.value==="fixed") pose.points=shape.points;
+        if(historical && mode.value==="fixed") pose.points=shape.points;
         model={...pose,organ:row.organ,selected:mode.value==="fixed" ? null : Number(target) || null};
+        const preview=shape.bindings?.segments && mode.value==="parametric"
+          ? window.supportPreview(pose) : pose;
+        if(preview!==pose) model.preview={...preview,organ:row.organ};
+        get("[data-bridges]").hidden=!model.preview;
         const args=Object.entries(p).map(([k,v])=>k+"="+JSON.stringify(v)).join(", ");
         get("[data-snippet]").textContent='reference_mesh("'+row.name+'"'+(args?"; "+args:"")+")";
         copy.textContent="Copy Julia";
@@ -349,9 +374,17 @@
       }
       function controls() {
         sliders.replaceChildren();
-        selectAxis=null;
+        selectAxis=compound ? id=>{
+          target=id;
+          mode.value="parametric";
+          if(Number(id) && !running && !pressed(ribs)) {
+            ribs.setAttribute("aria-pressed","true");
+            share(row);
+          }
+          controls();
+        } : null;
         const gravity=mode.value==="mechanical";
-        const main=row.name==="palmate" ? "Petiole" : compound ? "Rachis" : "";
+        const main=compound ? historical ? "Main" : row.name==="palmate" ? "Petiole" : "Rachis" : "";
         const branch=target==="branches" || Number(target)<0;
         function adjust(key,title,max,min=-max,step=1,unit="°") {
           const local=key.startsWith("leaflet_") || key.startsWith("branch_");
@@ -373,25 +406,20 @@
             const label=document.createElement("label"), pick=document.createElement("select");
             label.className="behavior leaflet-select";
             label.append("Edit",pick);
-            if(branches.length) pick.add(new Option("All pinnae","branches"));
-            pick.add(new Option("All leaflets","leaflets"));
+            if(branches.length) pick.add(new Option(historical ? "All branches" : "All pinnae","branches"));
+            pick.add(new Option(historical ? "All side axes" : "All leaflets","leaflets"));
             for(const {id,parent} of [...branches,...leaflets]) {
-              const support=skeleton[parent].id;
-              const name=id<0 ? "Pinna "+(-id) : "Leaflet "+id;
-              pick.add(new Option(name+(support<0 ? " · Pinna "+(-support) : ""),id));
+              const parentId=skeleton[parent].id;
+              const name=(id<0 ? support : side)+" "+Math.abs(id);
+              pick.add(new Option(name+(parentId<0 ? " · "+support+" "+(-parentId) : ""),id));
             }
             pick.value=String(target);
-            selectAxis=id=>{
-              target=id;
-              if(Number(id) && !running) ribs.setAttribute("aria-pressed","true");
-              controls();
-            };
             pick.onchange=()=>{
               selectAxis(pick.value);
               sliders.querySelector("select").focus({preventScroll:true});
             };
             sliders.append(label);
-            const key=branch ? "branch_" : "leaflet_", name=branch ? "Pinna" : "Leaflet";
+            const key=branch ? "branch_" : "leaflet_", name=branch ? support : side;
             adjust(key+"bend",name+" bend",75);
             adjust(key+"twist",name+" twist",90);
           }
@@ -402,7 +430,9 @@
           }
         }
         if(running) addStrength();
-        get("[data-note]").textContent=shape.guide ? "Estimated midrib · the drawing already includes its curvature."
+        get("[data-note]").textContent=historical
+          ? compound ? "Estimated axes can follow lobes or leaflets. Original load unknown. Click a side axis in Skeleton to edit it."
+            : "Bend adds to the drawing’s curvature. The original load is unknown."
           : gravity ? "Illustrative gravity load · updated relative to the unloaded blade."
           : compound && mode.value!=="fixed" ? branches.length
             ? "In Skeleton, click a blue pinna or a yellow leaflet. The selection turns orange."
@@ -417,12 +447,17 @@
       pending=true;
       requestAnimationFrame(()=>{
         pending=false;
-        if(model && !running) paths=draw(view,model,pitch,yaw,pressed(wire),pressed(axes),pressed(ribs));
+        if(!model || running) return;
+        const shaded=model.preview && !pressed(wire) && !pressed(ribs);
+        paths=draw(view,shaded ? model.preview : model,pitch,yaw,pressed(wire),pressed(axes),pressed(ribs));
       });
     }
     function reset() { [pitch,yaw]=defaults(active); paint(); }
     function share(row) {
       const url=new URL(location.href);
+      estimate.hidden=!featured || (row===featured && pressed(ribs));
+      if(pressed(ribs)) url.searchParams.set("overlay","skeleton");
+      else url.searchParams.delete("overlay");
       if(row) url.searchParams.set("mesh",row.name);
       else url.searchParams.delete("mesh");
       for(const field of facets) {
@@ -443,7 +478,8 @@
       detail.classList.remove("branched");
       stopWind();
       panel.hidden=ribs.hidden=wind.hidden=true;
-      ribs.setAttribute("aria-pressed","false");
+      const overlay=token===1 ? params.get("overlay")==="skeleton" : pressed(ribs);
+      ribs.setAttribute("aria-pressed",!!(overlay && row?.modes.includes("parametric")));
       detail.hidden=!row;
       share(row);
       if(!row) return;
@@ -466,8 +502,10 @@
         return tag;
       }));
       const state=document.createElement("small");
-      state.textContent=row.state==="rest" ? "Rest template" :
-        row.source==="builtin" ? "" : "Reference state · "+label(row.state);
+      const guide=guides[row.skeleton];
+      state.textContent=row.skeleton==="none" ? guide : "Skeleton · "+guide;
+      if(row.state==="rest") state.textContent+=" · Rest template";
+      else if(row.source!=="builtin" && row.skeleton==="none") state.textContent+=" · "+label(row.state)+" reference state";
       get("[data-modes]").append(state);
       get("[data-evidence]").textContent=[label(row.confidence),row.evidence].filter(Boolean).join(" · ");
       const record=get("[data-record]");
@@ -541,6 +579,11 @@
         id.textContent=row.name;
         canvas.setAttribute("aria-hidden","true");
         button.append(canvas,title,id);
+        if(row.skeleton!=="none") {
+          const hint=document.createElement("small");
+          hint.textContent=guides[row.skeleton];
+          button.append(hint);
+        }
         button.setAttribute("aria-pressed",active===row);
         button.onclick=()=>{
           show(row);
@@ -580,6 +623,10 @@
     for(const toggle of [wire,axes,ribs]) toggle.onclick=()=>{
       if(running) stopWind();
       toggle.setAttribute("aria-pressed",!pressed(toggle));
+      if(toggle===ribs) {
+        if(pressed(ribs)) enableAngles();
+        share(active);
+      }
       paint();
     };
     view.onpointerdown=e=>{
