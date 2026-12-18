@@ -1,10 +1,12 @@
 using CairoMakie
 using Bonito
+import Plots
 using PlantGeom
 using Statistics
 using Documenter
 using DocumenterVitepress
 using PlantSimEngine
+include("export_organ_library.jl")
 
 # Run this with hot-reload from docs: `npm run docs:dev`
 # Kill the server: `pkill -f vitepress`
@@ -50,6 +52,7 @@ makedocs(;
                 ],
             ],
             "Reference meshes" => [
+                "Organ library" => "geometry/organ_library.md",
                 "Reference Meshes" => "geometry/refmesh.md",
                 "Procedural / Extrusion Geometry" => "geometry/procedural_geometry.md",
                 "Prototype Mesh API" => "geometry/prototype_mesh_api.md",
@@ -61,6 +64,12 @@ makedocs(;
         "For developers" => "architecture.md",
     ]
 )
+
+# VitePress produces one output directory per deployment base.
+for folder in readdir(joinpath(@__DIR__, "build"); join=true)
+    isfile(joinpath(folder, "geometry", "organ_library.html")) || continue
+    export_organ_library(joinpath(folder, "organ-library"))
+end
 
 DocumenterVitepress.deploydocs(;
     repo="github.com/VEZY/PlantGeom.jl",

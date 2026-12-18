@@ -1,0 +1,5 @@
+# Full legacy collection for the AMAPSim C++ comparison only. The curated
+# gallery reads data/amapsim.tar directly, including on an empty Julia depot.
+[amapsim_symbols]
+git-tree-sha1 = "1c4f8667ea2b05d98d97587f3bb62f10f50ecb7d"
+lazy = true

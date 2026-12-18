@@ -1,0 +1,1025 @@
+name	organ	species	group	title	evidence	confidence	uses	decision	representative
+achapo	other			Polygonal end cap	Cap-like geometry in the chap series. No organ or taxon was established.	inferred		internode	-
+anse00	other			Handle	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+anse01	other			Handle	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+ansette	other			Handle	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+auto	other			Car	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+bras1	other			Figure limb	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+bras2	other			Figure limb	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+break	other			Estate car	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+brik001	other			Brick panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+brik002	other			Brick panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+brik003	other			Brick panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+brik004	other			Brick panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+brik005	other			Brick panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+brik006	other			Brick panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+brik007	other			Brick panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+brik008	other			Brick panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+brik009	other			Brick panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+brik010	other			Brick panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+carr001	other			Square panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+carr002	other			Square panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+carre	other			Square panel	The drawing is a prop or a generic geometric primitive.	linked	carre #21|carre #23|essai|serre_|serre_.couleurs|serre_.vert|serrei|serreirr|titi	nonplant	-
+carrec	other			Square panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+cchapo	other			Polygonal end cap	Cap-like geometry in the chap series. No organ or taxon was established.	inferred		internode	-
+chap107	other			Polygonal end cap	Cap-like geometry in the chap series. No organ or taxon was established.	inferred		internode	-
+chap109	other			Polygonal end cap	Cap-like geometry in the chap series. No organ or taxon was established.	inferred		internode	-
+chap109b	other			Polygonal end cap	Cap-like geometry in the chap series. No organ or taxon was established.	inferred		internode	-
+chapeau	other			Polygonal end cap	Cap-like geometry in the chap series. No organ or taxon was established.	inferred		internode	-
+chapeau1	other			Polygonal end cap	Cap-like geometry in the chap series. No organ or taxon was established.	inferred		internode	-
+chapeau2	other			Polygonal end cap	Cap-like geometry in the chap series. No organ or taxon was established.	inferred		internode	-
+chapo06	other			Polygonal end cap	Cap-like geometry in the chap series. No organ or taxon was established.	inferred		internode	-
+chapo061	other			Polygonal end cap	Cap-like geometry in the chap series. No organ or taxon was established.	inferred		internode	-
+chapo07	other			Polygonal end cap	Cap-like geometry in the chap series. No organ or taxon was established.	inferred		internode	-
+ciel	other			Sky panel	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+cinq	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #5|chif006x06 #15|chif006x06 #25|chif006x06 #35|chif013 #5	nonplant	-
+cubeo01	other			Cube	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+cubephy	other			Cube	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+cyl101	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+cyl102	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+cyl103	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+cyl104	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+cyl105	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	Aesculus_a000025 #4|feuxbg #1|PalmTree_ #4|voxbg #1|voxhd #1|Principes (spear section)	internode	-
+cyl106	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	Principes (frond)	internode	-
+cyl107	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	Principes (spear and stump)	internode	-
+cyl108	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	Principes (stem)	internode	-
+cyl109	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	PalmTree_ #0|Principes (internode)	internode	-
+cyl110	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	Principes (pinna)	internode	-
+cyl112	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	Aesculus_a000025 #1|Aesculus_a000025 #2|Aesculus_a000025 #3	internode	-
+cyl115	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+cyl125	stem			Cylinder segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	pb #1	internode	-
+deux	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #2|chif006x06 #12|chif006x06 #22|chif006x06 #32|chif013 #2	nonplant	-
+entn101	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	mod_Corner #3|mod_corner #3|mod_hol #3|mod_holt #3|mod_holtum #3|mod_tomli #3	internode	-
+entn102	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+entn103	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	mod_Corner #2|mod_corner #2|mod_hol #2|mod_holt #2|mod_holtum #2|mod_tomli #2	internode	-
+entn104	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	mod_Corner #4|mod_corner #4|mod_hol #4|mod_holt #4|mod_holtum #4|mod_tomli #4	internode	-
+entn105	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	acacia #1|accacia #1|accacia1avecfeuilles #1|accaciaelag #1|accacianew #1|age #1|all #1|amapsim #1|cecropia #1|CocoracR1vb #1|corner #1|coul006x06|coul006x17|coul013|coul053|coul103|coul501|default #1|euca_pf #1|euca_pf #3|euca_pf #4|euca_pf #5|euca_pf #6|eucapf #1|eucapf #3|eucapf #4|eucapf #5|eucapf #6|eucapf1cap #1|eucapf1cap #3|eucapf1cap #4|eucapf1cap #5|eucapf1cap #6|fagus #1|feuxhd #1|maize #1|markov_delayed #1|markov_immediate #1|mod_attim #1|mod_attim #2|mod_attim #3|mod_attim #4|mod_Attims #1|mod_Attims #2|mod_Attims #3|mod_Attims #4|mod_aubre #1|mod_aubre #2|mod_aubre #3|mod_aubre #4|mod_Aubreville #1|mod_Aubreville #2|mod_Aubreville #3|mod_Aubreville #4|mod_color #1|mod_color #2|mod_color #3|mod_color #4|mod_color #5|mod_color #6|mod_corn #1|mod_corn #2|mod_corn #3|mod_corn #4|mod_Corner #1|mod_Corner #2|mod_Corner #3|mod_Corner #4|mod_corner #1|mod_fage #1|mod_fage #2|mod_fage #3|mod_fage #4|mod_Fagerlind #1|mod_Fagerlind #2|mod_Fagerlind #3|mod_Fagerlind #4|mod_hol #1|mod_holt #1|mod_Holttum #1|mod_Holttum #2|mod_Holttum #3|mod_Holttum #4|mod_holtum #1|mod_korib #1|mod_korib #2|mod_korib #3|mod_korib #4|mod_Koriba #1|mod_Koriba #2|mod_Koriba #3|mod_Koriba #4|mod_leeuw #1|mod_leeuw #2|mod_leeuw #3|mod_leeuw #4|mod_Leeuwenberg #1|mod_Leeuwenberg #2|mod_Leeuwenberg #3|mod_Leeuwenberg #4|mod_mange #1|mod_mange #2|mod_mange #3|mod_mange #4|mod_Mangenot #1|mod_Mangenot #2|mod_Mangenot #3|mod_Mangenot #4|mod_mass #1|mod_mass #2|mod_mass #3|mod_mass #4|mod_Massart #1|mod_Massart #2|mod_Massart #3|mod_Massart #4|mod_noze #1|mod_noze #2|mod_noze #3|mod_noze #4|mod_Nozeran #1|mod_Nozeran #2|mod_Nozeran #3|mod_Nozeran #4|mod_peti #1|mod_peti #2|mod_peti #3|mod_peti #4|mod_Petit #1|mod_Petit #2|mod_Petit #3|mod_Petit #4|mod_prev #1|mod_prev #2|mod_prev #3|mod_prev #4|mod_Prevost #1|mod_Prevost #2|mod_Prevost #3|mod_Prevost #4|mod_Rauh #1|mod_Rauh #2|mod_Rauh #3|mod_Rauh #4|mod_rauh #1|mod_rauh #2|mod_rauh #3|mod_rauh #4|mod_Roux #1|mod_Roux #2|mod_Roux #3|mod_Roux #4|mod_roux #1|mod_roux #2|mod_roux #3|mod_roux #4|mod_scar #1|mod_scar #2|mod_scar #3|mod_scar #4|mod_Scarrone #1|mod_Scarrone #2|mod_Scarrone #3|mod_Scarrone #4|mod_tomli #1|mod_Tomlinson #1|mod_Tomlinson #2|mod_Tomlinson #3|mod_Tomlinson #4|mod_Troll #1|mod_Troll #2|mod_Troll #3|mod_Troll #4|mod_troll #1|mod_troll #2|mod_troll #3|mod_troll #4|ModArchi_|ModArchi_Chamberlain|ModArchi_Corner|ModArchi_Holttum|palm #1|palmrac #1|pb #6|pb #7|pb #8|peach12budtest #1|pinmar #1|pinmarcap #1|pinoir #1|pinoirwl #1|planteavecfeuille #1|polycyc #1|popul_test #1|prunu_w_new #1|rauh #1|ref|semimarkov_delayed #1|semimarkov_immediate #1|syl|sympod #1|tata #1|tata #2|tata #3|tata #4|tata #5|tesnav #1|test #1|test #2|test #3|test #4|testfw #1|testfwnp #1|testpruning #1|theo|theoracorig #1|trauma #1	internode	-
+entn106	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	Coco #1|Cocos #1|pisum #1|pisum_afila #1	internode	-
+entn107	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+entn109	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+entn112	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+entn115	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+entn125	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	Cocorac #8|Cocorac #208|CocoracR #8|CocoracR #208	internode	-
+entn909	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+entnlux	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+entnpisum_afila	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+entnpisum_feuillu	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+entnpot	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+fentn105	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	amapsim #1|CheryTree #1|merisier #1|pinewnewV #1|pinsyl #1	internode	-
+huit	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #8|chif006x06 #18|chif006x06 #28|chif013 #8	nonplant	-
+jambe1	other			Figure limb	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+jambe2	other			Figure limb	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+motcube	other			Cube	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nentn105	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	amapsim|ANG|AXG|BRP|Cocorac|Cocorac_coul|CocoracR|corner #1|cornerF #1|CTN|DMG|DRP|DTP|elisa_|Eucapf #1|Eucapf #3|Eucapf #4|Eucapf #5|Eucapf #6|Eucapf #7|Eucapf #9|Eucapf #10|eucapf #1|eucapf #3|eucapf #4|eucapf #5|eucapf #6|eucapf #7|eucapf #9|eucapf #10|Eucapf1Plante|Eucapf1Plante_09|fagus #1|GRP|holtum #1|leeuwenberg #1|leeuwenbergF #1|LNG|melangefagus #1|melangeprunus #1|MTP|PNT|PRP|prunus #1|rauh #1|rauhB #1|SPG|theorac|theoraccoul|toto|TUTORIAL|tutu	internode	-
+nentn106	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	amapsim #1|amapsim #7|amapsim #11|amapsim #12|carre #1|carre #2|carre #3|carre #4|carre #11|carre #12|carre #13|carre #14|coul|coul20|elaeis #1|elaeis #7|elaeis #11|elaeis #12|essai|serre_|serre_.couleurs|serre_.vert|serrei|serreirr|titi|turtle #1	internode	-
+nentn125	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	linked	GL_PNN (internode)	internode	-
+nentnpisum_afila	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+nentnpisum_afisimpl	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+nentnpisum_aladin	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+nentnpisumas	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+nentp106	stem			Internode segment	Generic axial primitive. The botanical use depends on the drawing table.	inferred		internode	-
+neuf	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #9|chif006x06 #19|chif006x06 #29|chif013 #9	nonplant	-
+nombre_00	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nombre_01	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nombre_02	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nombre_03	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nombre_04	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nombre_05	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nombre_06	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nombre_07	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nombre_08	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nombre_09	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nombre_11	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nombre_21	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+nombre_31	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+oeuf	other			Ovoid primitive	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+oeuf01	other			Ovoid primitive	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+oeuflng	other			Ovoid primitive	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+onze	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #11|chif013 #11	nonplant	-
+pierre	other			Stone	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+pneus	other			Wheels	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+quatre	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #4|chif006x06 #14|chif006x06 #24|chif006x06 #34|chif013 #4	nonplant	-
+roc1	other			Stone	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+roc2	other			Stone	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+roc3	other			Stone	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+roc4	other			Stone	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+roc5	other			Stone	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+roc6	other			Stone	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+sept	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #7|chif006x06 #17|chif006x06 #27|chif013 #7	nonplant	-
+site	other			Scenery	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+six	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #6|chif006x06 #16|chif006x06 #26|chif013 #6	nonplant	-
+trai101	other			Line primitive	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+trentetun	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #31	nonplant	-
+trois	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #3|chif006x06 #13|chif006x06 #23|chif006x06 #33|chif013 #3	nonplant	-
+un	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #1|chif013 #1	nonplant	-
+un2	other			Numeral	The drawing is a prop or a generic geometric primitive.	inferred		nonplant	-
+vingtetun	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #21	nonplant	-
+zero	other			Numeral	The drawing is a prop or a generic geometric primitive.	linked	chif006x06 #10|chif006x06 #20|chif006x06 #30|chif013 #10	nonplant	-
+abracp	leaf			Leaf with a short stalk	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	abracp
+abricot	fruit			Apricot-shaped fruit	The name suggests an apricot. The symbol is also a generic test object in unrelated drawing tables.	linked	amapsim #99|ANG #99|AXG #99|BRP #99|chif006x06 #37|chif013 #13|coul006x06 #37|coul006x17 #121|coul013 #13|coul053 #53|coul103 #103|CTN #99|DMG #99|DRP #99|DTP #99|elisa_ #99|Eucapf #8|eucapf #8|Eucapf1Plante #8|GRP #99|LNG #99|ModArchi_ #121|ModArchi_Chamberlain #103|ModArchi_Corner #103|ModArchi_Holttum #103|MTP #99|peach12budtest #3|PNT #99|PRP #99|ref #99|SPG #99|syl #99|toto #99|TUTORIAL #99|tutu #99	keep	abricot
+afbelid	leaf			Paired blade, right	Declared as symbol 12 in the theo table. The pair appears to show a blade. The species is unclear.	linked	theo #12	keep	afbelid
+afbelig	leaf			Paired blade, left	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	afbelig
+afbfeud	leaf			Paired blade, right	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	afbfeud
+afbfeug	leaf			Paired blade, left	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	afbfeug
+afbglad	leaf			Paired blade, right	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	afbglad
+afbglag	leaf			Paired blade, left	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	afbglag
+afbherd	leaf			Paired blade, right	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	afbherd
+afbherg	leaf			Paired blade, left	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	afbherg
+afbradd	leaf			Paired blade, right	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	afbradd
+afbradg	leaf			Paired blade, left	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	afbradg
+afca1_1	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca1_1
+afca1_2	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca1_2
+afca1_3	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca1_3
+afca1_4	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca1_4
+afca1_5	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca1_5
+afca1_6	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca1_6
+afca1_7	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca1_7
+afca2_1	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca2_1
+afca2_2	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca2_2
+afca2_3	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca2_3
+afca2_4	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca2_4
+afca2_5	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca2_5
+afca2_6	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca2_6
+afca2_7	leaf			Leaflet-like blade	Seven blades in each of two related sets. No species has been verified.	inferred		keep	afca2_7
+aigabi14	needle	Fir	Conifers	Fir needle spray	Abies is suggested by the name.	inferred		keep	aigabi14
+aigabi141	needle	Fir	Conifers	Fir needle spray	Abies is suggested by the name.	inferred		keep	aigabi141
+aigcedr1	needle	Cedar	Conifers	Cedar needle cluster	The cedr code suggests Cedrus.	inferred		keep	aigcedr1
+aigcedr11	needle	Cedar	Conifers	Cedar needle cluster	The cedr code suggests Cedrus.	inferred		keep	aigcedr11
+aigcedr12	needle	Cedar	Conifers	Cedar needle cluster	The cedr code suggests Cedrus.	inferred		keep	aigcedr12
+aigcedr2	needle	Cedar	Conifers	Cedar needle cluster	The cedr code suggests Cedrus.	inferred		keep	aigcedr2
+aigcedr21	needle	Cedar	Conifers	Cedar needle cluster	The cedr code suggests Cedrus.	inferred		keep	aigcedr21
+aigcedr22	needle	Cedar	Conifers	Cedar needle cluster	The cedr code suggests Cedrus.	inferred		keep	aigcedr22
+aiglar1	needle	Larch	Conifers	Larch needle cluster	The lar code and needle clusters suggest Larix.	inferred		keep	aiglar1
+aiglar11	needle	Larch	Conifers	Larch needle cluster	The lar code and needle clusters suggest Larix.	inferred		keep	aiglar11
+aiglar2	needle	Larch	Conifers	Larch needle cluster	The lar code and needle clusters suggest Larix.	inferred		keep	aiglar2
+aiglar21	needle	Larch	Conifers	Larch needle cluster	The lar code and needle clusters suggest Larix.	inferred		keep	aiglar21
+aigours	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	aigours
+aigours01	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	aigours01
+aigours02	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	aigours02
+aigtaxu2	needle	Yew	Conifers	Yew needles	The taxu code suggests Taxus.	inferred		keep	aigtaxu2
+aigtaxu21	needle	Yew	Conifers	Yew needles	The taxu code suggests Taxus.	inferred		keep	aigtaxu21
+aigtaxu22	needle	Yew	Conifers	Yew needles	The taxu code suggests Taxus.	inferred		keep	aigtaxu22
+aigtaxus	needle	Yew	Conifers	Yew needles	The taxu code suggests Taxus.	inferred		keep	aigtaxus
+aigtop1	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	aigtop1
+aigtop11	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	aigtop11
+aigu101	needle	Maritime pine|Black pine|Scots pine	Conifers	Pine needle	The pinmar, pinoir and pinsyl tables share this drawing. The pinoir table labels it as a needle.	linked	amapsim #11|pinewnewV #11|pinmar #11|pinmarcap #11|pinoir #11|pinoirwl #11|pinsyl #11	keep	aigu101
+aiguilabies	needle	Fir	Conifers	Fir needle	Abies is suggested by the name.	inferred		keep	aiguilabies
+aigupin	needle	Pine	Conifers	Pine needle	The pin code suggests pine. The group includes individual needles and sprays.	inferred		keep	aigupin
+aigupin1	needle	Pine	Conifers	Pine needle spray	The pin code suggests pine. The group includes individual needles and sprays.	inferred		keep	aigupin1
+aigupin11	needle	Pine	Conifers	Pine needle spray	The pin code suggests pine. The group includes individual needles and sprays.	inferred		keep	aigupin11
+aigupin2	needle	Pine	Conifers	Pine needle spray	The AMAPstudio GL_PNN model selects this drawing as foliage. The pin code suggests pine.	linked	GL_PNN (leaf)	keep	aigupin2
+aigupin21	needle	Pine	Conifers	Pine needle spray	The pin code suggests pine. The group includes individual needles and sprays.	inferred		keep	aigupin21
+aigupin3	needle	Pine	Conifers	Pine needle spray	The pin code suggests pine. The group includes individual needles and sprays.	inferred		keep	aigupin3
+aigupin31	needle	Pine	Conifers	Pine needle spray	The pin code suggests pine. The group includes individual needles and sprays.	inferred		keep	aigupin31
+ailhelianthus	leaf	Sunflower	Crops	Sunflower blade section	Sunflower model tables use the Helianthus drawing for blade sections.	linked	essai|serre_|serre_.couleurs|serre_.vert|serrei|serreirr|titi	keep	ailhelianthus
+albgla	unknown			Curved panel	The surface is curved. No role has been verified.	unknown		keep	albgla
+albpro	unknown			Curved panel	The surface is curved. No role has been verified.	unknown		keep	albpro
+alebeg	other	Begonia	Flowering plants	Begonia wing	The beg series suggests a wing of a begonia fruit.	inferred		keep	alebeg
+anth001	flower			Anther	The anth code suggests an anther.	inferred		keep	anth001
+anth00101	flower			Anther	The anth code suggests an anther.	inferred		keep	anth00101
+anth00102	flower			Anther	The anth code suggests an anther.	inferred		keep	anth00102
+apexpisum	bud	Pea	Crops	Pea shoot apex	Pisum apex series. The same basic drawing is also used in cherry model tables.	linked	CheryTree #11|melangeprunus #11|merisier #11|pisum #11|pisum_afila #11|prunus #11	keep	apexpisum
+apexpisum_afila	bud	Pea	Crops	Pea shoot apex, afila	Pisum apex series. The same basic drawing is also used in cherry model tables.	inferred		keep	apexpisum
+apexpisum_afisimpl	bud	Pea	Crops	Pea shoot apex, afisimpl	Pisum apex series. The same basic drawing is also used in cherry model tables.	inferred		keep	apexpisum
+apexpisum_aladin	bud	Pea	Crops	Pea shoot apex, aladin	Pisum apex series. The same basic drawing is also used in cherry model tables.	inferred		keep	apexpisum
+apexpisum_feuillu	bud	Pea	Crops	Pea shoot apex, feuillu	Pisum apex series. The same basic drawing is also used in cherry model tables.	inferred		keep	apexpisum
+apexpisumas	bud	Pea	Crops	Pea shoot apex	Pisum apex series. The same basic drawing is also used in cherry model tables.	inferred		keep	apexpisum
+apfb1	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfb1
+apfb2	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfb2
+apfb3	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfb3
+apfb4	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfb4
+apfb5	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfb5
+apfbf1	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfbf1
+apfbf2	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfbf2
+apfbf3	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfbf3
+apfbf4	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfbf4
+apfbf5	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfbf5
+apfbp1	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfbp1
+apfbp2	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfbp2
+apfbp3	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfbp3
+apfbp4	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfbp4
+apfbp5	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apfbp5
+apmb2x	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apmb2x
+apmbp1	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	apmbp1
+astbd	unknown			Folded lateral segment	This paired drawing has no verified botanical assignment.	unknown		keep	astbd
+astbg	unknown			Folded lateral segment	This paired drawing has no verified botanical assignment.	unknown		keep	astbg
+astig1	flower			Stigma	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	astig1
+stigm01	flower			Stigma	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	astig1
+ato105	unknown			Faceted hollow segment	No organ was assigned.	unknown		keep	ato105
+bobc	unknown			Coiled structure	A coiled surface with a ribbon-like extension. No organ was assigned.	unknown		keep	bobc
+bolsaig	unknown			Dome	No organ was assigned.	unknown		keep	bolsaig
+boupapa	bud	Poppy	Flowering plants	Poppy bud	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	boupapa
+boupapa1	bud	Poppy	Flowering plants	Poppy bud	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	boupapa1
+bout105	bud			Bud	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	bout105
+boutcleo	bud	Cleome	Flowering plants	Cleome bud	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	boutcleo
+boutcleo01	bud	Cleome	Flowering plants	Cleome bud	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	boutcleo01
+bracthelianthus	other	Sunflower	Crops	Sunflower bract	The Helianthus series depicts a bract of the flower head.	linked	essai|serre_ #801|serre_.couleurs #801|serre_.vert #801|serrei|serreirr|titi	keep	bracthelianthus
+bractee_helianthus	other	Sunflower	Crops	Sunflower bract	The Helianthus series depicts a bract of the flower head.	linked	Xplo sunflower (bract)	keep	bracthelianthus
+bragera	other	Geranium	Flowering plants	Geranium bracts	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	bragera
+bragera01	other	Geranium	Flowering plants	Geranium bracts	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	bragera01
+bragera02	other	Geranium	Flowering plants	Geranium bracts	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	bragera02
+branemon1	other	Anemone	Flowering plants	Anemone bract	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	branemon1
+branemon2	other	Anemone	Flowering plants	Anemone bract	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	branemon2
+branemon3	other	Anemone	Flowering plants	Anemone bract	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	branemon3
+branemon4	other	Anemone	Flowering plants	Anemone bract	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	branemon4
+branicd	other	Tobacco	Crops	Tobacco bract	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	branicd
+branicot	other	Tobacco	Crops	Tobacco bract	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	branicot
+branicot01	other	Tobacco	Crops	Tobacco bract	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	branicot01
+branicr	other	Tobacco	Crops	Tobacco bract	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	branicr
+bud105	bud			Bud	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	bud105
+budiris	bud	Iris	Flowering plants	Iris bud	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	budiris
+boutiris	bud	Iris	Flowering plants	Iris bud	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	budiris
+budiris1	bud	Iris	Flowering plants	Iris bud	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	budiris1
+budiris2	bud	Iris	Flowering plants	Iris bud	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	budiris2
+budpisum	bud	Pea	Crops	Pea bud	Bud in the Pisum series.	linked	pisum #6|pisum_afila #6	keep	budpisum
+budpisum_afila	bud	Pea	Crops	Pea bud, afila	Bud in the Pisum series.	inferred		keep	budpisum
+budpisum_afisimpl	bud	Pea	Crops	Pea bud, afisimpl	Bud in the Pisum series.	inferred		keep	budpisum
+budpisum_aladin	bud	Pea	Crops	Pea bud, aladin	Bud in the Pisum series.	inferred		keep	budpisum
+budpisum_feuillu	bud	Pea	Crops	Pea bud, feuillu	Bud in the Pisum series.	inferred		keep	budpisum
+budpisumas	bud	Pea	Crops	Pea bud	Bud in the Pisum series.	inferred		keep	budpisum
+budsnicx	bud	Tobacco	Crops	Tobacco buds	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	budsnicx
+cabosrot	fruit	Cacao	Crops|Broadleaf trees	Cacao pod	The pod form and cabosse code suggest cacao. The kboss drawing appears in the theo table.	inferred		keep	cabosrot
+calinicd	flower	Tobacco	Crops	Tobacco calyx	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	calinicd
+calinicr	flower	Tobacco	Crops	Tobacco calyx	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	calinicr
+calinicu	flower	Tobacco	Crops	Tobacco calyx	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	calinicu
+calinicx	flower	Tobacco	Crops	Tobacco calyx	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	calinicx
+calipisum	flower	Pea	Crops	Pea calyx	Calyx in the Pisum series.	linked	pisum #7|pisum_afila #7	keep	calipisum
+calipisum_afila	flower	Pea	Crops	Pea calyx, afila	Calyx in the Pisum series.	inferred		keep	calipisum
+calipisum_afisimpl	flower	Pea	Crops	Pea calyx, afisimpl	Calyx in the Pisum series.	inferred		keep	calipisum
+calipisum_aladin	flower	Pea	Crops	Pea calyx, aladin	Calyx in the Pisum series.	inferred		keep	calipisum
+calipisum_feuillu	flower	Pea	Crops	Pea calyx, feuillu	Calyx in the Pisum series.	inferred		keep	calipisum
+calipisumas	flower	Pea	Crops	Pea calyx	Calyx in the Pisum series.	inferred		keep	calipisum
+calipisum2	flower	Pea	Crops	Pea calyx	Calyx in the Pisum series.	linked	pisum #8|pisum_afila #8	keep	calipisum2
+calipisum2_afila	flower	Pea	Crops	Pea calyx, afila	Calyx in the Pisum series.	inferred		keep	calipisum2
+calipisum2_afisimpl	flower	Pea	Crops	Pea calyx, afisimpl	Calyx in the Pisum series.	inferred		keep	calipisum2
+calipisum2_aladin	flower	Pea	Crops	Pea calyx, aladin	Calyx in the Pisum series.	inferred		keep	calipisum2
+calipisum2_feuillu	flower	Pea	Crops	Pea calyx, feuillu	Calyx in the Pisum series.	inferred		keep	calipisum2
+calipisumas2	flower	Pea	Crops	Pea calyx	Calyx in the Pisum series.	inferred		keep	calipisum2
+capedel	fruit	Edelweiss	Flowering plants	Edelweiss capsule	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	capedel
+capsule	fruit			Fruit capsule	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	capsule
+capsuleA	fruit			Fruit capsule	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	capsuleA
+cerne	other			Circular disc	An isolated disc. Its function has not been established.	inferred		keep	cerne
+cfbfeud	leaf			Paired blade, right	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	cfbfeud
+cfbfeug	leaf			Paired blade, left	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	cfbfeug
+cfbradd	leaf			Paired blade, right	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	cfbradd
+cfbradg	leaf			Paired blade, left	Paired left and right drawings in the same series. The plant is unidentified.	inferred		keep	cfbradg
+cica	bark			Scar-like surface	The cica code suggests a scar, with no verified organ.	inferred		keep	cica
+cica103	bark			Scar-like surface	The cica code suggests a scar, with no verified organ.	inferred		keep	cica103
+clbpro	unknown			Rounded segment	No taxon or organ identified.	unknown		keep	clbpro
+clebeg	other	Begonia	Flowering plants	Begonia segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	clebeg
+coconut	fruit	Coconut palm	Palms	Coconut	The Cocos fruit drawing matches coconut in the Coco and Cocos tables.	linked	Coco #9|Coco #10|Cocos #9|Cocos #10|pb #14|pb #15	keep	coconut
+fruit_Cocos	fruit	Coconut palm	Palms	Coconut	The Cocos fruit drawing matches coconut in the Coco and Cocos tables.	inferred		keep	coconut
+collier1	unknown			Collar	An open ring with a narrow stalk. No plant association was found.	unknown		keep	collier1
+colphal	flower	Phalaenopsis	Orchids	Orchid column	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	colphal
+corcepin	bark	Pine	Conifers	Pine bark	The name suggests écorce de pin.	inferred		keep	corcepin
+corfnicx	flower	Tobacco	Crops	Tobacco corolla	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	corfnicx
+corofncd	flower	Tobacco	Crops	Tobacco corolla	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	corofncd
+coronicb	flower	Tobacco	Crops	Tobacco corolla	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	coronicb
+coronicd	flower	Tobacco	Crops	Tobacco corolla	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	coronicd
+coronicr	flower	Tobacco	Crops	Tobacco corolla	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	coronicr
+coronicu	flower	Tobacco	Crops	Tobacco corolla	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	coronicu
+coronicx	flower	Tobacco	Crops	Tobacco corolla	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	coronicx
+coropisum2	flower	Pea	Crops	Pea corolla	Pea-type corolla in the Pisum series.	linked	pisum #9|pisum_afila #9	keep	coropisum2
+coropisum_afila	flower	Pea	Crops	Pea corolla, afila	Pea-type corolla in the Pisum series.	inferred		keep	coropisum2
+coropisum_afisimpl	flower	Pea	Crops	Pea corolla, afisimpl	Pea-type corolla in the Pisum series.	inferred		keep	coropisum2
+coropisum_aladin	flower	Pea	Crops	Pea corolla, aladin	Pea-type corolla in the Pisum series.	inferred		keep	coropisum2
+coropisum_feuillu	flower	Pea	Crops	Pea corolla, feuillu	Pea-type corolla in the Pisum series.	inferred		keep	coropisum2
+coropisumas	flower	Pea	Crops	Pea corolla	Pea-type corolla in the Pisum series.	inferred		keep	coropisum2
+corpnicd	flower	Tobacco	Crops	Tobacco corolla	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	corpnicd
+corpnicr	flower	Tobacco	Crops	Tobacco corolla	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	corpnicr
+corpnicx	flower	Tobacco	Crops	Tobacco corolla	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	corpnicx
+cotylin	leaf	Flax	Crops	Flax cotyledon	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	cotylin
+cpfbf1	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpfbf1
+cpfbf2	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpfbf2
+cpfbf3	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpfbf3
+cpfbf4	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpfbf4
+cpfbf5	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpfbf5
+cpfbp1	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpfbp1
+cpfbp2	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpfbp2
+cpfbp3	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpfbp3
+cpfbp4	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpfbp4
+cpfbp5	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpfbp5
+cpmb1	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpmb1
+cpmb12	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpmb12
+cpmb2	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpmb2
+cpmb22	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpmb22
+cpmb2x	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpmb2x
+cpmbp1	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	cpmbp1
+debf001	leaf	Maize	Cereals	Maize blade base	The maize table uses debf001, milf001 and finf001 for the three sections of a blade.	linked	maize #2	keep	debf001
+debf100	leaf			Blade base	The debf series depicts basal blade sections.	inferred		keep	debf001
+debf101	leaf			Blade base	The debf series depicts basal blade sections.	inferred		keep	debf101
+debfcoco	leaflet	Coconut palm	Palms	Coconut leaflet base	Basal leaflet section in the Cocos series.	inferred		keep	debfcoco
+debfcocod	leaflet	Coconut palm	Palms	Coconut leaflet base, right	Basal leaflet section in the Cocos series.	linked	Coco #6|Cocos #6	keep	debfcocod
+foliole_Cocos_debd	leaflet	Coconut palm	Palms	Coconut leaflet base, right	Basal leaflet section in the Cocos series.	inferred		keep	debfcocod
+foliole_Cocos_mild	leaflet	Coconut palm	Palms	Coconut leaflet middle, right	Middle leaflet section in the Cocos series.	inferred		keep	debfcocod
+milfcocod	leaflet	Coconut palm	Palms	Coconut leaflet middle, right	Middle leaflet section in the Cocos series.	linked	Coco #7|Cocos #7	keep	debfcocod
+debfcocog	leaflet	Coconut palm	Palms	Coconut leaflet base, left	Basal leaflet section in the Cocos series.	linked	Coco #3|Cocos #3	keep	debfcocog
+foliole_Cocos_debg	leaflet	Coconut palm	Palms	Coconut leaflet base, left	Basal leaflet section in the Cocos series.	inferred		keep	debfcocog
+foliole_Cocos_milg	leaflet	Coconut palm	Palms	Coconut leaflet middle, left	Middle leaflet section in the Cocos series.	inferred		keep	debfcocog
+milfcocog	leaflet	Coconut palm	Palms	Coconut leaflet middle, left	Middle leaflet section in the Cocos series.	linked	Coco #4|Cocos #4	keep	debfcocog
+debfiris	leaf	Iris	Flowering plants	Iris blade base	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	debfiris
+entaile	bark			Notch	The name suggests a cut or notch. Its use is unknown.	inferred		keep	entaile
+essbad	unknown			Flat tapered strip	No organ identified.	unknown		keep	essbad
+eta109	flower			Stamen	The eta code suggests étamine.	inferred		keep	eta109
+eta1091	flower			Stamen	The eta code suggests étamine.	inferred		keep	eta1091
+eta1092	flower			Stamen	The eta code suggests étamine.	inferred		keep	eta1092
+etalin	flower	Flax	Crops	Flax stamen	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	etalin
+etam101	flower			Stamen	The eta code suggests étamine.	inferred		keep	etam101
+f_salix	leaf	Willow	Broadleaf trees	Willow foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	f_salix
+f_salix01	leaf	Willow	Broadleaf trees	Willow foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	f_salix01
+f_salix02	leaf	Willow	Broadleaf trees	Willow foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	f_salix02
+fabrisp	leaf	Apricot	Broadleaf trees	Apricot leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fabrisp
+facaci_m	leaf	Acacia	Broadleaf trees	Acacia leaf	The acacia family of drawing tables identifies facaci_m1 as a leaf.	inferred		keep	facaci_m
+facaci_m1	leaf	Acacia	Broadleaf trees	Acacia leaf	The acacia family of drawing tables identifies facaci_m1 as a leaf.	linked	acacia #2|accacia #2|accacia1avecfeuilles #2|accaciaelag #2|accacianew #2	keep	facaci_m1
+fbamb02	leaf	Bamboo	Grasses	Bamboo blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbamb02
+fbamb021	leaf	Bamboo	Grasses	Bamboo blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbamb021
+fbamb022	leaf	Bamboo	Grasses	Bamboo blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbamb022
+fbamb04	leaf	Bamboo	Grasses	Bamboo blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbamb04
+fbamb041	leaf	Bamboo	Grasses	Bamboo blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbamb04
+fbamb042	leaf	Bamboo	Grasses	Bamboo blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbamb04
+fbcompd	leaf			Paired blade	Left and right members of a blade series. Species unresolved.	inferred		keep	fbcompd
+fbcompg	leaf			Paired blade	Left and right members of a blade series. Species unresolved.	inferred		keep	fbcompg
+fbcorald	leaf			Paired blade	Left and right members of a blade series. Species unresolved.	inferred		keep	fbcorald
+fbcoralg	leaf			Paired blade	Left and right members of a blade series. Species unresolved.	inferred		keep	fbcoralg
+fbeg1_2	other	Begonia	Flowering plants	Begonia segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbeg1_2
+fbeg3	other	Begonia	Flowering plants	Begonia segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbeg3
+fbeg4	other	Begonia	Flowering plants	Begonia segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbeg4
+fbeg5	other	Begonia	Flowering plants	Begonia segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbeg5
+fbegfem	flower	Begonia	Flowering plants	Female begonia flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbegfem
+fbegfem01	flower	Begonia	Flowering plants	Female begonia flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbegfem01
+fbegmal	flower	Begonia	Flowering plants	Male begonia flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbegmal
+fbegmal01	flower	Begonia	Flowering plants	Male begonia flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fbegmal01
+fcedrmic	leaf	Cedar	Conifers	Simplified cedar foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fcedrmic
+fceltmic	leaf	Hackberry	Broadleaf trees	Hackberry foliage	The celt code suggests Celtis.	inferred		keep	fceltmic
+fceltmic1	leaf	Hackberry	Broadleaf trees	Hackberry foliage	The celt code suggests Celtis.	inferred		keep	fceltmic1
+fceltmic2	leaf	Hackberry	Broadleaf trees	Hackberry foliage	The celt code suggests Celtis.	inferred		keep	fceltmic2
+fcoton	leaf	Cotton	Crops	Cotton leaf	The coton name suggests cotton. Several generic test cases reuse the drawing.	linked	ref #98|syl #98	keep	fcoton
+fcoton1	leaf	Cotton	Crops	Cotton leaf	The coton name suggests cotton. Several generic test cases reuse the drawing.	linked	amapsim #98|ANG #98|AXG #98|BRP #98|chif006x06 #36|chif013 #12|coul006x06 #36|coul006x17 #111|coul013 #12|coul053 #52|coul103 #102|CTN #98|DMG #98|DRP #98|DTP #98|elisa_ #98|GRP #98|LNG #98|ModArchi_ #111|ModArchi_Corner #102|ModArchi_Holttum #102|MTP #98|PNT #98|PRP #98|SPG #98|toto #98|TUTORIAL #98|tutu #98	keep	fcoton1
+fcoton1A	leaf	Cotton	Crops	Cotton leaf	The coton name suggests cotton. Several generic test cases reuse the drawing.	inferred		keep	fcoton1A
+fcoton2	leaf	Cotton	Crops	Cotton leaf	The coton name suggests cotton. Several generic test cases reuse the drawing.	inferred		keep	fcoton2
+fcoton2A	leaf	Cotton	Crops	Cotton leaf	The coton name suggests cotton. Several generic test cases reuse the drawing.	inferred		keep	fcoton2A
+feaescu	leaf	Horse chestnut	Broadleaf trees	Horse chestnut leaf	The aescu sample labels feuimar as a leaf. The palmate outline is consistent with Aesculus.	inferred		keep	feaescu
+feaescu01	leaf	Horse chestnut	Broadleaf trees	Horse chestnut leaf	The aescu sample labels feuimar as a leaf. The palmate outline is consistent with Aesculus.	inferred		keep	feaescu01
+feaescu02	leaf	Horse chestnut	Broadleaf trees	Horse chestnut leaf	The aescu sample labels feuimar as a leaf. The palmate outline is consistent with Aesculus.	inferred		keep	feaescu02
+fefir05	leaf			Foliage cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fefir05
+fefir051	leaf			Foliage cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fefir051
+fefir08	leaf			Foliage cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fefir08
+fefir081	leaf			Foliage cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fefir081
+feide06	leaf			Foliage cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feide06
+feide061	leaf			Foliage cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feide061
+feide08	leaf			Foliage cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feide08
+feide081	leaf			Foliage cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feide081
+fepicmic	leaf	Spruce	Conifers	Simplified spruce foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fepicmic
+feuabri	leaf	Apricot	Broadleaf trees	Apricot leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuabri
+feuacer	leaf	Maple	Broadleaf trees	Maple foliage	The Acer series includes individual and grouped blades.	inferred		keep	feuacer
+feuacer02	leaf	Maple	Broadleaf trees	Maple foliage	The Acer series includes individual and grouped blades.	inferred		keep	feuacer02
+feuacer1	leaf	Maple	Broadleaf trees	Maple foliage	The Acer series includes individual and grouped blades.	inferred		keep	feuacer1
+feuacer01	leaf	Maple	Broadleaf trees	Maple foliage	The Acer series includes individual and grouped blades.	inferred		keep	feuacer1
+feuacer11	leaf	Maple	Broadleaf trees	Maple foliage	The Acer series includes individual and grouped blades.	inferred		keep	feuacer11
+feuacer2	leaf	Maple	Broadleaf trees	Maple foliage	The Acer series includes individual and grouped blades.	inferred		keep	feuacer2
+feuacera	leaf	Maple	Broadleaf trees	Maple foliage	The Acer series includes individual and grouped blades.	inferred		keep	feuacera
+feuacern	leaf	Maple	Broadleaf trees	Maple foliage	The Acer series includes individual and grouped blades.	inferred		keep	feuacern
+feuacern01	leaf	Maple	Broadleaf trees	Maple foliage	The Acer series includes individual and grouped blades.	inferred		keep	feuacern01
+feuacerp	leaf	Maple	Broadleaf trees	Maple foliage	The Acer series includes individual and grouped blades.	inferred		keep	feuacerp
+feuacerp01	leaf	Maple	Broadleaf trees	Maple foliage	The Acer series includes individual and grouped blades.	inferred		keep	feuacerp01
+feuacerp02	leaf	Maple	Broadleaf trees	Maple foliage	The Acer series includes individual and grouped blades.	inferred		keep	feuacerp02
+feuamel	leaf	Serviceberry	Broadleaf trees	Serviceberry foliage	The amel code may refer to Amelanchier.	inferred		keep	feuamel
+feuamel5	leaf	Serviceberry	Broadleaf trees	Serviceberry foliage	The amel code may refer to Amelanchier.	inferred		keep	feuamel5
+feubego	leaf	Begonia	Flowering plants	Begonia leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feubego
+feubu05	leaf			Small-leaved foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feubu05
+feubu051	leaf			Small-leaved foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feubu051
+feubu07	leaf			Small-leaved foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feubu07
+feubu071	leaf			Small-leaved foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feubu071
+feubud04	leaf	Butterfly bush	Shrubs	Butterfly bush foliage	The bud code may refer to Buddleja.	inferred		keep	feubud04
+feubud041	leaf	Butterfly bush	Shrubs	Butterfly bush foliage	The bud code may refer to Buddleja.	inferred		keep	feubud041
+feucafe	leaf	Coffee	Crops|Broadleaf trees	Coffee leaf	The Archimede coffee examples in AMAPstudio load this drawing.	linked	Archimede coffee	keep	feucafe
+feucast1	leaf	Chestnut	Broadleaf trees	Chestnut foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feucast1
+feucast11	leaf	Chestnut	Broadleaf trees	Chestnut foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feucast11
+feucast2	leaf	Chestnut	Broadleaf trees	Chestnut foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feucast2
+feucast21	leaf	Chestnut	Broadleaf trees	Chestnut foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feucast21
+feucata	leaf	Catalpa	Broadleaf trees	Catalpa leaf	The cata series also includes long, slender fruit drawings.	inferred		keep	feucata
+feucata01	leaf	Catalpa	Broadleaf trees	Catalpa leaf	The cata series also includes long, slender fruit drawings.	inferred		keep	feucata01
+feucecro	leaf	Cecropia	Broadleaf trees	Cecropia leaf	The cecropia table declares feucecro. Related drawings simplify the lobed blade.	linked	cecropia #2	keep	feucecro
+feucecro01	leaf	Cecropia	Broadleaf trees	Cecropia leaf	The cecropia table declares feucecro. Related drawings simplify the lobed blade.	inferred		keep	feucecro01
+feucecro02	leaf	Cecropia	Broadleaf trees	Cecropia leaf	The cecropia table declares feucecro. Related drawings simplify the lobed blade.	inferred		keep	feucecro02
+feucelt	leaf	Hackberry	Broadleaf trees	Hackberry foliage	The celt code suggests Celtis.	inferred		keep	feucelt
+feucelt01	leaf	Hackberry	Broadleaf trees	Hackberry foliage	The celt code suggests Celtis.	inferred		keep	feucelt01
+feucerci	leaf	Redbud	Broadleaf trees	Redbud foliage	The cerci code suggests Cercis.	inferred		keep	feucerci
+feucerci01	leaf	Redbud	Broadleaf trees	Redbud foliage	The cerci code suggests Cercis.	inferred		keep	feucerci01
+feucist	leaf	Rockrose	Shrubs	Rockrose leaf	The cist code suggests Cistus.	inferred		keep	feucist
+feucista	leaf	Rockrose	Shrubs	Rockrose leaf	The cist code suggests Cistus.	inferred		keep	feucist
+feuhama	leaf	Witch hazel	Shrubs	Witch hazel foliage	The ham code suggests Hamamelis.	inferred		keep	feucist
+feuclem	leaf	Clematis	Climbers	Clematis foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuclem
+feuclem01	leaf	Clematis	Climbers	Clematis foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuclem01
+feuclem02	leaf	Clematis	Climbers	Clematis foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuclem02
+feucord	leaf			Heart-shaped blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feucord
+feucord01	leaf			Heart-shaped blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feucord01
+feucord2	leaf			Heart-shaped blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feucord2
+feucory	leaf	Hazel	Shrubs	Hazel foliage	The cory code suggests Corylus.	inferred		keep	feucory
+feucory01	leaf	Hazel	Shrubs	Hazel foliage	The cory code suggests Corylus.	inferred		keep	feucory01
+feucot	leaf	Cotton	Crops	Cotton leaf	The coton name suggests cotton. Several generic test cases reuse the drawing.	inferred		keep	feucot
+feucot0	leaf	Cotton	Crops	Cotton leaf	The coton name suggests cotton. Several generic test cases reuse the drawing.	inferred		keep	feucot0
+feucoti	leaf			Broad oval blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feucoti
+feucoty	leaf			Cotyledon-like blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feucoty
+feucoty01	leaf			Cotyledon-like blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feucoty01
+feucrypt	branch	Cryptomeria	Conifers	Cryptomeria foliage spray	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feucrypt
+feucrypt01	branch	Cryptomeria	Conifers	Cryptomeria foliage spray	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feucrypt01
+feucyti	leaf	Broom	Shrubs	Broom foliage	The cyti code suggests Cytisus.	inferred		keep	feucyti
+feucyts	leaf	Broom	Shrubs	Broom foliage	The cyti code suggests Cytisus.	inferred		keep	feucyts
+feucyts01	leaf	Broom	Shrubs	Broom foliage	The cyti code suggests Cytisus.	inferred		keep	feucyts01
+feucyts02	leaf	Broom	Shrubs	Broom foliage	The cyti code suggests Cytisus.	inferred		keep	feucyts02
+feuedel	leaf	Edelweiss	Flowering plants	Edelweiss blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuedel
+feuelitd	leaf			Paired folded blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuelitd
+feuelitd01	leaf			Paired folded blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuelitd01
+feuelitg	leaf			Paired folded blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuelitg
+feuelitg01	leaf			Paired folded blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuelitg01
+feueryt	leaf	Erythrina	Broadleaf trees	Erythrina leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feueryt
+feueryt2	leaf	Erythrina	Broadleaf trees	Erythrina leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feueryt2
+feueucapf1	leaf	Eucalyptus	Broadleaf trees	Eucalyptus PF1 leaf	The Eucapf1Plante table assigns this leaf to symbol 2. Its parameter file specifies Eucalyptus PF1.	linked	Eucapf #2|eucapf #2|Eucapf1Plante #2|Eucapf1Plante #2201|Eucapf1Plante_09 #2	keep	feueucapf1
+feufagus	leaf	Beech	Broadleaf trees	Beech leaf	The CrownShrink fagus table explicitly identifies feufagus as a leaf.	linked	fagus #2|melangefagus #2	keep	feufagus
+feufoug	leaf	Fern	Ferns	Fern frond	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feufoug
+feufoug1	leaf	Fern	Ferns	Fern frond	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feufoug1
+feufoug2	leaf	Fern	Ferns	Fern frond	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feufoug2
+feufrax1	leaf	Ash	Broadleaf trees	Ash foliage	The frax code suggests Fraxinus.	inferred		keep	feufrax1
+feufrax2	leaf	Ash	Broadleaf trees	Ash foliage	The frax code suggests Fraxinus.	inferred		keep	feufrax2
+feufrax21	leaf	Ash	Broadleaf trees	Ash foliage	The frax code suggests Fraxinus.	inferred		keep	feufrax21
+feufrax22	leaf	Ash	Broadleaf trees	Ash foliage	The frax code suggests Fraxinus.	inferred		keep	feufrax22
+feufrax3	leaf	Ash	Broadleaf trees	Ash foliage	The frax code suggests Fraxinus.	inferred		keep	feufrax3
+feufrax31	leaf	Ash	Broadleaf trees	Ash foliage	The frax code suggests Fraxinus.	inferred		keep	feufrax31
+feugera	leaf	Geranium	Flowering plants	Geranium leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feugera
+feugera01	leaf	Geranium	Flowering plants	Geranium leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feugera01
+feugera02	leaf	Geranium	Flowering plants	Geranium leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feugera02
+feuham2	leaf	Witch hazel	Shrubs	Witch hazel foliage	The ham code suggests Hamamelis.	inferred		keep	feuham2
+feuham21	leaf	Witch hazel	Shrubs	Witch hazel foliage	The ham code suggests Hamamelis.	inferred		keep	feuham21
+feuhama01	leaf	Witch hazel	Shrubs	Witch hazel foliage	The ham code suggests Hamamelis.	inferred		keep	feuhama01
+feuhama02	leaf	Witch hazel	Shrubs	Witch hazel foliage	The ham code suggests Hamamelis.	inferred		keep	feuhama02
+feuhev0	leaf	Rubber tree	Broadleaf trees	Rubber tree leaf	The hev code suggests Hevea.	inferred		keep	feuhev0
+feuhev01	leaf	Rubber tree	Broadleaf trees	Rubber tree leaf	The hev code suggests Hevea.	inferred		keep	feuhev01
+feuhev1	leaf	Rubber tree	Broadleaf trees	Rubber tree leaf	The hev code suggests Hevea.	inferred		keep	feuhev1
+feuhort	leaf	Hydrangea	Shrubs	Hydrangea foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuhort
+feuhort01	leaf	Hydrangea	Shrubs	Hydrangea foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuhort01
+feuhydr	leaf	Hydrangea	Shrubs	Hydrangea foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuhydr
+feuhydr01	leaf	Hydrangea	Shrubs	Hydrangea foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuhydr01
+feuhydr02	leaf	Hydrangea	Shrubs	Hydrangea foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuhydr02
+feui101	leaf	Peach	Broadleaf trees	Peach model leaf	The peach12budtest drawing table uses this generic blade.	linked	peach12budtest #2	keep	feui101
+feui10101	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui101
+feui10102	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui101
+feui104	leaf			Leaf blade	AMAPstudio GL_Archi selects this symbol as the blade. No species has been verified.	linked	GL_Archi (blade)	keep	feui104
+feui1041	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui1041
+feui1042	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui1042
+feui113	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui113
+feui116	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui116
+feui126	leaf	Coffee	Crops|Broadleaf trees	Coffee model leaf	This drawing is included with Xplo coffee assets. AMAPstudio DRAFt also loads it.	linked	Xplo coffee (asset)|DRAFt	keep	feui126
+feui12601	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui12601
+feui12602	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui12602
+feui136	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui136
+feui13601	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui13601
+feui13602	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui13602
+feui146	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui146
+feui14601	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui14601
+feui14602	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui14602
+feui211	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui211
+feui211A	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui211A
+feui212	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui212
+feui221	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui221
+feui221A	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui221A
+feui301	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui301
+feui30101	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui30101
+feui306	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui306
+feui30601	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui30601
+feui30602	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui30602
+feui312	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feui312
+feuibam	leaf	Bamboo	Grasses	Bamboo blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuibam
+feuicafe	leaf	Coffee	Crops|Broadleaf trees	Coffee leaf	The filename refers to coffee. Different models can reuse the same shape.	linked	theo #2	keep	feuicafe
+feuific	leaf	Fig	Broadleaf trees	Fig leaf	The fic code suggests Ficus.	inferred		keep	feuific
+feuific01	leaf	Fig	Broadleaf trees	Fig leaf	The fic code suggests Ficus.	inferred		keep	feuific01
+feuific02	leaf	Fig	Broadleaf trees	Fig leaf	The fic code suggests Ficus.	inferred		keep	feuific02
+feuifra	leaf			Slender leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuifra
+feuijugl	leaf	Walnut	Broadleaf trees	Walnut leaf	The jugl code suggests Juglans.	inferred		keep	feuijugl
+feuijugl01	leaf	Walnut	Broadleaf trees	Walnut leaf	The jugl code suggests Juglans.	inferred		keep	feuijugl01
+feuilau	leaf	Laurel	Shrubs	Laurel leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuilau
+feui106	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuilau
+feuilin	leaf	Flax	Crops	Flax blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuilin
+feuilloni	leaf	Honeysuckle	Climbers	Honeysuckle leaf	The loni code suggests Lonicera.	inferred		keep	feuilloni
+feuilos	leaf			Simple blade	The Corner, Leeuwenberg and Rauh model families share this drawing.	linked	corner #2|cornerF #2|leeuwenberg #2|leeuwenbergF #2|rauh #2|rauhB #2	keep	feuilos
+feuimar	leaf	Horse chestnut	Broadleaf trees	Horse chestnut leaf	The aescu sample labels feuimar as a leaf. The palmate outline is consistent with Aesculus.	linked	aescu_a1_5 #5	keep	feuimar
+marron	leaf	Horse chestnut	Broadleaf trees	Horse chestnut leaf	The aescu sample labels feuimar as a leaf. The palmate outline is consistent with Aesculus.	inferred		keep	feuimar
+feuimar01	leaf	Horse chestnut	Broadleaf trees	Horse chestnut leaf	The aescu sample labels feuimar as a leaf. The palmate outline is consistent with Aesculus.	inferred		keep	feuimar01
+feuimar02	leaf	Horse chestnut	Broadleaf trees	Horse chestnut leaf	The aescu sample labels feuimar as a leaf. The palmate outline is consistent with Aesculus.	inferred		keep	feuimar02
+feuinicb	leaf	Tobacco	Crops	Tobacco blade	The Nicotiana series includes blades and separate vein drawings.	inferred		keep	feuinicb
+feuinicbn	leaf	Tobacco	Crops	Tobacco veins	The n variants show the venation of the corresponding blades.	inferred		keep	feuinicbn
+feuinicd	leaf	Tobacco	Crops	Tobacco blade	The Nicotiana series includes blades and separate vein drawings.	inferred		keep	feuinicd
+feuinicdn	leaf	Tobacco	Crops	Tobacco veins	The n variants show the venation of the corresponding blades.	inferred		keep	feuinicdn
+feuinicr	leaf	Tobacco	Crops	Tobacco blade	The Nicotiana series includes blades and separate vein drawings.	inferred		keep	feuinicr
+feuinicrn	leaf	Tobacco	Crops	Tobacco veins	The n variants show the venation of the corresponding blades.	inferred		keep	feuinicrn
+feuinicu	leaf	Tobacco	Crops	Tobacco blade	The Nicotiana series includes blades and separate vein drawings.	inferred		keep	feuinicu
+feuinicun	leaf	Tobacco	Crops	Tobacco veins	The n variants show the venation of the corresponding blades.	inferred		keep	feuinicun
+feuinicx1	leaf	Tobacco	Crops	Tobacco blade	The Nicotiana series includes blades and separate vein drawings.	inferred		keep	feuinicx1
+feuinicx1n	leaf	Tobacco	Crops	Tobacco veins	The n variants show the venation of the corresponding blades.	inferred		keep	feuinicx1n
+feuinicx2	leaf	Tobacco	Crops	Tobacco blade	The Nicotiana series includes blades and separate vein drawings.	inferred		keep	feuinicx2
+feuinicx2n	leaf	Tobacco	Crops	Tobacco veins	The n variants show the venation of the corresponding blades.	inferred		keep	feuinicx2n
+feuinicx3	leaf	Tobacco	Crops	Tobacco blade	The Nicotiana series includes blades and separate vein drawings.	inferred		keep	feuinicx3
+feuipen	leaf			Simplified foliage cluster	The mod_mange, mod_mass and mod_troll tables share the base drawing.	linked	mod_mange #6|mod_mass #6|mod_troll #6	keep	feuipen
+feuipen01	leaf			Simplified foliage cluster	The mod_mange, mod_mass and mod_troll tables share the base drawing.	inferred		keep	feuipen01
+feuipen02	leaf			Simplified foliage cluster	The mod_mange, mod_mass and mod_troll tables share the base drawing.	inferred		keep	feuipen02
+feuipopulus	leaf	Poplar|Beech	Broadleaf trees	Poplar leaf	The name suggests Populus. A fagus drawing table uses the same symbol as a beech leaf.	linked	fagus #2	keep	feuipopulus
+feupeup	leaf	Poplar	Broadleaf trees	Poplar leaf	The name suggests peuplier or Populus.	inferred		keep	feuipopulus
+feuippl	leaf	Poplar	Broadleaf trees	Poplar leaf	The name suggests peuplier or Populus.	inferred		keep	feuippl
+feuirub	leaf			Broad leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuirub
+feuirub1	leaf			Broad leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuirub1
+feujaca	leaf		Broadleaf trees	Compound leaf with 12 leaflet pairs	AMAPsim newcat identifies a compound leaf with twelve pairs of leaflets under a local jacaranda name.	linked	newcat (compound leaf)	keep	feujaca
+feujaca1	leaf		Broadleaf trees	Compound leaf with 12 leaflet pairs	AMAPsim newcat identifies a compound leaf with twelve pairs of leaflets under a local jacaranda name.	linked	newcat (compound leaf)	keep	feujaca1
+feujaca2	leaf		Broadleaf trees	Compound leaf with 12 leaflet pairs	AMAPsim newcat identifies a compound leaf with twelve pairs of leaflets under a local jacaranda name.	linked	newcat (compound leaf)	keep	feujaca2
+feukalm	leaf	Kalmia	Shrubs	Kalmia leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feukalm
+feukalm01	leaf	Kalmia	Shrubs	Kalmia leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feukalm01
+feulin2	leaf	Flax	Crops	Flax blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feulin2
+feulin21	leaf	Flax	Crops	Flax blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feulin21
+feuliri	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuliri
+feuliri1	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuliri1
+feulit0	leaf			Narrow blade cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feulit0
+feulit01	leaf			Narrow blade cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feulit01
+feulit2	leaf	Eucalyptus	Broadleaf trees	Rauh model leaf	The Rauh architectural model uses symbol 6. Eucalyptus drawing tables reuse this blade. Rauh is an architecture shared by many species.	linked	euca_pf #2|eucapf #2|eucapf1cap #2|holtum #2|mod_attim #6|mod_Attims #6|mod_aubre #6|mod_Aubreville #6|mod_corn #6|mod_Corner #6|mod_corner #6|mod_fage #6|mod_Fagerlind #6|mod_hol #6|mod_holt #6|mod_Holttum #6|mod_holtum #6|mod_korib #6|mod_Koriba #6|mod_leeuw #6|mod_Leeuwenberg #6|mod_Mangenot #6|mod_Massart #6|mod_noze #6|mod_Nozeran #6|mod_peti #6|mod_Petit #6|mod_prev #6|mod_Prevost #6|mod_Rauh #6|mod_rauh #6|mod_Roux #6|mod_roux #6|mod_scar #6|mod_Scarrone #6|mod_tomli #6|mod_Tomlinson #6|mod_Troll #6|rauh #2|test #7|test #11|testfw #2|testfwnp #2	keep	feulit2
+feueucasal	leaf	Eucalyptus	Broadleaf trees	Eucalyptus leaf	This surface matches feulit2, which also appears in eucalyptus models.	inferred		keep	feulit2
+feulit21	leaf			Narrow blade cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feulit21
+feuloni	leaf	Honeysuckle	Climbers	Honeysuckle leaf	The loni code suggests Lonicera.	inferred		keep	feuloni
+feuloni01	leaf	Honeysuckle	Climbers	Honeysuckle leaf	The loni code suggests Lonicera.	inferred		keep	feuloni01
+feuloni02	leaf	Honeysuckle	Climbers	Honeysuckle leaf	The loni code suggests Lonicera.	inferred		keep	feuloni02
+feumag06	leaf	Magnolia	Broadleaf trees	Magnolia foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumag06
+feumag061	leaf	Magnolia	Broadleaf trees	Magnolia foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumag061
+feumagn	leaf	Magnolia	Broadleaf trees	Magnolia foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumagn
+feumagn01	leaf	Magnolia	Broadleaf trees	Magnolia foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumagn01
+feumagn02	leaf	Magnolia	Broadleaf trees	Magnolia foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumagn02
+feumaho	leaf	Mahonia	Shrubs	Mahonia leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumaho
+feumaho01	leaf	Mahonia	Shrubs	Mahonia leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumaho01
+feumaho02	leaf	Mahonia	Shrubs	Mahonia leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumaho02
+feumao2	leaf			Compound leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumao2
+feumao21	leaf			Compound leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumao21
+feumao22	leaf			Compound leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumao22
+feumeri	leaf	Wild cherry	Broadleaf trees	Wild cherry leaf	The merisier and CheryTree tables label this drawing as a leaf of the wild cherry model.	linked	CheryTree #2|melangeprunus #2|merisier #2|prunus #2	keep	feumeri
+feumeri1	leaf	Wild cherry	Broadleaf trees	Wild cherry leaf	The merisier and CheryTree tables label this drawing as a leaf of the wild cherry model.	linked	CheryTree #3|melangeprunus #3|merisier #3|prunus #3	keep	feumeri1
+feumeri2	leaf	Wild cherry	Broadleaf trees	Wild cherry leaf	The merisier and CheryTree tables label this drawing as a leaf of the wild cherry model.	linked	CheryTree #4|melangeprunus #4|merisier #4|prunus #4	keep	feumeri2
+feumil1	leaf			Folded blade segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumil1
+feumil2	leaf			Folded blade segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feumil2
+feunew	leaf			Simple stalked blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feunew
+feunicot	leaf	Tobacco	Crops	Tobacco blade	The Nicotiana series includes blades and separate vein drawings.	inferred		keep	feunicot
+feunicot01	leaf	Tobacco	Crops	Tobacco blade	The Nicotiana series includes blades and separate vein drawings.	inferred		keep	feunicot01
+feuoliv	leaf	Olive	Broadleaf trees	Olive foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuoliv
+feuoliv01	leaf	Olive	Broadleaf trees	Olive foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuoliv01
+feuoliv02	leaf	Olive	Broadleaf trees	Olive foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuoliv02
+feupapa	leaf	Poppy	Flowering plants	Poppy leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feupapa
+feupapa1	leaf	Poppy	Flowering plants	Poppy leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feupapa1
+feupeupSimpl	leaf	Poplar	Broadleaf trees	Poplar leaf	The name suggests peuplier or Populus.	inferred		keep	feupeupSimpl
+feupeupnw	leaf	Poplar	Broadleaf trees	Poplar leaf	The name suggests peuplier or Populus.	inferred		keep	feupeupnw
+feuphal	leaf	Phalaenopsis	Orchids	Orchid leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuphal
+feuphal1	leaf	Phalaenopsis	Orchids	Orchid leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuphal1
+feuphot	leaf	Photinia	Shrubs	Photinia blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuphot
+feuphot1	leaf	Photinia	Shrubs	Photinia blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuphot1
+feuphyl	leaf			Narrow blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuphyl
+feuphyl01	leaf			Narrow blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuphyl01
+feupla1	leaf	Plane tree	Broadleaf trees	Plane tree foliage	The pla code suggests Platanus.	inferred		keep	feupla1
+feupla11	leaf	Plane tree	Broadleaf trees	Plane tree foliage	The pla code suggests Platanus.	inferred		keep	feupla11
+feupla2	leaf	Plane tree	Broadleaf trees	Plane tree foliage	The pla code suggests Platanus.	inferred		keep	feupla2
+feupla21	leaf	Plane tree	Broadleaf trees	Plane tree foliage	The pla code suggests Platanus.	inferred		keep	feupla21
+feuplagr	leaf	Plane tree	Broadleaf trees	Plane tree foliage	The pla code suggests Platanus.	inferred		keep	feuplagr
+feuplagr01	leaf	Plane tree	Broadleaf trees	Plane tree foliage	The pla code suggests Platanus.	inferred		keep	feuplagr01
+feuplat1	leaf	Plane tree	Broadleaf trees	Plane tree foliage	The pla code suggests Platanus.	inferred		keep	feuplat1
+feuplat2	leaf	Plane tree	Broadleaf trees	Plane tree foliage	The pla code suggests Platanus.	inferred		keep	feuplat2
+feupplnew	leaf	Poplar	Broadleaf trees	Poplar leaf	The name suggests peuplier or Populus.	inferred		keep	feupplnew
+feupquer	leaf	Oak	Broadleaf trees	Oak foliage	The quer code suggests Quercus.	inferred		keep	feupquer
+feupquer01	leaf	Oak	Broadleaf trees	Oak foliage	The quer code suggests Quercus.	inferred		keep	feupquer01
+feuros5	leaf	Rose	Shrubs	Rose foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuros5
+feuros6	leaf	Rose	Shrubs	Rose foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuros6
+feuros7	leaf	Rose	Shrubs	Rose foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuros7
+feurose	leaf	Rose	Shrubs	Rose foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feurose
+feurose1	leaf	Rose	Shrubs	Rose foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feurose1
+feurose2	leaf	Rose	Shrubs	Rose foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feurose2
+feuterm	leaf			Leaf cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuterm
+feuterm01	leaf			Leaf cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuterm01
+feuterm02	leaf			Leaf cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuterm02
+feuthuy	branch	Thuja	Conifers	Arborvitae spray	The thuy code and scaled branchlets suggest Thuja.	inferred		keep	feuthuy
+feuthuy01	branch	Thuja	Conifers	Arborvitae spray	The thuy code and scaled branchlets suggest Thuja.	inferred		keep	feuthuy01
+feuthuy02	branch	Thuja	Conifers	Arborvitae spray	The thuy code and scaled branchlets suggest Thuja.	inferred		keep	feuthuy02
+feuthuy2	branch	Thuja	Conifers	Arborvitae spray	The thuy code and scaled branchlets suggest Thuja.	inferred		keep	feuthuy2
+feuthuy21	branch	Thuja	Conifers	Arborvitae spray	The thuy code and scaled branchlets suggest Thuja.	inferred		keep	feuthuy21
+feutmp	leaf			Simple stalked blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feutmp
+feutri2	leaf			Trifoliate foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feutri2
+feutrif	leaf			Trifoliate foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feutrif
+feutrif01	leaf			Trifoliate foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feutrif01
+feuzelk	leaf	Zelkova	Broadleaf trees	Zelkova leaf	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	feuzelk
+fgrami2	leaf		Grasses	Grass blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fgrami2
+finf001	leaf	Maize	Cereals	Maize blade tip	Terminal blade section in the maize table.	linked	maize #4	keep	finf001
+finf100	leaf			Blade tip	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	finf001
+finf101	leaf			Blade tip	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	finf101
+finf102	leaf			Blade tip	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	finf102
+finfcoco	leaflet	Coconut palm	Palms	Coconut leaflet tip	Terminal leaflet section in the Cocos series.	inferred		keep	finfcoco
+finfcocod	leaflet	Coconut palm	Palms	Coconut leaflet tip, right	Terminal leaflet section in the Cocos series.	linked	Coco #8|Cocos #8	keep	finfcocod
+foliole_Cocos_find	leaflet	Coconut palm	Palms	Coconut leaflet tip, right	Terminal leaflet section in the Cocos series.	inferred		keep	finfcocod
+finfcocog	leaflet	Coconut palm	Palms	Coconut leaflet tip, left	Terminal leaflet section in the Cocos series.	linked	Coco #5|Cocos #5	keep	finfcocog
+foliole_Cocos_fing	leaflet	Coconut palm	Palms	Coconut leaflet tip, left	Terminal leaflet section in the Cocos series.	inferred		keep	finfcocog
+finfhelianthus	leaf	Sunflower	Crops	Sunflower blade tip	The Helianthus drawing appears as a leaf in the greenhouse tables.	linked	essai|serre_ #810|serre_.couleurs #810|serre_.vert #810|serrei|serreirr|titi	keep	finfhelianthus
+finfiris	leaf	Iris	Flowering plants	Iris blade tip	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	finfiris
+firis1	leaf	Iris	Flowering plants	Iris blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	firis1
+firis11	leaf	Iris	Flowering plants	Iris blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	firis11
+firis12	leaf	Iris	Flowering plants	Iris blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	firis12
+firis2	leaf	Iris	Flowering plants	Iris blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	firis2
+firis21	leaf	Iris	Flowering plants	Iris blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	firis21
+firis22	leaf	Iris	Flowering plants	Iris blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	firis22
+firis3	leaf	Iris	Flowering plants	Iris blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	firis3
+firis31	leaf	Iris	Flowering plants	Iris blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	firis31
+firis32	leaf	Iris	Flowering plants	Iris blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	firis32
+firis4	leaf	Iris	Flowering plants	Iris blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	firis4
+firis41	leaf	Iris	Flowering plants	Iris blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	firis41
+firis42	leaf	Iris	Flowering plants	Iris blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	firis42
+fl5	flower			Stalked flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fl5
+flaescu	inflorescence	Horse chestnut	Broadleaf trees	Horse chestnut flower cluster	The aescu code suggests Aesculus.	inferred		keep	flaescu
+flaescu01	inflorescence	Horse chestnut	Broadleaf trees	Horse chestnut flower cluster	The aescu code suggests Aesculus.	inferred		keep	flaescu01
+flcot	flower	Cotton	Crops	Cotton flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flcot
+flecist	flower	Rockrose	Shrubs	Rockrose flower	The cist code suggests Cistus.	inferred		keep	flecist
+flecistf	flower	Rockrose	Shrubs	Rockrose flower	The cist code suggests Cistus.	inferred		keep	flecist
+flecist1	flower	Rockrose	Shrubs	Rockrose flower	The cist code suggests Cistus.	inferred		keep	flecist1
+flecist2	flower	Rockrose	Shrubs	Rockrose flower	The cist code suggests Cistus.	inferred		keep	flecist2
+flecist3	flower	Rockrose	Shrubs	Rockrose flower	The cist code suggests Cistus.	inferred		keep	flecist3
+flecist4	flower	Rockrose	Shrubs	Rockrose flower	The cist code suggests Cistus.	inferred		keep	flecist4
+flecist5	flower	Rockrose	Shrubs	Rockrose flower	The cist code suggests Cistus.	inferred		keep	flecist5
+flecistb	flower	Rockrose	Shrubs	Rockrose flower	The cist code suggests Cistus.	inferred		keep	flecistb
+fleclem	flower	Clematis	Climbers	Clematis flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleclem
+fleclem01	flower	Clematis	Climbers	Clematis flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleclem01
+fleclem02	flower	Clematis	Climbers	Clematis flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleclem02
+flecntr	flower			Flower segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flecntr
+flecntr01	flower			Flower segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flecntr01
+flecntr02	flower			Flower segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flecntr02
+flecory	inflorescence	Hazel	Shrubs	Hazel catkin	The cory code suggests Corylus.	inferred		keep	flecory
+flecory01	inflorescence	Hazel	Shrubs	Hazel catkin	The cory code suggests Corylus.	inferred		keep	flecory01
+flecory2	inflorescence	Hazel	Shrubs	Hazel catkin	The cory code suggests Corylus.	inferred		keep	flecory2
+flecory21	inflorescence	Hazel	Shrubs	Hazel catkin	The cory code suggests Corylus.	inferred		keep	flecory21
+flecoto	inflorescence			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flecoto
+flecoto01	inflorescence			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flecoto01
+flecoto02	inflorescence			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flecoto02
+flegrup	inflorescence			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flegrup
+flegrup01	inflorescence			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flegrup01
+fleham2	flower	Witch hazel	Shrubs	Witch hazel flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleham2
+fleham21	flower	Witch hazel	Shrubs	Witch hazel flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleham21
+fleliri	flower			Flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleliri
+fleliri1	flower			Flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleliri1
+fleloni	flower	Honeysuckle	Climbers	Honeysuckle flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleloni
+fleloni01	flower	Honeysuckle	Climbers	Honeysuckle flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleloni01
+fleloni02	flower	Honeysuckle	Climbers	Honeysuckle flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleloni02
+flemag21	flower	Magnolia	Broadleaf trees	Magnolia flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flemag21
+flemag211	flower	Magnolia	Broadleaf trees	Magnolia flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flemag211
+flemaho	inflorescence	Mahonia	Shrubs	Mahonia flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flemaho
+flemaho01	inflorescence	Mahonia	Shrubs	Mahonia flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flemaho01
+flemaho02	inflorescence	Mahonia	Shrubs	Mahonia flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flemaho02
+flemao2	inflorescence	Horse chestnut	Broadleaf trees	Horse chestnut model flower cluster	AMAPstudio aescu_a1_5 labels this shape as a flower. The Aesculus example uses the same symbol.	linked	Aesculus_a000025 #12|aescu_a1_5 #6	keep	flemao2
+flemao21	inflorescence			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flemao21
+flemao22	inflorescence			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flemao22
+flenicot	flower	Tobacco	Crops	Tobacco flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flenicot
+flenicot01	flower	Tobacco	Crops	Tobacco flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flenicot01
+flepapi	flower	Pea	Crops	Pea corolla	Pea-type corolla in the Pisum series.	inferred		keep	flepapi
+coropisum	flower	Pea	Crops	Pea corolla	Pea-type corolla in the Pisum series.	inferred		keep	flepapi
+flepetu	flower	Petunia	Flowering plants	Petunia flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flepetu
+flepetu01	flower	Petunia	Flowering plants	Petunia flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flepetu01
+flepro	flower			Flower segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flepro
+flerhodo	flower	Rhododendron	Shrubs	Rhododendron flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flerhodo
+flerhodo1	flower	Rhododendron	Shrubs	Rhododendron flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flerhodo1
+flerhodo2	flower	Rhododendron	Shrubs	Rhododendron flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flerhodo2
+flerose	flower	Rose	Shrubs	Rose blossom	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flerose
+flerose1	flower	Rose	Shrubs	Rose blossom	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flerose1
+flerose2	flower	Rose	Shrubs	Rose blossom	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	flerose2
+fleu000	flower			Simplified flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleu000
+fleu001	flower			Simplified flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleu001
+fleu0011	flower			Simplified flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleu0011
+fleu101	flower			Rauh model flower	The mod_Rauh drawing table selects this shape as symbol 5. Its petals identify a flower despite a generic internode label.	linked	mod_attim #5|mod_Attims #5|mod_aubre #5|mod_Aubreville #5|mod_corn #5|mod_Corner #5|mod_corner #5|mod_fage #5|mod_Fagerlind #5|mod_hol #5|mod_holt #5|mod_Holttum #5|mod_holtum #5|mod_korib #5|mod_Koriba #5|mod_leeuw #5|mod_Leeuwenberg #5|mod_mange #5|mod_Mangenot #5|mod_mass #5|mod_Massart #5|mod_noze #5|mod_Nozeran #5|mod_peti #5|mod_Petit #5|mod_prev #5|mod_Prevost #5|mod_Rauh #5|mod_rauh #5|mod_Roux #5|mod_roux #5|mod_scar #5|mod_Scarrone #5|mod_tomli #5|mod_Tomlinson #5|mod_Troll #5|mod_troll #5|rauh #3	keep	fleu101
+poub	flower			Simplified flower	This drawing matches the geometry of fleu101.	inferred		keep	fleu101
+fleu10101	flower			Simplified flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleu10101
+fleu10102	flower			Simplified flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleu10101
+fleu201	flower			Simplified flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleu201
+fleu201A	flower			Simplified flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleu201A
+fleubeg	flower	Begonia	Flowering plants	Begonia flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleubeg
+fleubeg2	flower	Begonia	Flowering plants	Begonia flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleubeg2
+fleubeg3	flower	Begonia	Flowering plants	Begonia flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleubeg3
+fleuber	flower			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleuber
+fleuber2	flower			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleuber2
+fleuber3	flower			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleuber3
+fleucal	flower			Flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleucal
+fleucal01	flower			Flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleucal01
+fleuham	flower	Witch hazel	Shrubs	Witch hazel flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleuham
+fleuham01	flower	Witch hazel	Shrubs	Witch hazel flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleuham01
+fleuham02	flower	Witch hazel	Shrubs	Witch hazel flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleuham02
+fleukalm	flower	Kalmia	Shrubs	Kalmia flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleukalm
+fleulau	inflorescence	Cecropia	Broadleaf trees	Cecropia model flower cluster	The cecropia table declares this drawing. The name alone does not establish its original species.	linked	cecropia #3	keep	fleulau
+fleulau2	inflorescence			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleulau2
+fleulau3	inflorescence			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleulau3
+fleulig	inflorescence	Privet	Shrubs	Privet flower cluster	The lig code suggests Ligustrum.	inferred		keep	fleulig
+fleulig01	inflorescence	Privet	Shrubs	Privet flower cluster	The lig code suggests Ligustrum.	inferred		keep	fleulig01
+fleumeri	flower	Wild cherry	Broadleaf trees	Wild cherry blossom	The merisier and CheryTree tables label this drawing as a flower.	linked	CheryTree #5|melangeprunus #5|merisier #5|prunus #5	keep	fleumeri
+fleumeri1	flower	Wild cherry	Broadleaf trees	Wild cherry blossom	The merisier and CheryTree tables label this drawing as a flower.	linked	CheryTree #6|melangeprunus #6|merisier #6|prunus #6	keep	fleumeri1
+flmeri	flower	Wild cherry	Broadleaf trees	Wild cherry blossom	This surface matches a fleumeri drawing in the merisier series.	inferred		keep	fleumeri1
+fleumeri2	flower	Wild cherry	Broadleaf trees	Wild cherry blossom	The merisier and CheryTree tables label this drawing as a flower.	linked	CheryTree #7|melangeprunus #7|merisier #7|prunus #7	keep	fleumeri2
+flmeri2	flower	Wild cherry	Broadleaf trees	Wild cherry blossom	This surface matches a fleumeri drawing in the merisier series.	inferred		keep	fleumeri2
+fleumeri3	flower	Wild cherry	Broadleaf trees	Wild cherry blossom cluster	The merisier and CheryTree tables label this drawing as a flower.	linked	CheryTree #8|melangeprunus #8|merisier #8|prunus #8	keep	fleumeri3
+fleurligulhelianthus	flower	Sunflower	Crops	Sunflower ray floret	Ligulate floret in the Helianthus series.	linked	essai|serre_ #802|serre_.couleurs #802|serre_.vert #802|serrei|serreirr|titi	keep	fleurligulhelianthus
+fleurligul_helianthus	flower	Sunflower	Crops	Sunflower ray floret	Ligulate floret in the Helianthus series.	linked	Xplo sunflower (ray floret)	keep	fleurligulhelianthus
+fleurnd	inflorescence			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleurnd
+fleurnd01	inflorescence			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleurnd01
+fleurnd02	inflorescence			Flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleurnd02
+fleurtubulhelianthus	flower	Sunflower	Crops	Sunflower disc floret	Tubular floret in the Helianthus series.	linked	essai|serre_ #803|serre_.couleurs #803|serre_.vert #803|serrei|serreirr|titi	keep	fleurtubulhelianthus
+fleurtubul_helianthus	flower	Sunflower	Crops	Sunflower disc floret	Tubular floret in the Helianthus series.	linked	Xplo sunflower (disc floret)	keep	fleurtubulhelianthus
+fleusax	flower	Saxifrage	Flowering plants	Saxifrage flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleusax
+fleweig	flower	Weigela	Shrubs	Weigela flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleweig
+fleweig01	flower	Weigela	Shrubs	Weigela flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleweig01
+fleweig02	flower	Weigela	Shrubs	Weigela flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	fleweig02
+folpisum	leaflet	Pea	Crops	Pea leaflet	Leaflet in the Pisum series.	inferred		keep	folpisum
+folpisum2	leaflet	Pea	Crops	Pea leaflet	Leaflet in the Pisum series.	linked	pisum #4|pisum_afila #4	keep	folpisum2
+folpisum_feuillu	leaflet	Pea	Crops	Pea leaflet, feuillu	Leaflet in the Pisum series.	inferred		keep	folpisum2
+foltomate	leaflet	Tomato	Crops	Tomato leaflet	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	foltomate
+foltomatefin	leaflet	Tomato	Crops	Tomato leaflet	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	foltomatefin
+foluxd	leaflet			Folded leaflet	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	foluxd
+foluxg	leaflet			Folded leaflet	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	foluxg
+fpett0	other			Floral segment	The pet and sep codes suggest a perianth segment.	inferred		keep	fpett0
+fpett3	other			Floral segment	The pet and sep codes suggest a perianth segment.	inferred		keep	fpett3
+frecot1	leaf			Leaf-like strip	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frecot1
+fredpos	other			Curved strips	No organ was assigned.	inferred		keep	fredpos
+fredpos2	other			Curved strips	No organ was assigned.	inferred		keep	fredpos2
+fredpos3	other			Curved strips	No organ was assigned.	inferred		keep	fredpos3
+fru	fruit			Fruit	Generic fruit reused by several architectural models. It matches the abricot drawing.	linked	corner #3|cornerF #3|holtum #3|leeuwenberg #3|leeuwenbergF #3|rauh #3|rauhB #3	keep	fru
+frucata	fruit	Catalpa	Broadleaf trees	Catalpa fruit	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frucata
+frucata01	fruit	Catalpa	Broadleaf trees	Catalpa fruit	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frucata01
+frucerci	fruit	Redbud	Broadleaf trees	Redbud pods	The cerci code suggests Cercis.	inferred		keep	frucerci
+frucerci01	fruit	Redbud	Broadleaf trees	Redbud pods	The cerci code suggests Cercis.	inferred		keep	frucerci01
+frucoto	fruit			Fruit cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frucoto
+frucoto01	fruit			Fruit cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frucoto01
+frucoto02	fruit			Fruit cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frucoto02
+frui101	fruit			Faceted fruit	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frui101
+frui1012	fruit			Faceted fruit	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frui1012
+frui1013	fruit			Faceted fruit	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frui1013
+frui102	fruit			Faceted fruit	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frui102
+frui111	fruit			Faceted fruit	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frui111
+frui111A	fruit			Faceted fruit	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frui111A
+frui112	fruit			Faceted fruit	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frui112
+frumeri	fruit	Wild cherry	Broadleaf trees	Wild cherry with stalk	The merisier and CheryTree tables identify this fruit. The stalk is part of the shape.	linked	CheryTree #9|melangeprunus #9|merisier #9|prunus #9	keep	frumeri
+frumeri1	fruit	Wild cherry	Broadleaf trees	Wild cherry without stalk	The merisier and CheryTree tables identify this fruit. The stalk is separate.	linked	CheryTree #10|melangeprunus #10|merisier #10|prunus #10	keep	frumeri1
+frupaliu	fruit			Winged fruit	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frupaliu
+frupaliu01	fruit			Winged fruit	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	frupaliu01
+fsept0	other			Floral segment	The pet and sep codes suggest a perianth segment.	inferred		keep	fsept0
+fsept3	other			Floral segment	The pet and sep codes suggest a perianth segment.	inferred		keep	fsept3
+ft00	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft00
+ft01	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft01
+ft02	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft02
+ft03	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft03
+ft100	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft100
+ft101	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft101
+ft102	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft102
+ft103	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft103
+ft40	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft40
+ft41	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft41
+ft42	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft42
+ft43	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft43
+ft80	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft80
+ft81	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft81
+ft82	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft82
+ft83	leaf			Stalked blade	Stalked blade series with variation in shape and orientation. No species was established.	inferred		keep	ft83
+ftournesol	leaf	Sunflower	Crops	Sunflower leaf	The name uses tournesol, French for sunflower.	inferred		keep	ftournesol
+ftournesolrey	leaf	Sunflower	Crops	Sunflower leaf	The name uses tournesol, French for sunflower.	inferred		keep	ftournesolrey
+geulmufl	flower	Snapdragon	Flowering plants	Snapdragon flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	geulmufl
+geulmufl1	flower	Snapdragon	Flowering plants	Snapdragon flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	geulmufl1
+geulmufl2	flower	Snapdragon	Flowering plants	Snapdragon flower	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	geulmufl2
+ginko06	leaf	Ginkgo	Broadleaf trees	Ginkgo foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	ginko06
+ginko14	leaf	Ginkgo	Broadleaf trees	Ginkgo foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	ginko14
+ginko141	leaf	Ginkgo	Broadleaf trees	Ginkgo foliage	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	ginko141
+globos	inflorescence			Rounded flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	globos
+globos01	inflorescence			Rounded flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	globos01
+gousse	fruit	Pea	Crops	Pea pod	Pods in the gousse and Pisum series.	inferred		keep	gousse
+goussepisum	fruit	Pea	Crops	Pea pod	Pods in the gousse and Pisum series.	inferred		keep	goussepisum
+goussepisum2	fruit	Pea	Crops	Pea pod	Pods in the gousse and Pisum series.	linked	pisum #10|pisum_afila #10	keep	goussepisum2
+goussepisum_afila	fruit	Pea	Crops	Pea pod, afila	Pods in the gousse and Pisum series.	inferred		keep	goussepisum2
+goussepisum_afisimpl	fruit	Pea	Crops	Pea pod, afisimpl	Pods in the gousse and Pisum series.	inferred		keep	goussepisum2
+goussepisum_feuillu	fruit	Pea	Crops	Pea pod, feuillu	Pods in the gousse and Pisum series.	inferred		keep	goussepisum2
+goussepisumas	fruit	Pea	Crops	Pea pod	Pods in the gousse and Pisum series.	inferred		keep	goussepisum2
+goussepisumn	fruit	Pea	Crops	Pea pod	Pods in the gousse and Pisum series.	inferred		keep	goussepisumn
+goussepisumof	fruit	Pea	Crops	Pea pod	Pods in the gousse and Pisum series.	inferred		keep	goussepisumof
+goussepisumfin_aladin	fruit	Pea	Crops	Pea pod, aladin	Pods in the gousse and Pisum series.	inferred		keep	goussepisumof
+goussepisumok	fruit	Pea	Crops	Pea pod	Pods in the gousse and Pisum series.	inferred		keep	goussepisumok
+goussepisumdeb_aladin	fruit	Pea	Crops	Pea pod, aladin	Pods in the gousse and Pisum series.	inferred		keep	goussepisumok
+hevsp	leaf	Rubber tree	Broadleaf trees	Rubber tree leaf	The hev code suggests Hevea.	inferred		keep	hevsp
+feuhev2	leaf	Rubber tree	Broadleaf trees	Rubber tree leaf	The hev code suggests Hevea.	inferred		keep	hevsp
+infmaho	inflorescence	Mahonia	Shrubs	Mahonia flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	infmaho
+infskimm	inflorescence	Skimmia	Shrubs	Skimmia flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	infskimm
+infskimm01	inflorescence	Skimmia	Shrubs	Skimmia flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	infskimm01
+infskimm02	inflorescence	Skimmia	Shrubs	Skimmia flower cluster	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	infskimm02
+iriprov1	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	iriprov1
+iriprov2	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	iriprov2
+iriprov3	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	iriprov3
+iris1	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	iris1
+iris1b	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	iris1b
+iris1pro	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	iris1pro
+iris2	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	iris2
+iris3	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	iris3
+iris3.sav	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	iris3.sav
+irisgr1	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irisgr1
+irisgr1b	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irisgr1b
+irisgr1bb	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irisgr1bb
+irisgr2	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irisgr2
+irisgr3	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irisgr3
+irisla1	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irisla1
+irisla11	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irisla11
+irisla1b	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irisla1b
+irisla2	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irisla2
+irisla21	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irisla21
+irisla3	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irisla3
+irisla31	flower	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irisla31
+irispat1	other	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irispat1
+irispat2	other	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irispat2
+irispat21	other	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irispat21
+irispat22	other	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irispat22
+irispath	other	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irispath
+irispath1	other	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irispath1
+irispath2	other	Iris	Flowering plants	Iris floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	irispath2
+kboss	fruit	Cacao	Crops|Broadleaf trees	Cacao pod	The pod form and cabosse code suggest cacao. The kboss drawing appears in the theo table.	linked	theo #3|theo #4	keep	kboss
+kbosses	fruit	Cacao	Crops|Broadleaf trees	Cacao pod	The pod form and cabosse code suggest cacao. The kboss drawing appears in the theo table.	inferred		keep	kbosses
+lili	plant		Flowering plants	Lily-like flowering shoot	This series depicts a shoot and a flower. The species is unresolved.	inferred		keep	lili
+lilif	plant		Flowering plants	Lily-like flowering shoot	This series depicts a shoot and a flower. The species is unresolved.	inferred		keep	lilif
+lilit	plant		Flowering plants	Lily-like flowering shoot	This series depicts a shoot and a flower. The species is unresolved.	inferred		keep	lilit
+limbe_helianthus	leaf	Sunflower	Crops	Sunflower blade	The limbhel series matches the blade stored as limbe_helianthus.	linked	Xplo sunflower (blade)	keep	limbe_helianthus
+limbhel	leaf	Sunflower	Crops	Sunflower blade	The limbhel series matches the blade stored as limbe_helianthus.	inferred		keep	limbe_helianthus
+limbhel_12	leaf	Sunflower	Crops	Sunflower blade	The limbhel series matches the blade stored as limbe_helianthus.	inferred		keep	limbe_helianthus
+limbedecoupe	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	limbedecoupe
+limbtomate	leaf	Tomato	Crops	Tomato blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	limbtomate
+limbara	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	limbtomate
+limberond	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	limbtomate
+lulu	unknown			Star-like surface	No organ was assigned.	unknown		keep	lulu
+m_aig03	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	m_aig03
+m_aig04	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	m_aig04
+m_aig05	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	m_aig05
+m_aig15	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	m_aig15
+m_aig151	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	m_aig151
+m_aig152	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	m_aig152
+m_aig83	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	m_aig83
+m_aig84	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	m_aig84
+m_aig85	needle		Conifers	Conifer needles	The aig code and pointed blades suggest needles. The species is unresolved.	inferred		keep	m_aig85
+m_feu03	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu03
+m_feu04	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu04
+m_feu05	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu05
+m_feu051	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu051
+m_feu107	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu107
+m_feu10701	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu10701
+m_feu15	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu15
+m_feu151	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu151
+m_feu152	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu152
+m_feu50	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu50
+m_feu505	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu505
+m_feu51	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu51
+m_feu52	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu52
+m_feu55	leaf			Leaf blade	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	m_feu55
+mbamb06	other	Bamboo	Grasses	Bamboo segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	mbamb06
+mifg003	leaflet	Coconut palm	Palms	Coconut leaflet section	The Coco and Cocos tables identify a half leaflet.	linked	Coco #11|Cocos #11|pb #40|pb #41	keep	mifg003
+milf001	leaf	Maize|Palm	Cereals|Palms	Maize and palm blade middle	The maize table uses this middle blade section. The Xplo Principes configuration also assigns it to palm leaflets.	linked	maize #3|Principes (pinna)	keep	milf001
+milf100	leaf			Leaf middle section	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	milf001
+milfeu100	leaf			Leaf middle section	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	milf001
+milf101	leaflet	Palm	Palms	Palm leaflet middle	The PalmTree table labels this section as a young or mature leaflet.	linked	PalmTree_ #2|PalmTree_ #3	keep	milf101
+milf102	leaf			Leaf middle section	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	milf102
+milfbouteloua	leaf	Bouteloua	Grasses	Grass blade middle	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	milfbouteloua
+milfcoco	leaflet	Coconut palm	Palms	Coconut leaflet middle	Middle leaflet section in the Cocos series.	inferred		keep	milfcoco
+milfiris	leaf	Iris	Flowering plants	Iris blade middle	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	milfiris
+nbcompd	leaf			Leaf veins	The geometry shows a midrib with lateral veins. Species unresolved.	inferred		keep	nbcompd
+nbcompg	leaf			Leaf veins	The geometry shows a midrib with lateral veins. Species unresolved.	inferred		keep	nbcompg
+ombelle	inflorescence			Umbel	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	ombelle
+ombelle01	inflorescence			Umbel	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	ombelle01
+ombelle02	inflorescence			Umbel	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	ombelle02
+p3phal	flower	Phalaenopsis	Orchids	Orchid petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	p3phal
+pet3phal	flower	Phalaenopsis	Orchids	Orchid petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	p3phal
+palm_fruit	fruit	Palm	Palms	Palm fruit	AMAPstudio loads this drawing in the Principes palm model.	linked	Principes (fruit)	keep	palm_fruit
+pcoton	flower	Cotton	Crops	Cotton petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	pcoton
+pede2	flower	Edelweiss	Flowering plants	Edelweiss floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	pede2
+pet1phal	flower	Phalaenopsis	Orchids	Orchid petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	pet1phal
+pet2phal	flower	Phalaenopsis	Orchids	Orchid petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	pet2phal
+petalin	flower	Flax	Crops	Flax petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petalin
+petarose	flower	Rose	Shrubs	Rose petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petarose
+petcist	flower	Rockrose	Shrubs	Rockrose petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petcist
+petcistb	flower	Rockrose	Shrubs	Rockrose petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petcistb
+petcistf	flower	Rockrose	Shrubs	Rockrose petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petcistf
+petcleo	flower	Cleome	Flowering plants	Cleome petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petcleo
+petcleo01	flower	Cleome	Flowering plants	Cleome petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petcleo01
+petcosm	flower	Cosmos	Flowering plants	Cosmos petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petcosm
+petcosm1	flower	Cosmos	Flowering plants	Cosmos petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petcosm1
+petcosm2	flower	Cosmos	Flowering plants	Cosmos petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petcosm2
+petcot	flower	Cotton	Crops	Cotton petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petcot
+petcot0	flower	Cotton	Crops	Cotton petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petcot0
+petede1	flower	Edelweiss	Flowering plants	Edelweiss floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petede1
+petede2	flower	Edelweiss	Flowering plants	Edelweiss floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petede2
+petedel	flower	Edelweiss	Flowering plants	Edelweiss floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petedel
+petesch	flower	California poppy	Flowering plants	California poppy petal	The esch code suggests Eschscholzia.	inferred		keep	petesch
+petesch01	flower	California poppy	Flowering plants	California poppy petal	The esch code suggests Eschscholzia.	inferred		keep	petesch01
+petiris1	flower	Iris	Flowering plants	Iris petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petiris1
+petiris11	flower	Iris	Flowering plants	Iris petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petiris11
+petiris1b	flower	Iris	Flowering plants	Iris petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petiris1b
+petiris1b1	flower	Iris	Flowering plants	Iris petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petiris1b1
+petiris2	flower	Iris	Flowering plants	Iris petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petiris2
+petiris2t	flower	Iris	Flowering plants	Iris petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petiris2
+petiris21	flower	Iris	Flowering plants	Iris petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petiris21
+petiris3	flower	Iris	Flowering plants	Iris petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petiris3
+petiris31	flower	Iris	Flowering plants	Iris petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petiris31
+petlin2	flower	Flax	Crops	Flax petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petlin2
+petlin21	flower	Flax	Crops	Flax petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petlin21
+petmufli	flower	Snapdragon	Flowering plants	Lower snapdragon petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petmufli
+petmufli1	flower	Snapdragon	Flowering plants	Lower snapdragon petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petmufli1
+petmufli2	flower	Snapdragon	Flowering plants	Lower snapdragon petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petmufli2
+petmufls	flower	Snapdragon	Flowering plants	Upper snapdragon petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petmufls
+petmufls1	flower	Snapdragon	Flowering plants	Upper snapdragon petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petmufls1
+petmufls2	flower	Snapdragon	Flowering plants	Upper snapdragon petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petmufls2
+petpapa	flower	Poppy	Flowering plants	Poppy petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petpapa
+petpapa1	flower	Poppy	Flowering plants	Poppy petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	petpapa1
+pfb1	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	pfb1
+pfb2	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	pfb2
+pfb3	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	pfb3
+pfb4	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	pfb4
+pfb5	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	pfb5
+phalcol	flower	Phalaenopsis	Orchids	Orchid column	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalcol
+phalcol1	flower	Phalaenopsis	Orchids	Orchid column	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalcol1
+phalpet1	flower	Phalaenopsis	Orchids	Orchid petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalpet1
+phalpet11	flower	Phalaenopsis	Orchids	Orchid petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalpet11
+phalpet2	flower	Phalaenopsis	Orchids	Orchid petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalpet2
+phalpet21	flower	Phalaenopsis	Orchids	Orchid petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalpet21
+phalpet3	flower	Phalaenopsis	Orchids	Orchid petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalpet3
+phalpet31	flower	Phalaenopsis	Orchids	Orchid petal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalpet31
+phalpol	flower	Phalaenopsis	Orchids	Orchid pollen structure	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalpol
+phalpol1	flower	Phalaenopsis	Orchids	Orchid pollen structure	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalpol1
+phalsep1	flower	Phalaenopsis	Orchids	Orchid sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalsep1
+phalsep11	flower	Phalaenopsis	Orchids	Orchid sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalsep11
+phalsep2	flower	Phalaenopsis	Orchids	Orchid sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalsep2
+phalsep21	flower	Phalaenopsis	Orchids	Orchid sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalsep21
+phalsep3	flower	Phalaenopsis	Orchids	Orchid sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalsep3
+phalsep31	flower	Phalaenopsis	Orchids	Orchid sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalsep31
+phalstig	flower	Phalaenopsis	Orchids	Orchid stigma	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalstig
+phalstig1	flower	Phalaenopsis	Orchids	Orchid stigma	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	phalstig1
+pmb1	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	pmb1
+apmb1	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	pmb1
+apmb12	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	pmb1
+pmb2	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	pmb2
+apmb2	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	pmb2
+apmb22	flower			Petal-like segment	The fb and mb sets contain overlapping curved segments. No taxon was verified.	inferred		keep	pmb2
+poils	other			Hair-like structures	Small repeated hair-like elements. No host plant has been verified.	inferred		keep	poils
+poils01	other			Hair-like structures	Small repeated hair-like elements. No host plant has been verified.	inferred		keep	poils01
+pollphal	flower	Phalaenopsis	Orchids	Orchid pollen structure	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	pollphal
+pomarro	other			Conical segment	Possible part of the marron series. No organ has been verified.	inferred		keep	pomarro
+pro	unknown			Curved strip	No organ was assigned.	unknown		keep	pro
+prov	other			Circular disc	An isolated disc. Its function has not been established.	inferred		keep	prov
+provi	unknown			Cluster of small patches	No organ was assigned.	unknown		keep	provi
+rach103	stem			Rachis section	The rach prefix suggests an axial section of a compound leaf.	inferred		keep	rach103
+rach107	stem	Palm	Palms	Palm rachis	The PalmTree drawing table labels this symbol as a rachis.	linked	PalmTree_ #1|Principes (midrib)	keep	rach107
+rachcoco	stem	Coconut palm	Palms	Coconut rachis	The rachis_Cocos drawing matches the rachcoco symbol in the Coco table.	linked	Coco #2|Cocos #2	keep	rachcoco
+rachis_Cocos	stem	Coconut palm	Palms	Coconut rachis	The rachis_Cocos drawing matches the rachcoco symbol in the Coco table.	inferred		keep	rachcoco
+rempli	unknown			Hollow prism	No organ was assigned.	unknown		keep	rempli
+ret	unknown			Folded strip	No organ was assigned.	unknown		keep	ret
+rose	flower	Rose	Shrubs	Rose floral segment	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	rose
+scale	other			Scale	The name suggests a scale. No taxon was established.	inferred		keep	scale
+scoton1	flower	Cotton	Crops	Cotton sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	scoton1
+scoton1A	flower	Cotton	Crops	Cotton sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	scoton1A
+sepales	flower			Sepals	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	sepales
+sepales01	flower			Sepals	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	sepales01
+sepales02	flower			Sepals	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	sepales02
+sepalin	flower	Flax	Crops	Flax sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	sepalin
+sepcot	flower	Cotton	Crops	Cotton sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	sepcot
+sepcot0	flower	Cotton	Crops	Cotton sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	sepcot0
+seplin2	flower	Flax	Crops	Flax sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	seplin2
+seplin21	flower	Flax	Crops	Flax sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	seplin21
+sp1phal	flower	Phalaenopsis	Orchids	Orchid sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	sp1phal
+sp2phal	flower	Phalaenopsis	Orchids	Orchid sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	sp2phal
+sp3phal	flower	Phalaenopsis	Orchids	Orchid sepal	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	sp3phal
+spatiris	other	Iris	Flowering plants	Iris spathe	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	spatiris
+spatpro	other	Iris	Flowering plants	Iris spathe	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	spatpro
+stibegd	other	Begonia	Flowering plants	Begonia stipule	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	stibegd
+stibegg	other	Begonia	Flowering plants	Begonia stipule	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	stibegg
+stific	other	Fig	Broadleaf trees	Fig stipule	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	stific
+stific01	other	Fig	Broadleaf trees	Fig stipule	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	stific01
+stific02	other	Fig	Broadleaf trees	Fig stipule	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	stific02
+stigphal	flower	Phalaenopsis	Orchids	Orchid stigma	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	stigphal
+stipisum	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	linked	pisum #2|pisum #3|pisum_afila #2|pisum_afila #3	keep	stipisum
+stipisum1	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	inferred		keep	stipisum1
+stipisumas	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	inferred		keep	stipisumas
+stipisum_aladin	other	Pea	Crops	Pea stipule, aladin	Stipule in the Pisum series.	inferred		keep	stipisumas
+stipisums2f4m	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	inferred		keep	stipisumas
+stipisumok	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	inferred		keep	stipisumok
+stipisums	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	inferred		keep	stipisums
+stipisums2	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	inferred		keep	stipisums2
+stipisums2f	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	inferred		keep	stipisums2f
+stipisum_feuillu	other	Pea	Crops	Pea stipule, feuillu	Stipule in the Pisum series.	inferred		keep	stipisums2f
+stipisums2f2	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	inferred		keep	stipisums2f2
+stipisums2f3	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	inferred		keep	stipisums2f3
+stipisums2f4	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	inferred		keep	stipisums2f4
+stipisum_afila	other	Pea	Crops	Pea stipule, afila	Stipule in the Pisum series.	inferred		keep	stipisums2f4
+stipisum_afisimpl	other	Pea	Crops	Pea stipule, afisimpl	Stipule in the Pisum series.	inferred		keep	stipisums2f4
+stipisums2r	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	inferred		keep	stipisums2r
+stipisums2r2	other	Pea	Crops	Pea stipule	Stipule in the Pisum series.	inferred		keep	stipisums2r2
+stiweis	other			Stipule	The historical filename and surface suggest this identification. No explicit model assignment was found.	inferred		keep	stiweis
+sylfeuimar	leaf	Horse chestnut	Broadleaf trees	Horse chestnut leaf	The aescu sample labels feuimar as a leaf. The palmate outline is consistent with Aesculus.	linked	Aesculus_a000025 #10|Aesculus_a000025 #11	keep	sylfeuimar
+tachesc	other			Petal marking	Possible marking of a floral segment in the esch series.	inferred		keep	tachesc
+tranche	unknown			Curved surface section	No organ was assigned.	unknown		keep	tranche
+tranche2	unknown			Curved surface section	No organ was assigned.	unknown		keep	tranche2
+vrillepisum	other	Pea	Crops	Pea tendril	Tendril in the Pisum series.	linked	pisum #5|pisum_afila #5	keep	vrillepisum
+frond013	other			Tendril-like structure	The geometry matches the pea tendril drawing vrillepisum.	inferred		keep	vrillepisum
+vrillepisum_afila	other	Pea	Crops	Pea tendril, afila	Tendril in the Pisum series.	inferred		keep	vrillepisum
+vrillepisum_afisimpl	other	Pea	Crops	Pea tendril, afisimpl	Tendril in the Pisum series.	inferred		keep	vrillepisum
+vrillepisum_aladin	other	Pea	Crops	Pea tendril, aladin	Tendril in the Pisum series.	inferred		keep	vrillepisum
+vrillepisum_feuillu	other	Pea	Crops	Pea tendril, feuillu	Tendril in the Pisum series.	inferred		keep	vrillepisum
+vrillepisumas	other	Pea	Crops	Pea tendril	Tendril in the Pisum series.	inferred		keep	vrillepisum
+vrillepisum2	other	Pea	Crops	Pea tendril	Tendril in the Pisum series.	inferred		keep	vrillepisum2

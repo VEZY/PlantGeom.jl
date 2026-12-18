@@ -15,6 +15,9 @@ hero:
       text: "Quickstart: 3D Plot"
       link: /getting_started/showcase
     - theme: alt
+      text: Organ library
+      link: /geometry/organ_library
+    - theme: alt
       text: View on Github
       link: https://github.com/VEZY/PlantGeom.jl
     - theme: alt
