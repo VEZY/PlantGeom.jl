@@ -73,6 +73,25 @@ output,.mesh-pages {font-variant-numeric:tabular-nums}
   display:block; cursor:grab; touch-action:none; outline-offset:-4px;
 }
 .mesh-stage canvas:active {cursor:grabbing}
+.mesh-stage canvas {grid-area:2/1}
+.mesh-stage [data-gpu] {pointer-events:none}
+.stage-caption {grid-area:1/1}
+.mesh-view {grid-area:3/1}
+.pose {margin:14px 0 0; padding-top:12px; border-top:1px solid var(--line)}
+.behavior {display:flex; align-items:center; gap:12px; font-weight:550}
+.behavior select {flex:1; padding:6px 9px; font-size:13px; font-weight:400}
+.sliders {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 16px}
+.sliders [data-strength] {grid-column:1/-1}
+.sliders label {min-width:0; margin-top:8px; font-size:12px}
+.sliders .leaflet-select {grid-column:1/-1; margin-top:2px}
+.sliders output {float:right; font-weight:550; color:var(--accent)}
+.sliders input {width:100%; display:block; margin:0; padding:0; accent-color:var(--accent); height:24px}
+.pose small:not(:empty) {display:block; color:var(--subtle); font-size:12px; margin-top:6px}
+.mesh-info:has(.pose:not([hidden])) [data-snippet] {font-size:12px}
+@media (pointer:coarse) {
+  .sliders input {height:40px}
+  .behavior select {font-size:16px}
+}
 [data-status] {position:absolute; inset:50% 12px auto; text-align:center; pointer-events:none}
 .mesh-view {justify-content:center; padding:5px 6px 16px}
 .mesh-view button {font-size:12px; padding:7px 10px}

@@ -6,6 +6,9 @@
   <title>Organ library · PlantGeom.jl</title>
   <link rel="stylesheet" href="gallery.css">
   <script defer src="catalogue.js"></script>
+  <script defer src="blades.js"></script>
+  <script defer src="compound.js"></script>
+  <script defer src="wind.js"></script>
   <script defer src="gallery.js"></script>
 </head>
 <body>
@@ -43,11 +46,14 @@
         <span>Drag to rotate</span>
       </div>
       <canvas tabindex="0" aria-label="Rotate the selected mesh with the arrow keys. Press Home to reset."></canvas>
+      <canvas data-gpu aria-hidden="true" hidden></canvas>
       <p data-status role="status"></p>
       <div class="mesh-view">
         <button data-wire aria-pressed="false">Wireframe</button>
         <button data-axes aria-pressed="false" title="Local coordinates of the original drawing">XYZ axes</button>
+        <button data-ribs aria-pressed="false" hidden>Skeleton</button>
         <button data-reset>Reset view</button>
+        <button data-wind aria-pressed="false" hidden>Wind</button>
       </div>
     </div>
     <div class="mesh-info">
@@ -56,6 +62,12 @@
       <div class="identity"><code data-name></code><span data-taxa></span></div>
       <div data-modes></div>
       <div data-evidence></div>
+      <div class="pose" hidden>
+        <label class="behavior">Behavior <select data-behavior aria-label="Leaf behavior"></select></label>
+        <div class="sliders"></div>
+        <small data-note></small>
+        <small data-wind-note role="status"></small>
+      </div>
       <details data-record>
         <summary></summary>
         <div data-uses></div>
@@ -84,6 +96,10 @@
       <dd>Shape controls can change the geometry, for example along a leaf midrib.</dd>
       <dt>Mechanical</dt>
       <dd>A deformation model can act on a defined reference state. Check its assumptions and parameters before predicting a response to load.</dd>
+      <dt>Compound leaves</dt>
+      <dd>Bend the rachis or petiole, then adjust the leaflets in their own frames. Lobes share a single continuous blade.</dd>
+      <dt>Wind</dt>
+      <dd>WebGL 2 animates the preview only. Copy Julia and Save OBJ keep the selected static pose. Wireframe and XYZ axes return to that pose.</dd>
       <dt>Evidence</dt>
       <dd>A model link records a declared use. Inferred labels are suggestions. An unknown reference state leaves the role of gravity in the drawing unresolved.</dd>
       <dt>Coordinates</dt>
