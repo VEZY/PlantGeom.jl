@@ -1,11 +1,12 @@
 # Organ library
 
 Choose a shape, turn it around and copy the Julia expression that produced it.
-Try the cereal blade, then the broadleaf. Both start at the origin. Turn on
-**XYZ axes** to see how they attach to a shoot.
+Select **Pinnate leaf** and turn on **Skeleton**. Change the rachis bend,
+then select one leaflet under **Edit** and change only its twist. Switch to
+**Palmate leaf** to see the same controls with a different attachment pattern.
 
 ```@raw html
-<iframe :src="'../organ-library/index.html'" title="Interactive PlantGeom organ library" loading="lazy" style="border:0;width:100%;height:1020px"></iframe>
+<iframe :src="'../organ-library/index.html'" title="Interactive PlantGeom organ library" loading="lazy" style="border:0;width:100%;height:1120px"></iframe>
 ```
 
 ```@example fixed_drawing
@@ -35,8 +36,66 @@ A **reference mesh** is a snapshot you can plot or export. A **prototype**
 is the rule PlantGeom uses to build geometry on each node of a multiscale
 tree graph (MTG). A single prototype can serve many leaves.
 
-Both examples below use built-in shapes and illustrative values. You can
-run them without installing the historical collection.
+In the gallery, **Behavior** lists the choices supported by the selected
+shape. **Copy Julia** and **Save OBJ** follow the current static pose.
+**Wind** adds motion in a WebGL 2 vertex shader. The base stays attached
+while the support sways and each leaflet flutters about its own attachment.
+Wind strength is a visual control with no physical units. Turn it off to
+inspect the geometry used for calculations and export.
+
+## One blade or several leaflets?
+
+Look at the tissue between the main veins. If it is continuous, keep the
+lobes on a single blade. The `:lobed` example uses one midrib and a varying
+width. If you can follow separate blades back to their own bases, record
+each leaflet's insertion on the shared support.
+
+In the **pinnate** example, three pairs of leaflets attach at intervals
+along the rachis and one leaflet ends it. The **palmate** example places
+all five leaflets at the tip of the petiole. Bending the support carries the
+local coordinate frame at every attachment with it. Bending a single leaflet
+then changes its shape relative to that frame. Its neighbours stay in place.
+
+```@example compound_leaf
+using PlantGeom
+
+pinnate = reference_mesh(:pinnate; bend=18, twist=12,
+    leaflet_bend=[20, 20, 55, 20, 20, 20, 20], leaflet_twist=8)
+palmate = reference_mesh(:palmate; bend=18, leaflet_bend=20)
+lobed = reference_mesh(:lobed; bend=18, twist=12)
+map(r -> r.name, (pinnate, palmate, lobed))
+```
+
+In the two templates each pair starts on the −Y side. Count from the
+base towards the tip for a pinnate leaf and from the outside towards
+the centre for a palmate leaf. The terminal or central leaflet comes last.
+Angles in degrees can be shared across leaflets or supplied in that order.
+
+### Map your own attachments
+
+Measure the support and mark the position of each leaflet along it.
+Here the support spans half the leaf length. Each `u` is a fraction of
+that support's developed length. In the straight, untwisted frame, record
+the vector from insertion to tip, including the petiolule. Express `dx`
+as a fraction of leaf length and `dy` and `halfwidth` as fractions of
+leaf width. Each record creates exactly one leaflet.
+
+```@example compound_leaf
+layout = [
+    (u=0.32, dx=0.12, dy=-0.42, halfwidth=0.09),
+    (u=0.58, dx=0.17, dy=0.45, halfwidth=0.10),
+    (u=1.00, dx=0.50, dy=0.00, halfwidth=0.12),
+]
+prototype = organ_prototype(:pinnate; carrier=0.5, leaflets=layout,
+    bend=20, leaflet_bend=[10, 25, 5], leaflet_twist=(12, -8, 0))
+[p.name for p in available_parameters(prototype)]
+```
+
+Use the prototype for a whole `:Leaf` node when the leaflets only supply
+geometry. Keep separate nodes if you need individual development or resource
+balances. The templates support one level of leaflet attachments and
+prescribed angles. They do not compute the weight each leaflet transmits
+to its support. The following examples use illustrative measurements.
 
 ## Give a cereal blade a measured shape
 
@@ -203,6 +262,30 @@ you have permission to redistribute the drawings.
 
 ## Reading a historical drawing
 
+### Bend a drawing along a traced midrib
+
+The local gallery includes estimated midrib guides for `feulit2` and
+`feumeri`. Switch from **Fixed** to **Parametric** to add bend and twist
+to the existing relief. The six vertices of `feulit2` still form four
+triangles, so the tip looks more angular than a finely sampled blade.
+
+```julia
+original = reference_mesh("feulit2")
+posed = reference_mesh("feulit2"; bend=-5, twist=-22)
+prototype = organ_prototype("feumeri"; bend=12, twist=8)
+```
+
+For your own `RefMesh`, supply `midrib` to `organ_prototype` or
+`reference_mesh`. Give the stations in the drawing's units from
+`(0,0,0)` to the tip, in the XZ plane with strictly increasing X. Include
+at least three stations for bending. Each vertex retains its lateral
+offset and relief relative to the guide. A prototype shares these bindings
+across instances and constructs deformed sections only when you request
+the surface. Only pass `assume_unloaded=true` to enable a gravity load
+if you have established that the reference is unloaded.
+
+### Identify an organ
+
 The drawing name is an identifier. AMAPSim drawing tables assign identifiers to numbered symbols, and different models can reuse the same drawing. A symbol number only has meaning within its table. For example, `mod_Rauh #5` uses `fleu101`, a flower, while `merisier #5` uses `fleumeri`. The latter belongs to a series with `feumeri` (leaf) and `frumeri` (fruit). The `aigu101` needle appears in the `pinmar`, `pinoir` and `pinsyl` tables. A search for conifers will find it alongside needles without a confirmed species.
 
 - **Linked** means a drawing name appears in a drawing table, model, example or asset list. Look at the evidence and the usage list to see which. Some examples reuse another species’ geometry. The same identifier can also refer to different revisions of a drawing.
@@ -217,7 +300,7 @@ The inventory covers 1,024 historical drawing names. The search examined 246 DTA
 
 Of the remaining 908 names, 71 have usage evidence, 820 have inferred labels
 and 17 have an unknown organ. Grouping by organ leaves 818 historical cards
-and six built-in examples. The 90 aliases cover 84 identical surfaces, five
+and nine built-in examples. The 90 aliases cover 84 identical surfaces, five
 uniform scale changes and one rounding difference. Different orientations,
 mirrored drawings and distinct needle outlines keep their own cards.
 
@@ -226,3 +309,8 @@ from the repository. The check compares oriented triangles in the original
 attachment frame. For identical face indices it also compares coordinates
 after dividing by a single scale, with a tolerance of 10⁻⁶. It never stretches
 axes independently.
+
+To compare the browser and Julia poses, include `dev/check_organ_poses.jl`
+in the docs environment with Node on your path. Run `check_organ_poses()`
+for the public models or `check_organ_poses(historical=true)` locally
+to include the two traced drawings.

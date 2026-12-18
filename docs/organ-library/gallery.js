@@ -15,7 +15,7 @@
   const embedded = window.self !== window.top;
   document.documentElement.classList.toggle("embedded",embedded);
 
-  function draw(canvas, model, pitch, yaw, lines=false, axes=false) {
+  function draw(canvas, model, pitch, yaw, lines=false, axes=false, ribs=false) {
     const ratio = canvas.tabIndex===0 ? 2 : 1.5;
     const w = canvas.width = Math.round(canvas.clientWidth * ratio);
     const h = canvas.height = Math.round(canvas.clientHeight * ratio);
@@ -76,10 +76,36 @@
       }
     }
     ctx.putImageData(image,0,0);
-    if (!axes) return;
+    if (!axes && !ribs) return;
     ctx.save();
     ctx.translate(w*.5-(left+right)*.5*scale,h*.5-(top+bottom)*.5*scale);
     ctx.scale(ratio,ratio);
+    if(ribs) {
+      const project=([x,y,z])=>{
+        const u=x*ca-(y*sb+z*cb)*sa, v=y*cb-z*sb;
+        return [(u*ct-v*st)*scale/ratio,(-u*st-v*ct)*scale/ratio];
+      };
+      for(const [index,path] of model.skeleton.entries()) {
+        const [start,...rest]=path.map(project);
+        ctx.beginPath();
+        ctx.moveTo(...start);
+        for(const pt of rest) ctx.lineTo(...pt);
+        ctx.lineWidth=index ? 3.5 : 5;
+        ctx.strokeStyle="#263629";
+        ctx.stroke();
+        ctx.lineWidth=index ? 1.7 : 2.8;
+        ctx.strokeStyle=index===model.selected ? "#ff8840" : index ? "#ffed92" : "#fcfaff";
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(...start,3.8,0,Math.PI*2);
+        ctx.fillStyle="#e07128";
+        ctx.fill();
+        ctx.strokeStyle="#fff";
+        ctx.lineWidth=1;
+        ctx.stroke();
+      }
+    }
+    if(!axes) {ctx.restore();return;}
     ctx.lineWidth=2;
     ctx.font="bold 12px system-ui";
     ctx.textAlign="center";
@@ -142,12 +168,14 @@
       }));
     }
     await chunks.get(chunk);
-    const {points,faces}=window.plantShapes[name];
+    const shape=window.plantShapes[name];
+    const posed=shape.bindings ? window.compoundPose(name,shape.options,shape) : shape;
+    const {points,faces}=posed;
     if(!points.length || points.length%3 || !faces.length || faces.length%3 ||
        !points.every(Number.isFinite) ||
        !faces.every(i=>Number.isSafeInteger(i) && i>=0 && i<points.length/3))
       throw Error("Invalid geometry");
-    return {points,faces,organ:row.organ};
+    return {...posed,organ:row.organ};
   }
 
   function saveOBJ(name,{points,faces}) {
@@ -194,12 +222,156 @@
     }
     let active, model, filtered, page=0, pitch, yaw, drag, pending=false, selection=0;
     const pressed=button=>button.getAttribute("aria-pressed")==="true";
+    const panel=get(".pose"), sliders=get(".sliders"), mode=get("[data-behavior]");
+    const wind=get("[data-wind]"), gpu=get("[data-gpu]"), ribs=get("[data-ribs]");
+    const windNote=get("[data-wind-note]");
+    let renderer, running=false, visible=true, strength=.55, frame=0;
+    function animate(now) {
+      frame=0;
+      if(!running || !visible || document.hidden) return;
+      if(!renderer.draw(model,pitch,yaw,now/1000,strength)) {
+        stopWind();
+        windNote.textContent="3D context lost. Try Wind again after recovery.";
+        return;
+      }
+      frame=requestAnimationFrame(animate);
+    }
+    function resume() {
+      if(running && !frame && !document.hidden && visible) frame=requestAnimationFrame(animate);
+    }
+    new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resume();}).observe(view);
+    document.addEventListener("visibilitychange",resume);
+    function stopWind() {
+      running=false;
+      cancelAnimationFrame(frame);
+      frame=0;
+      gpu.hidden=true;
+      view.style.opacity="";
+      wind.setAttribute("aria-pressed","false");
+      windNote.textContent="";
+      get("[data-strength]")?.remove();
+      paint();
+    }
+    wind.onclick=()=>{
+      if(running) return stopWind();
+      renderer ||= window.plantWind(gpu);
+      if(!renderer) {
+        windNote.textContent="Wind requires WebGL 2. Static poses are still available.";
+        return;
+      }
+      for(const button of [wire,axes,ribs]) button.setAttribute("aria-pressed","false");
+      wind.setAttribute("aria-pressed","true");
+      windNote.textContent="Visual wind · Julia and OBJ keep the static pose.";
+      running=true;
+      view.style.opacity="0";
+      gpu.hidden=false;
+      addStrength();
+      resume();
+    };
+    function slider(title,value,min,max,step,unit,update) {
+      const label=document.createElement("label"), output=document.createElement("output");
+      const field=document.createElement("input");
+      field.type="range";
+      Object.assign(field,{min,max,step,value});
+      field.setAttribute("aria-label",title);
+      label.append(title,output,field);
+      sliders.append(label);
+      function display(){output.textContent=field.value+unit;}
+      display();
+      field.oninput=()=>{display();update(field.valueAsNumber);};
+      return label;
+    }
+    function addStrength() {
+      slider("Wind",Math.round(strength*100),1,100,1,"%",v=>{strength=v/100;}).dataset.strength="";
+    }
+    function edit(row) {
+      const shape=window.plantShapes[row.name];
+      const compound=!!shape.bindings, mechanical=row.modes.includes("mechanical");
+      panel.hidden=ribs.hidden=wind.hidden=!row.modes.includes("parametric");
+      if(panel.hidden) return;
+      const opts=shape.options || {};
+      const dims=mechanical ? {length:opts.length,width:opts.width} : {};
+      const leafletCount=compound ? shape.bindings.at(-1)[2] : 0;
+      let selected=0;
+      const params={bend:opts.bend ?? opts.rest_bend ?? 0,twist:opts.twist || 0,
+                    leaflet_bend:opts.leaflet_bend || 0,leaflet_twist:opts.leaflet_twist || 0,
+                    load:opts.load ?? .1,rigidity:opts.rigidity ?? (opts.length===.5 ? .02 : .002)};
+      mode.replaceChildren(...row.modes.map(m=>new Option(label(m),m)));
+      mode.value=opts.load ? "mechanical" : opts.bend ? "parametric" : "fixed";
+      function update() {
+        const p={...dims};
+        if(mode.value==="mechanical") {
+          Object.assign(p,{rest_bend:params.bend,twist:params.twist,load:params.load,rigidity:params.rigidity});
+        } else if(mode.value==="parametric") {
+          Object.assign(p,{bend:params.bend,twist:params.twist});
+          if(compound) Object.assign(p,{leaflet_bend:params.leaflet_bend,leaflet_twist:params.leaflet_twist});
+        }
+        const pose=compound ? window.compoundPose(row.name,p,shape) : window.bladePose(shape,p);
+        if(shape.guide && mode.value==="fixed") pose.points=shape.points;
+        model={...pose,organ:row.organ,selected:mode.value==="fixed" ? null : selected || null};
+        const args=Object.entries(p).map(([k,v])=>k+"="+JSON.stringify(v)).join(", ");
+        get("[data-snippet]").textContent='reference_mesh("'+row.name+'"'+(args?"; "+args:"")+")";
+        copy.textContent="Copy Julia";
+        paint();
+      }
+      function controls() {
+        sliders.replaceChildren();
+        const gravity=mode.value==="mechanical";
+        const main=row.name==="pinnate"?"Rachis":row.name==="palmate"?"Petiole":"";
+        function adjust(key,title,max,min=-max,step=1,unit="°") {
+          const local=key.startsWith("leaflet_");
+          const value=params[key], single=local && selected;
+          const start=Array.isArray(value) ? value[(selected || 1)-1] : value;
+          const field=slider(title,start,min,max,step,unit,v=>{
+            if(single) {
+              if(!Array.isArray(params[key])) params[key]=Array(leafletCount).fill(start);
+              params[key][selected-1]=v;
+            } else params[key]=v;
+            update();
+          });
+          if(!single && Array.isArray(value)) field.querySelector("output").textContent="Mixed";
+        }
+        if(mode.value!=="fixed") {
+          adjust("bend",gravity?"Rest bend":main?main+" bend":shape.guide?"Added bend":"Bend",75);
+          adjust("twist",main?main+" twist":"Twist",90);
+          if(compound) {
+            const label=document.createElement("label"), pick=document.createElement("select");
+            label.className="behavior leaflet-select";
+            label.append("Edit",pick);
+            pick.add(new Option("All leaflets",0));
+            for(let i=1;i<=leafletCount;i++) pick.add(new Option("Leaflet "+i,i));
+            pick.value=String(selected);
+            pick.onchange=()=>{
+              selected=Number(pick.value);
+              if(selected) {stopWind();ribs.setAttribute("aria-pressed","true");}
+              controls();
+              sliders.querySelector("select").focus();
+            };
+            sliders.append(label);
+            adjust("leaflet_bend","Leaflet bend",75);
+            adjust("leaflet_twist","Leaflet twist",90);
+          }
+          if(gravity) {
+            const min=opts.length===.5 ? .01 : .001;
+            adjust("load","Weight",.16,0,.005," N/m");
+            adjust("rigidity","Rigidity",min*10,min,min/10," N·m²");
+          }
+        }
+        if(running) addStrength();
+        get("[data-note]").textContent=shape.guide ? "Estimated midrib · the drawing already includes its curvature."
+          : gravity ? "Illustrative gravity load · updated relative to the unloaded blade."
+          : compound ? "Skeleton · support in white, leaflet midribs in yellow, selection in orange." : "";
+        update();
+      }
+      mode.onchange=controls;
+      controls();
+    }
     function paint() {
-      if(!model || pending) return;
+      if(!model || pending || running) return;
       pending=true;
       requestAnimationFrame(()=>{
         pending=false;
-        if(model) draw(view,model,pitch,yaw,pressed(wire),pressed(axes));
+        if(model && !running) draw(view,model,pitch,yaw,pressed(wire),pressed(axes),pressed(ribs));
       });
     }
     function reset() { [pitch,yaw]=defaults(active); paint(); }
@@ -221,6 +393,9 @@
       const token=++selection;
       active=row;
       model=drag=null;
+      stopWind();
+      panel.hidden=ribs.hidden=wind.hidden=true;
+      ribs.setAttribute("aria-pressed","false");
       detail.hidden=!row;
       share(row);
       if(!row) return;
@@ -240,9 +415,8 @@
         return tag;
       }));
       const state=document.createElement("small");
-      state.textContent=row.state==="rest"
-        ? "Rest template · "+(row.name==="cereal"?"prescribed bend shown":"gravity applied")
-        : "Reference state · "+label(row.state);
+      state.textContent=row.state==="rest" ? "Rest template" :
+        row.source==="builtin" ? "" : "Reference state · "+label(row.state);
       get("[data-modes]").append(state);
       get("[data-evidence]").textContent=[label(row.confidence),row.evidence].filter(Boolean).join(" · ");
       const record=get("[data-record]");
@@ -266,6 +440,7 @@
         const shape=await load(row);
         if(token!==selection) return;
         model=shape;
+        edit(row);
         save.disabled=false;
         status.textContent="";
         get("[data-size]").textContent=fmt(shape.points.length/3)+" vertices · "+
@@ -351,7 +526,8 @@
     next.onclick=()=>{page++;list();};
     pages.onchange=()=>{page=Number(pages.value);list();};
     get("[data-reset]").onclick=reset;
-    for(const toggle of [wire,axes]) toggle.onclick=()=>{
+    for(const toggle of [wire,axes,ribs]) toggle.onclick=()=>{
+      if(running) stopWind();
       toggle.setAttribute("aria-pressed",!pressed(toggle));
       paint();
     };

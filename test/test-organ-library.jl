@@ -1,9 +1,11 @@
 @testset "Organ catalogue and built-in drawings" begin
     builtin = mesh_catalogue(historical=false)
-    @test length(builtin) == 6
+    @test length(builtin) == 9
     @test all(r -> r.source == :builtin && isempty(r.species), builtin)
-    @test Set(r.name for r in mesh_catalogue(mode=:mechanical)) == Set(["cereal", "broadleaf"])
-    @test mesh_catalogue(mode=:parametric) == mesh_catalogue(mode=:mechanical)
+    @test Set(r.name for r in mesh_catalogue(mode=:mechanical)) ==
+        Set(["cereal", "broadleaf", "lobed"])
+    @test Set(r.name for r in mesh_catalogue(historical=false, mode=:parametric)) ==
+        Set(["cereal", "broadleaf", "lobed", "pinnate", "palmate"])
     @test only(mesh_catalogue(historical=false, group="coniF", organ=:needle)).name == "needle"
     @test isempty(mesh_catalogue(historical=false, species="Cherry"))
     for entry in builtin
@@ -27,7 +29,8 @@ end
     ids = [name for r in drawings for name in (r.name, r.aliases...)]
     @test length(ids) == length(unique(ids)) == 908
     @test length(drawings) == 818
-    @test all(r -> r.modes == [:fixed] && r.state == :unknown, drawings)
+    @test all(r -> :fixed in r.modes && :mechanical ∉ r.modes && r.state == :unknown, drawings)
+    @test Set(r.name for r in drawings if :parametric in r.modes) == Set(["feulit2", "feumeri"])
     @test isempty(intersect(ids, ["auto", "break", "entn106", "chap107", "internode"]))
     for (name, role) in (("feumeri", :leaf), ("fleumeri", :flower), ("frumeri", :fruit))
         r = only(filter(r -> r.name == name, drawings))
@@ -43,6 +46,17 @@ end
     else
         @test pine in mesh_catalogue(group="Conifers", species="scots", organ=:needle)
         @test all(id -> !isempty(GeometryBasics.faces(reference_mesh(id).mesh)), ids)
+        for id in PlantGeom._TRACED_BLADES
+            ref = reference_mesh(id)
+            bent = reference_mesh(id; bend=30, twist=-10)
+            @test GeometryBasics.coordinates(ref.mesh) ≈
+                GeometryBasics.coordinates(reference_mesh(id; bend=0).mesh)
+            @test last(GeometryBasics.coordinates(bent.mesh))[3] <
+                last(GeometryBasics.coordinates(ref.mesh))[3]
+            @test GeometryBasics.faces(ref.mesh) == GeometryBasics.faces(bent.mesh)
+            @test organ_prototype(id; twist=10) isa PlantGeom.AbstractParametricPrototype
+            @test_throws ArgumentError reference_mesh(id; load=0.1, rigidity=0.1)
+        end
     end
 end
 

@@ -16,16 +16,29 @@ end
     organ_prototype(name; kwargs...)
     organ_prototype(ref::RefMesh; anchor=(0,0,0), tangent=(1,0,0), up=(0,0,1),
                     reference_length=nothing, reference_width=nothing)
+    organ_prototype(ref::RefMesh; midrib, assume_unloaded=false, kwargs...)
 
 Choose a reusable prototype for MTG reconstruction in the AMAP convention.
 For example, use `Dict(:Leaf => organ_prototype(:cereal; bend=30, twist=12))`.
 Read a drawing with [`reference_mesh`](@ref) or browse [`mesh_catalogue`](@ref).
 
-* For `:cereal` and `:broadleaf`, `Length` is distance along the midrib and
+* For `:cereal`, `:broadleaf` and `:lobed`, `Length` is distance along the midrib and
   `Width` the maximum blade width. Positive `bend` angles in degrees turn the
   tip toward local −Z. `twist` rotates sections around the midrib. Alternatively,
   set `rest_bend` and optionally a uniform line `load` and flexural `rigidity`
   (EI) in consistent units. This small-deflection model assumes world −Z gravity.
+* For `:pinnate` and `:palmate`, `bend` and `twist` act on the rachis or
+  petiole. `leaflet_bend` and `leaflet_twist` take a scalar angle or one
+  per leaflet. To define a layout, set `carrier` to the support's fraction
+  of leaf length and pass a vector of `leaflets`. Each record specifies
+  insertion fraction `u`, tip offsets `dx` and `dy` in fractions of length
+  and width, and blade `halfwidth` as a fraction of width.
+* To deform an existing blade, supply a `midrib` polyline from the origin
+  with strictly increasing X in the XZ plane, spanning the drawing. For example,
+  `midrib=[(0,0,0), (0.5,0,0), (1,0,-0.1)]`. The first segment stays fixed.
+  Angles add to the existing shape. `Length` scales the developed midrib
+  and relief, and `Width` scales the original Y span. Only use a mechanical
+  load if the drawing represents the unloaded blade (`assume_unloaded=true`).
 * For a fixed drawing the specified anchor stays at the node origin. The
   tangent and upper side define local +X and +Z. Reference length and width
   default to projected spans in that frame. Pass measured dimensions to
@@ -34,7 +47,14 @@ Read a drawing with [`reference_mesh`](@ref) or browse [`mesh_catalogue`](@ref).
 * `:internode` constructs a procedural tube with `n_sides` and `cap_ends`.
   The node attribute `BaseDiameterRatio` sets the basal to distal ratio.
 """
-function organ_prototype(ref::RefMesh; anchor=(0,0,0), tangent=(1,0,0), up=(0,0,1),
+function organ_prototype(ref::RefMesh; midrib=nothing, kwargs...)
+    if !isnothing(midrib)
+        return _leaf_prototype(ref; midrib, kwargs...)
+    end
+    return _attached_organ(ref; kwargs...)
+end
+
+function _attached_organ(ref::RefMesh; anchor=(0,0,0), tangent=(1,0,0), up=(0,0,1),
                          reference_length=nothing, reference_width=nothing)
     origin = _attachment_vector(anchor)
     x = _attachment_vector(tangent)
@@ -73,12 +93,19 @@ end
 
 function organ_prototype(name::Union{Symbol,AbstractString}; kwargs...)
     key = String(name)
-    if key == "cereal" || key == "broadleaf"
+    if key in ("cereal", "broadleaf", "lobed")
         return _leaf_prototype(Symbol(key); kwargs...)
+    elseif key in ("pinnate", "palmate")
+        return _compound_prototype(Symbol(key); kwargs...)
     elseif key == "internode"
         return _internode_prototype(; kwargs...)
     end
-    organ_prototype(reference_mesh(key); kwargs...)
+    ref = reference_mesh(key)
+    if key in _TRACED_BLADES && !haskey(kwargs, :midrib) &&
+       any(k -> haskey(kwargs, k), (:bend, :twist, :rest_bend, :load, :rigidity, :assume_unloaded))
+        return organ_prototype(ref; midrib=_drawing_midrib(ref), kwargs...)
+    end
+    organ_prototype(ref; kwargs...)
 end
 
 function _geometry_from_prototype(

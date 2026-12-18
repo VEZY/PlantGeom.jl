@@ -3,6 +3,9 @@
 const _ORGAN_DRAWINGS = (
     ("cereal", "Cereal blade", :leaf, "Grasses", "A long blade, widest near its base."),
     ("broadleaf", "Tree leaf", :leaf, "Broadleaf trees", "A broad blade, widest at mid-length."),
+    ("pinnate", "Pinnate leaf", :leaf, "", "Three leaflet pairs along a rachis and one terminal leaflet."),
+    ("palmate", "Palmate leaf", :leaf, "", "Five leaflets meet at the tip of a shared petiole."),
+    ("lobed", "Lobed leaf", :leaf, "", "One continuous blade. The lobes move with the midrib."),
     ("needle", "Conifer needle", :needle, "Conifers", "A narrow, tapered needle."),
     ("blossom", "Five-petalled flower", :flower, "Flowering plants", "Open corolla and receptacle."),
     ("berry", "Fleshy fruit", :fruit, "Flowering plants", "A rounded fruit with a basal attachment."),
@@ -31,15 +34,30 @@ end
 
 function _builtin_drawings()
     map(_ORGAN_DRAWINGS) do (name, title, organ, group, evidence)
-        deformable = organ == :leaf
+        compound = name in ("pinnate", "palmate")
+        modes = compound ? [:fixed, :parametric] :
+                organ == :leaf ? [:fixed, :parametric, :mechanical] : [:fixed]
         (; name, title, organ, species=String[], group=isempty(group) ? String[] : [group],
            evidence, confidence=:illustrative, uses=String[], aliases=String[], source=:builtin,
-           modes=deformable ? [:fixed, :parametric, :mechanical] : [:fixed],
-           state=deformable ? :rest : :unknown)
+           modes, state=:mechanical in modes ? :rest : :unknown)
     end |> collect
 end
 
 _organ_list(s) = String.(split(s, '|'; keepempty=false))
+
+# Hand-picked guide stations in the pinned drawings. The original points
+# stay in the local artifact. A traced profile is not an unloaded specimen.
+const _TRACED_BLADES = ("feulit2", "feueucasal", "feumeri")
+function _drawing_midrib(ref::RefMesh)
+    ref.name in _TRACED_BLADES || throw(ArgumentError("No guide for $(ref.name)"))
+    points = GeometryBasics.coordinates(ref.mesh)
+    ids = ref.name == "feumeri" ? (3, 5, 10, 13, 16, 19, 21) : (2, 4, 6)
+    guide = [(0.0, 0.0, 0.0)]
+    for i in ids
+        push!(guide, (points[i][1], 0.0, points[i][3]))
+    end
+    guide
+end
 
 # Retain the identity and provenance of each alias in the table. Grouping is
 # a browsing convenience only. Loading an exact name uses its own SMB file.
@@ -56,7 +74,8 @@ function _historical_drawings()
                      species=_organ_list(species), group=_organ_list(group),
                      evidence=String(evidence), confidence=Symbol(confidence),
                      uses=_organ_list(uses), aliases=String[], source=:amapsim,
-                     modes=[:fixed], state=:unknown)
+                     modes=name in _TRACED_BLADES ? [:fixed, :parametric] : [:fixed],
+                     state=:unknown)
             if name == key
                 push!(rows, entry)
                 groups[name] = length(rows)
@@ -129,15 +148,26 @@ Get a fresh `RefMesh` for inspection, export or manual placement. The historical
 collection requires a local installation. Its SMB coordinates stay unchanged.
 Use [`organ_prototype`](@ref) to place a shape on MTG nodes.
 
-For `:cereal` and `:broadleaf`, supply developed `length`, maximum `width` and
+For `:cereal`, `:broadleaf` and `:lobed`, supply developed `length`, maximum `width` and
 the shape parameters of [`organ_prototype`](@ref). For example,
 `reference_mesh(:cereal; length=0.5, width=0.05, bend=32, twist=15)`.
 This preview assumes a horizontal insertion along +X and gravity along −Z.
+For `:pinnate` and `:palmate`, use `bend` and `twist` on the support and
+`leaflet_bend` and `leaflet_twist` on its leaflets. All angles are in degrees.
+With the optional collection, `"feumeri"` and `"feulit2"` support added
+curvature using approximate midrib landmarks. With no keywords the original
+coordinates are returned unchanged.
 """
 function reference_mesh(name::Union{Symbol,AbstractString}; kwargs...)
     key = String(name)
-    if key == "cereal" || key == "broadleaf"
+    if key in ("cereal", "broadleaf", "lobed")
         return _leaf_reference(Symbol(key); kwargs...)
+    elseif key in ("pinnate", "palmate")
+        return _compound_reference(Symbol(key); kwargs...)
+    elseif key in _TRACED_BLADES && !isempty(kwargs)
+        ref = _fixed_reference(key)
+        guide = get(kwargs, :midrib, _drawing_midrib(ref))
+        return reference_mesh(ref; midrib=guide, kwargs...)
     end
     isempty(kwargs) || throw(ArgumentError("Fixed drawings cannot accept leaf shape parameters"))
     return _fixed_reference(key)
