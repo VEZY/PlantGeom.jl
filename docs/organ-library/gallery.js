@@ -104,16 +104,41 @@
   // Only entries from the generated index may name a data file, never URL input.
   const chunks=new Map();
   window.plantShapes=Object.create(null);
+  // A filtered page can span many files. Limit simultaneous requests to the
+  // local server and share a single retry across every card in the same file.
+  const waiting=[];
+  let loading=0;
+  function request(chunk) {
+    return new Promise((resolve,reject)=>{
+      const script=document.createElement("script");
+      script.src=chunk;
+      script.onload=resolve;
+      script.onerror=()=>{script.remove(); reject(Error("Missing data file"));};
+      document.head.append(script);
+    });
+  }
+  async function fetchChunk(chunk) {
+    if(loading>=3) await new Promise(resolve=>waiting.push(resolve));
+    else loading++;
+    try {
+      try {
+        await request(chunk);
+      } catch {
+        await new Promise(resolve=>setTimeout(resolve,150));
+        await request(chunk);
+      }
+    } finally {
+      if(waiting.length) waiting.shift()();
+      else loading--;
+    }
+  }
   async function load(row) {
     const {chunk,name}=row;
     if(!/^(?:\.\/)?(?:[\w-]+\/)*[\w-]+\.js$/.test(chunk)) throw Error("Invalid chunk");
     if(!chunks.has(chunk)) {
-      chunks.set(chunk,new Promise((resolve,reject) => {
-        const script=document.createElement("script");
-        script.src=chunk;
-        script.onload=resolve;
-        script.onerror=() => { chunks.delete(chunk); script.remove(); reject(Error("Missing data file")); };
-        document.head.append(script);
+      chunks.set(chunk,fetchChunk(chunk).catch(error=>{
+        chunks.delete(chunk);
+        throw error;
       }));
     }
     await chunks.get(chunk);
@@ -232,7 +257,11 @@
       get("[data-aliases]").textContent=row.aliases.length ? "Aliases · "+row.aliases.join(", ") : "";
       get("[data-snippet]").textContent=row.code;
       copy.textContent="Copy Julia";
-      for(const [canvas,item] of previews) canvas.parentElement.setAttribute("aria-pressed",item.row===row);
+      for(const [canvas,item] of previews) {
+        canvas.parentElement.setAttribute("aria-pressed",item.row===row);
+        // Selecting a failed card also repairs its siblings in the same file.
+        if(item.error && item.row.chunk===row.chunk) thumbnail(canvas,item);
+      }
       try {
         const shape=await load(row);
         if(token!==selection) return;
@@ -248,6 +277,9 @@
     }
 
     async function thumbnail(canvas,item) {
+      item.error?.remove();
+      item.error=null;
+      canvas.hidden=false;
       try {
         const model=await load(item.row);
         if(!canvas.isConnected) return;
@@ -256,10 +288,10 @@
       } catch {
         if(!canvas.isConnected) return;
         canvas.hidden=true;
-        const unavailable=document.createElement("span");
-        unavailable.className="unavailable";
-        unavailable.textContent="Unavailable";
-        canvas.after(unavailable);
+        item.error=document.createElement("span");
+        item.error.className="unavailable";
+        item.error.textContent="Select to retry";
+        canvas.after(item.error);
       }
     }
     function list(chosen) {
