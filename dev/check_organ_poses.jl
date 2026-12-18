@@ -43,7 +43,17 @@ function check_organ_poses(; historical=true)
         end
         write(joinpath(folder, "poses.json"), JSON.json(cases))
         script = joinpath(@__DIR__, "check_organ_poses.cjs")
-        run(`node $script $folder`)
+        run(`node $script $folder $(historical ? "edit" : "examples")`)
+        if historical
+            for sample in JSON.parsefile(joinpath(folder, "edited.json"))
+                name = sample["name"]
+                skeleton = joinpath(folder, name * ".skeleton.json")
+                params = (; (Symbol(k) => v for (k,v) in pairs(sample["params"]))...)
+                mesh = PlantGeom.reference_mesh(name; skeleton, params...).mesh
+                points = [v for p in gb.coordinates(mesh) for v in p]
+                @assert all(isapprox.(points, sample["points"]; atol=1e-10))
+            end
+        end
         return length(cases)
     end
 end

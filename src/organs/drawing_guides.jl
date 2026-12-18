@@ -67,7 +67,11 @@ function _drawing_bindings(points, skeleton)
                 for (p, a) in zip(points, owners)]
     xmin, xmax = extrema(p -> Float64(p[1]), points)
     ymin, ymax = extrema(p -> Float64(p[2]), points)
-    return _DrawingBindings(segments, vertices, xmax - xmin, ymax - ymin, 0, length(paths)-1)
+    # Some leaf drawings are edge-on, with no projected width along Y.
+    span = xmax - xmin
+    span > 0 || throw(ArgumentError("A drawing needs a positive X span"))
+    width = ymax > ymin ? ymax - ymin : span
+    return _DrawingBindings(segments, vertices, span, width, 0, length(paths)-1)
 end
 
 function _drawing_poses(bindings, params)
@@ -99,15 +103,76 @@ end
 
 function _drawing_prototype(ref, skeleton; bend=0, twist=0, leaflet_bend=0,
                             leaflet_twist=0, kwargs...)
-    isempty(kwargs) || throw(ArgumentError("Estimated compound axes accept only prescribed angles"))
+    isempty(kwargs) || throw(ArgumentError("Drawing skeletons accept only prescribed angles"))
     b = _drawing_bindings(GeometryBasics.coordinates(ref.mesh), skeleton)
+    if iszero(b.leaflets) && !(leaflet_bend == 0 && leaflet_twist == 0)
+        throw(ArgumentError("A single axis has no leaflet angles"))
+    end
     angles = _compound_angles(b; bend, twist, leaflet_bend, leaflet_twist)
     return _CompoundPrototype(ref, b, angles)
 end
 
-function _drawing_reference(ref, skeleton; length=nothing, width=nothing, kwargs...)
-    proto = _drawing_prototype(ref, skeleton; kwargs...)
+function _drawing_reference(proto; length, width)
+    ref = proto.ref_mesh
     b = proto.bindings
     p = _compound_params(something(length, b.length), something(width, b.width), proto.defaults)
+    if p.length == b.length && p.width == b.width &&
+       all(a -> a isa Real ? iszero(a) : all(iszero, a), values(proto.defaults))
+        return ref
+    end
     return RefMesh(ref.name, apply_point_map_to_mesh(b, p, ref.mesh), ref.material)
+end
+
+# The gallery and Julia use one-based axis and station IDs in JSON. The
+# insertion is stored once on the parent, including for a shared fan.
+function _read_skeleton(file::AbstractString, ref::RefMesh)
+    data = JSON.parsefile(file)
+    field(obj, key) = obj isa AbstractDict && haskey(obj, key) ? obj[key] :
+                      throw(ArgumentError("Missing skeleton field: $key"))
+    valid_id(x) = x isa Real && !(x isa Bool) && isinteger(x)
+    matches(x, n) = valid_id(x) && x == n
+    field(data, "format") == "PlantGeom.skeleton" && matches(field(data, "version"), 1) ||
+        throw(ArgumentError("Expected a PlantGeom skeleton (version 1)"))
+    points = GeometryBasics.coordinates(ref.mesh)
+    field(data, "mesh") == ref.name && matches(field(data, "vertex_count"), length(points)) &&
+        matches(field(data, "triangle_count"), length(GeometryBasics.faces(ref.mesh))) ||
+        throw(ArgumentError("Expected a skeleton for $(ref.name)"))
+    axes = field(data, "axes")
+    axes isa AbstractVector && !isempty(axes) || throw(ArgumentError("Missing skeleton axes"))
+    paths = Vector{SVector{3,Float64}}[]
+    span = maximum(p -> maximum(abs, p), points)
+    for (i, axis) in enumerate(axes)
+        main = i == 1
+        matches(field(axis, "id"), i) && field(axis, "role") == (main ? "main" : "side") ||
+            throw(ArgumentError("Invalid skeleton axis $i"))
+        parent, station = field(axis, "parent"), field(axis, "parent_station")
+        path = SVector{3,Float64}[]
+        if main
+            isnothing(parent) && isnothing(station) ||
+                throw(ArgumentError("The main axis cannot have a parent"))
+        else
+            matches(parent, 1) && valid_id(station) && 1 <= station <= length(paths[1]) ||
+                throw(ArgumentError("Invalid insertion for axis $i"))
+            push!(path, paths[1][Int(station)])
+        end
+        coords = field(axis, "points")
+        coords isa AbstractVector || throw(ArgumentError("Expected an array of points"))
+        for p in coords
+            p isa AbstractVector && length(p) == 3 &&
+                all(x -> x isa Real && !(x isa Bool) && isfinite(x) && abs(x) <= 10span, p) ||
+                throw(ArgumentError("Invalid coordinates for axis $i"))
+            push!(path, _svec3(p))
+        end
+        length(path) >= 2 && all(d -> norm(d) > 1e-10span, diff(path)) ||
+            throw(ArgumentError("Each axis needs distinct stations"))
+        if main && (first(path) != _ZERO3 || !allunique(p + _ZERO3 for p in path))
+            throw(ArgumentError("Expected a main axis from the origin with distinct stations"))
+        end
+        push!(paths, path)
+    end
+    ids = field(data, "vertex_axes")
+    ids isa AbstractVector && length(ids) == length(points) &&
+        all(i -> valid_id(i) && 1 <= i <= length(paths), ids) ||
+        throw(ArgumentError("Invalid skeleton vertex assignments"))
+    return (; paths, owners=Int.(ids))
 end

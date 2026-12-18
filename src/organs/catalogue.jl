@@ -183,8 +183,8 @@ For `:pinnate`, `:bipinnate` and `:palmate`, use `bend` and `twist` on the suppo
 `branch_twist` for intermediate axes. All angles are in degrees.
 For AMAPSim drawings such as `"feucafe"` or `"feujaca"`, angles add to the
 existing curvature. Use `mesh_catalogue(skeleton=:compound)` to find drawings
-with independent `leaflet_bend` and `leaflet_twist`. An explicit `midrib` takes
-precedence over estimated guides. With no keywords the original coordinates
+with independent `leaflet_bend` and `leaflet_twist`. Set `skeleton="feujaca.skeleton.json"` to
+use the stations and vertex assignments saved in the gallery. With no keywords the original coordinates
 are returned unchanged.
 """
 function reference_mesh(name::Union{Symbol,AbstractString}; kwargs...)
@@ -195,11 +195,7 @@ function reference_mesh(name::Union{Symbol,AbstractString}; kwargs...)
         return _compound_reference(Symbol(key); kwargs...)
     elseif !isempty(kwargs) && haskey(_DRAWING_INDEX, key)
         ref = _fixed_reference(key)
-        haskey(kwargs, :midrib) && return reference_mesh(ref; kwargs...)
-        if _guide_kind(key) === :compound
-            return _drawing_reference(ref, _estimate_guide(ref, :compound); kwargs...)
-        end
-        return reference_mesh(ref; midrib=_drawing_midrib(ref), kwargs...)
+        return reference_mesh(ref; kwargs...)
     end
     isempty(kwargs) || throw(ArgumentError("Fixed drawings cannot accept leaf shape parameters"))
     return _fixed_reference(key)

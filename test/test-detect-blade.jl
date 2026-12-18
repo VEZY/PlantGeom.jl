@@ -46,7 +46,7 @@ end
         guide = PlantGeom._detect_blade(vertices, faces)
         @test !isnothing(guide)
         @test last(guide)[1] == maximum(first, vertices)
-        @test GeometryBasics.coordinates(reference_mesh(ref; midrib=guide).mesh) == vertices
+        @test GeometryBasics.coordinates(reference_mesh(ref; skeleton=guide).mesh) == vertices
     end
     for name in ("debfcoco", "feujaca", "feaescu", "feuoliv")
         mesh = reference_mesh(name).mesh
@@ -56,4 +56,20 @@ end
     coffee = reference_mesh("feuicafe").mesh
     @test !isnothing(PlantGeom._detect_blade(GeometryBasics.coordinates(coffee),
                                             GeometryBasics.faces(coffee)))
+end
+
+@testset "A missing petiole needs a narrow centred blade base" begin
+    for name in ("feucord01", "feucory01", "feui1041", "feuirub", "feuirub1")
+        ref = reference_mesh(name)
+        guide = PlantGeom._drawing_midrib(ref)
+        @test guide[1] == (0,0,0)
+        @test guide[2][1] == minimum(first, GeometryBasics.coordinates(ref.mesh))
+    end
+    f = [(1,2,3), (2,4,3)]
+    p = [(0.32,0.,0.), (0.6,-0.25,0.), (0.6,0.25,0.), (1.,0.,0.)]
+    @test !isnothing(PlantGeom._detect_blade(p,f))
+    for base in ((0.32,0.05,0.), (0.45,0.,0.), (0.32,0.,0.15))
+        p[1] = base
+        @test isnothing(PlantGeom._detect_blade(p,f))
+    end
 end

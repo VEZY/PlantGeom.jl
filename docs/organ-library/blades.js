@@ -22,7 +22,7 @@
       let arm=0, tail=0;
       for(let i=n-1;i>0;i--) {
         arm+=(tail+ds[i]/2)*ds[i]*cos(angles[i]);
-        flex[i]=arm*ds[i]*p.load/p.rigidity;
+        flex[i]=arm*(ds[i-1]+ds[i])/2*p.load/p.rigidity;
         tail+=ds[i];
       }
     }
@@ -53,6 +53,6 @@
                   lerp(z[i],z[i+1])+along*sin(angle)+up*cos(angle));
       wind.push(u,0,0);
     }
-    return {points,faces,wind,skeleton:[x.map((a,i)=>[a,0,z[i]])]};
+    return {points,faces,wind,stations:[d.map(s=>s/d[n])],skeleton:[x.map((a,i)=>[a,0,z[i]])]};
   };
 })();

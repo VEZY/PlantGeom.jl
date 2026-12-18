@@ -38,7 +38,7 @@ is the rule PlantGeom uses to build geometry on each node of a multiscale
 tree graph (MTG). A single prototype can serve many leaves.
 
 In the gallery, **Behavior** lists the choices supported by the selected
-shape. **Copy Julia** and **Save OBJ** follow the current static pose.
+shape. **Copy Julia**, **Save OBJ** and **Save GLB** follow the current static pose.
 **Wind** adds motion in a WebGL 2 vertex shader. The base stays attached
 while the support sways and each leaflet flutters about its own attachment.
 Wind strength is a visual control with no physical units. Turn it off to
@@ -230,6 +230,7 @@ fig
 ```
 
 The two profiles share an insertion point and an initial direction.
+The gallery reports the vertical difference between their tips in millimetres.
 Double `rigidity` and rerun the example. The extra drop should decrease.
 Gravity points along **world −Z**, even when the branch rotates.
 Tissue thickness and the height difference between base and tip are
@@ -302,6 +303,94 @@ fits each drawing to its own frame. OBJ export preserves the local coordinates
 of the displayed representative. When dimensions matter, load an alias by
 its exact name in Julia.
 
+## Draw or correct a skeleton
+
+Search for `limbe_helianthus` in the gallery. This sunflower blade has
+no guide. To see how a new midrib affects the blade, choose **Create
+skeleton** and follow the centre of the blade from its base to its tip.
+
+1. Click halfway along the blade, then at its tip. The first point stays
+   at the drawing origin. Each click picks the visible surface. In a gap,
+   the point keeps the depth of the previous station.
+2. Drag the background to check the profile from the side. Drag a dot to
+   move it, or enter its X, Y and Z coordinates. Click a line to insert a
+   station. **Undo** and **Redo** also cover changes to the axes.
+3. Choose **Test bend**. Check that the blade follows the line and that
+   the base stays attached. Return to the drawing to adjust the trace.
+4. Choose **Apply skeleton**. Try the bend and twist controls, then choose
+   **Save JSON**. Put the file in your Julia working directory.
+
+```julia
+using PlantGeom
+
+file = "limbe_helianthus.skeleton.json"
+leaf = reference_mesh("limbe_helianthus"; skeleton=file, bend=25)
+recipe = organ_prototype("limbe_helianthus"; skeleton=file, bend=25)
+```
+
+**Copy Julia** includes the file name for the current parametric pose.
+The JSON stores the guide and the axis assigned to each vertex. Keep it
+with your model. The angles belong to the Julia call. With all angles
+zero, the vertices retain the drawing's original positions.
+
+To correct an existing estimate, try **Edit skeleton** on `feujaca`.
+Select a station on the main axis and move it. Both attached leaflets
+follow. Use **Insertion** to move just one side axis to another station.
+To add a leaflet, select its attachment on the main axis, choose **+ Side
+axis** and click towards the leaflet tip. Each side axis attaches directly
+to the main one. Use **Start over** to trace the entire drawing from scratch.
+
+Moving points preserves the original vertex assignments on a compound
+drawing. Adding or removing an axis, or choosing **Assign by distance**,
+binds each vertex to its nearest segment. Inspect neighbouring leaflets
+under bend, especially where their surfaces overlap.
+
+!!! note "Where your edits live"
+    **Apply skeleton** keeps a local copy for this drawing in the current
+    browser when storage is available. The catalogue and shared links
+    retain the original guides. Use **Load JSON** inside the editor to
+    reopen a file on another device. **Use original** removes the local
+    copy. Saved drawings support prescribed angles. Their unloaded shape
+    and mechanical properties remain unknown.
+
+### Choose a file for the next step
+
+| Goal | Gallery action | What travels with the file |
+| --- | --- | --- |
+| Edit the guide later or use it in Julia | **Save JSON** after applying edits | Stations and vertex assignments for one named drawing |
+| Pose the leaf in Blender or a 3D viewer | **Save GLB** | Mesh in the selected pose, material and any available skeleton with skinning weights |
+| Analyse the current triangle surface | **Save OBJ** | Static mesh in the original coordinate frame |
+
+Open a GLB in Blender, select the armature and enter **Pose Mode**.
+Rotate the first joint of a side axis on `feujaca`. Its leaflet follows,
+while the neighbouring leaflet keeps its pose. The gallery exports the
+displayed static shape as the bind pose. A vertex follows up to two joints
+along its axis, with weights determined by its position between stations.
+The file contains no wind animation, preview links or mechanical solver.
+Changing a joint in Blender uses the viewer's skinning algorithm. Use the
+JSON guide in PlantGeom to reproduce the original bend and twist model.
+
+GLB is the binary form of glTF 2.0. Export rotates PlantGeom coordinates
+from Z up to Y up, mapping `(x, y, z)` to `(x, z, -y)`. One drawing unit
+maps to one metre. Check the scale of historical drawings before using
+them for measurement. A viewer may discard unused vertices or duplicate
+faces on import.
+
+### Read the PlantGeom JSON
+
+The file identifies the format as `PlantGeom.skeleton`, version `1`. Its
+`mesh`, `vertex_count` and `triangle_count` must match the source drawing.
+Keep the same vertex order. All indices start at one.
+
+- The first entry in `axes` has `id=1`, `role="main"` and null values for
+  `parent` and `parent_station`. Its `points` start at the origin.
+- Each following entry has a consecutive ID, `role="side"`, `parent=1`
+  and a `parent_station` pointing to the insertion on the main axis.
+  Its XYZ points start **after** the shared insertion. Moving the parent
+  station therefore updates every attached blade.
+- `vertex_axes` gives one axis ID per vertex in the drawing. PlantGeom
+  computes the local offsets from the original mesh when loading the guide.
+
 ## Find the skeleton in an AMAPSim drawing
 
 Select **Estimated compound** in the **Skeleton** filter and open
@@ -355,10 +444,12 @@ enough to select candidates.
 - **Single axis.** The detector cuts the surface across the X direction
   at regular intervals. It checks the width on both sides, gaps and folds,
   then traces the height of the centre in the XZ plane. A separate narrow
-  stalk is allowed. Points extending slightly behind the insertion stay
+  stalk is allowed. When the drawing omits the petiole, a narrow centred
+  blade base within 40% of the projected length can supply the next
+  station after the origin. Points extending slightly behind the insertion stay
   attached to the fixed base.
 - **No guide.** If the evidence is ambiguous, keep the fixed drawing.
-  You can still supply an explicit midrib as shown below.
+  Use **Create skeleton** to trace it yourself.
 
 These are geometric estimates. A lobe modelled as a separate patch can
 look like a leaflet. Check the overlay against your specimen before using
@@ -374,7 +465,7 @@ session reads the updated index. Tests re-run detection on the collection.
 
 ### Bend a drawing along a traced midrib
 
-The gallery includes estimated midrib guides for `feulit2` and
+The gallery includes hand-traced midribs for `feulit2` and
 `feumeri`. Switch from **Fixed** to **Parametric** to add bend and twist
 to the existing relief. The six vertices of `feulit2` still form four
 triangles, so the tip looks more angular than a finely sampled blade.
@@ -385,7 +476,7 @@ posed = reference_mesh("feulit2"; bend=-5, twist=-22)
 prototype = organ_prototype("feumeri"; bend=12, twist=8)
 ```
 
-For your own `RefMesh`, supply `midrib` to `organ_prototype` or
+For your own `RefMesh`, supply a midrib polyline as `skeleton` to `organ_prototype` or
 `reference_mesh`. Give the stations in the drawing's units from
 `(0,0,0)` to the tip, in the XZ plane with strictly increasing X. Include
 at least three stations for bending. Each vertex retains its lateral

@@ -17,7 +17,7 @@
   const embedded = window.self !== window.top;
   document.documentElement.classList.toggle("embedded",embedded);
 
-  function draw(canvas, model, pitch, yaw, lines=false, axes=false, ribs=false) {
+  function draw(canvas, model, pitch, yaw, lines=false, axes=false, ribs=false, editor=null) {
     const ratio = canvas.tabIndex===0 ? 2 : 1.5;
     const w = canvas.width = Math.round(canvas.clientWidth * ratio);
     const h = canvas.height = Math.round(canvas.clientHeight * ratio);
@@ -38,7 +38,7 @@
       left=Math.min(left,a); right=Math.max(right,a);
       top=Math.min(top,b); bottom=Math.max(bottom,b);
     }
-    if (axes) {
+    if (axes || editor) {
       // Keep (0,0,0) visible, including for offset historical drawings.
       left=Math.min(0,left); right=Math.max(0,right);
       top=Math.min(0,top); bottom=Math.max(0,bottom);
@@ -78,17 +78,31 @@
       }
     }
     ctx.putImageData(image,0,0);
-    if (!axes && !ribs) return;
+    if (!axes && !ribs && !editor) return;
     const ox=(w*.5-(left+right)*.5*scale)/ratio, oy=(h*.5-(top+bottom)*.5*scale)/ratio;
     const paths=[];
     ctx.save();
     ctx.scale(ratio,ratio);
-    if(ribs) {
+    if(ribs || editor) {
       const project=([x,y,z])=>{
         const u=x*ca-(y*sb+z*cb)*sa, v=y*cb-z*sb;
         return [ox+(u*ct-v*st)*scale/ratio,oy+(-u*st-v*ct)*scale/ratio];
       };
-      for(const [index,path] of model.skeleton.entries()) {
+      if(editor) {
+        // Invert the orthographic projection at the frontmost triangle.
+        // Over gaps keep the depth of the station being dragged or extended.
+        const pick=(px,py,previous)=>{
+          const a=(px-ox)*ratio/scale, b=(py-oy)*ratio/scale;
+          const i=Math.round(px*ratio), j=Math.round(py*ratio);
+          const z=i>=0 && i<w && j>=0 && j<h ? depth[j*w+i] : -Infinity;
+          const d=Number.isFinite(z) ? z/scale :
+            previous[0]*sa+(previous[1]*sb+previous[2]*cb)*ca;
+          const u=a*ct-b*st, v=-a*st-b*ct, r=d*ca-u*sa;
+          return [u*ca+d*sa,v*cb+r*sb,r*cb-v*sb];
+        };
+        editor.overlay(ctx,project,pick);
+      }
+      if(ribs) for(const [index,path] of model.skeleton.entries()) {
         const id=model.axes?.[index].id ?? index;
         const selected=id===model.selected, dense=id>0 && model.skeleton.length>24;
         const points=path.map(project), start=points[0];
@@ -192,13 +206,14 @@
     }
     await chunks.get(chunk);
     const shape=window.plantShapes[name];
+    if(shape.tree && !shape.bindings) shape.bindings=window.plantSkeleton.bind(shape,shape.tree);
     const posed=shape.bindings && !shape.points ? window.compoundPose(name,shape.options,shape) : shape;
     const {points,faces}=posed;
     if(!points.length || points.length%3 || !faces.length || faces.length%3 ||
        !points.every(Number.isFinite) ||
        !faces.every(i=>Number.isSafeInteger(i) && i>=0 && i<points.length/3))
       throw Error("Invalid geometry");
-    return {...posed,organ:row.organ};
+    return {...shape,points,faces,organ:row.organ};
   }
 
   const project="https://github.com/VEZY/PlantGeom.jl";
@@ -214,9 +229,12 @@
     obj.push("# "+get("[data-snippet]").textContent.replaceAll("\n"," "));
     for(let i=0;i<points.length;i+=3) obj.push("v "+points.slice(i,i+3).join(" "));
     for(let i=0;i<faces.length;i+=3) obj.push("f "+faces.slice(i,i+3).map(n=>n+1).join(" "));
+    download(id+".obj",obj.join("\n")+"\n","text/plain");
+  }
+  function download(filename,data,type) {
     const a=document.createElement("a");
-    a.download=id+".obj";
-    a.href=URL.createObjectURL(new Blob([obj.join("\n")+"\n"],{type:"text/plain"}));
+    a.download=filename;
+    a.href=URL.createObjectURL(new Blob([data],{type}));
     a.click();
     setTimeout(()=>URL.revokeObjectURL(a.href),1000);
   }
@@ -224,6 +242,7 @@
   function library(rows) {
     const search=get("input"), detail=get(".mesh-detail"), view=get(".mesh-stage canvas");
     const wire=get("[data-wire]"), axes=get("[data-axes]"), copy=get("[data-copy]");
+    const glb=get("[data-glb]");
     const save=get("[data-export]"), status=get("[data-status]"), message=get("[data-message]");
     const results=get(".mesh-results"), previous=get("[data-prev]"), next=get("[data-next]");
     const pages=get(".mesh-pages select"), open=get("[data-open]"), example=get("[data-example]");
@@ -331,10 +350,44 @@
     function addStrength() {
       slider("Wind",Math.round(strength*100),1,100,1,"%",v=>{strength=v/100;}).dataset.strength="";
     }
-    function edit(row) {
-      const shape=window.plantShapes[row.name];
+    const editor=window.skeletonEditor({
+      view,paint,
+      enter(){
+        clearTimeout(timer);
+        stopWind();
+        drag=null;
+        paint();
+      },
+      exit(shape){
+        ribs.setAttribute("aria-pressed",!!(shape.file || shape.guide || shape.tree));
+        display(shape);
+        share(active);
+      }
+    });
+    function display(shape) {
+      model=shape;
+      selectAxis=null;
+      detail.classList.remove("branched");
+      get("[data-snippet]").textContent=active.code;
+      const modes=shape.file ? ["fixed","parametric"] : active.modes;
+      const tags=modes.map(mode=>{
+        const tag=document.createElement("span");
+        tag.textContent=label(mode);
+        return tag;
+      });
+      const state=document.createElement("small");
+      const guide=guides[active.skeleton];
+      state.textContent=shape.file ? "Skeleton · Local" : active.skeleton==="none" ? guide : "Skeleton · "+guide;
+      if(active.state==="rest") state.textContent+=" · Rest template";
+      else if(active.source!=="builtin" && !shape.file && active.skeleton==="none")
+        state.textContent+=" · "+label(active.state)+" reference state";
+      get("[data-modes]").replaceChildren(...tags,state);
+      edit(active,shape,modes);
+      paint();
+    }
+    function edit(row,shape,modes) {
       const compound=!!shape.bindings, mechanical=row.modes.includes("mechanical");
-      panel.hidden=ribs.hidden=wind.hidden=!row.modes.includes("parametric");
+      panel.hidden=ribs.hidden=wind.hidden=!modes.includes("parametric");
       if(panel.hidden) return;
       const opts=shape.options || {};
       const dims=mechanical ? {length:opts.length,width:opts.width} : {};
@@ -348,7 +401,7 @@
                     branch_bend:opts.branch_bend || 0,branch_twist:opts.branch_twist || 0,
                     leaflet_bend:opts.leaflet_bend || 0,leaflet_twist:opts.leaflet_twist || 0,
                     load:opts.load ?? .1,rigidity:opts.rigidity ?? (opts.length===.5 ? .02 : .002)};
-      mode.replaceChildren(...row.modes.map(m=>new Option(label(m),m)));
+      mode.replaceChildren(...modes.map(m=>new Option(label(m),m)));
       if(historical) mode.value=pressed(ribs) ? "parametric" : "fixed";
       else mode.value=opts.load ? "mechanical" : compound || opts.bend ? "parametric" : "fixed";
       function update() {
@@ -358,15 +411,25 @@
         } else if(mode.value==="parametric") {
           Object.assign(p,{bend:params.bend,twist:params.twist});
           if(branches.length) Object.assign(p,{branch_bend:params.branch_bend,branch_twist:params.branch_twist});
-          if(compound) Object.assign(p,{leaflet_bend:params.leaflet_bend,leaflet_twist:params.leaflet_twist});
+          if(leaflets.length) Object.assign(p,{leaflet_bend:params.leaflet_bend,leaflet_twist:params.leaflet_twist});
         }
         const pose=compound ? window.compoundPose(row.name,p,shape) : window.bladePose(shape,p);
+        if(mode.value==="mechanical") {
+          const rest=window.bladePose(shape,{...p,load:0});
+          const drop=rest.skeleton[0].at(-1)[2]-pose.skeleton[0].at(-1)[2];
+          get("[data-note]").textContent="Tip drop under gravity · "+(1000*drop).toFixed(1)+
+            " mm from the unloaded position. Small-deflection model.";
+        }
         if(historical && mode.value==="fixed") pose.points=shape.points;
         model={...pose,organ:row.organ,selected:mode.value==="fixed" ? null : Number(target) || null};
-        const preview=shape.bindings?.segments && mode.value==="parametric"
+        const preview=leaflets.length && shape.bindings?.segments && mode.value==="parametric"
           ? window.supportPreview(pose) : pose;
         if(preview!==pose) model.preview={...preview,organ:row.organ};
         get("[data-bridges]").hidden=!model.preview;
+        if(shape.file && mode.value!=="fixed") {
+          for(const k of Object.keys(p)) if(p[k]===0) delete p[k];
+          p.skeleton=shape.file;
+        }
         const args=Object.entries(p).map(([k,v])=>k+"="+JSON.stringify(v)).join(", ");
         get("[data-snippet]").textContent='reference_mesh("'+row.name+'"'+(args?"; "+args:"")+")";
         copy.textContent="Copy Julia";
@@ -374,7 +437,7 @@
       }
       function controls() {
         sliders.replaceChildren();
-        selectAxis=compound ? id=>{
+        selectAxis=leaflets.length ? id=>{
           target=id;
           mode.value="parametric";
           if(Number(id) && !running && !pressed(ribs)) {
@@ -402,7 +465,7 @@
         if(mode.value!=="fixed") {
           adjust("bend",gravity?"Rest bend":main?main+" bend":shape.guide?"Added bend":"Bend",75);
           adjust("twist",main?main+" twist":"Twist",90);
-          if(compound) {
+          if(leaflets.length) {
             const label=document.createElement("label"), pick=document.createElement("select");
             label.className="behavior leaflet-select";
             label.append("Edit",pick);
@@ -431,9 +494,9 @@
         }
         if(running) addStrength();
         get("[data-note]").textContent=historical
-          ? compound ? "Estimated axes can follow lobes or leaflets. Original load unknown. Click a side axis in Skeleton to edit it."
+          ? shape.file ? "Angles add to the local drawing. Its original load is unknown."
+          : compound ? "Estimated axes can follow lobes or leaflets. Original load unknown. Click a side axis in Skeleton to edit it."
             : "Bend adds to the drawing’s curvature. The original load is unknown."
-          : gravity ? "Illustrative gravity load · updated relative to the unloaded blade."
           : compound && mode.value!=="fixed" ? branches.length
             ? "In Skeleton, click a blue pinna or a yellow leaflet. The selection turns orange."
             : "In Skeleton, click a yellow leaflet to edit it. The selection turns orange." : "";
@@ -448,6 +511,11 @@
       requestAnimationFrame(()=>{
         pending=false;
         if(!model || running) return;
+        if(editor.active) {
+          draw(view,editor.model,pitch,yaw,pressed(wire),pressed(axes),!editor.drawing,
+               editor.drawing ? editor : null);
+          return;
+        }
         const shaded=model.preview && !pressed(wire) && !pressed(ribs);
         paths=draw(view,shaded ? model.preview : model,pitch,yaw,pressed(wire),pressed(axes),pressed(ribs));
       });
@@ -472,6 +540,7 @@
     }
     async function show(row) {
       const token=++selection;
+      editor.reset();
       active=row;
       model=drag=paths=selectAxis=null;
       example.hidden=!index.has("bipinnate") || row?.name==="bipinnate";
@@ -485,7 +554,7 @@
       if(!row) return;
       view.width=1;
       reset();
-      save.disabled=true;
+      glb.disabled=save.disabled=true;
       status.textContent="Loading shape…";
       get("[data-size]").textContent="";
       const source={smb:"AMAPSim SMB",builtin:"Built in",amapsim:"AMAPSim"}[row.source] || label(row.source);
@@ -496,17 +565,6 @@
       get("[data-title]").textContent=row.title;
       get("[data-name]").textContent=row.name;
       get("[data-taxa]").textContent=[...new Set([...row.species,...row.group])].join(" · ");
-      get("[data-modes]").replaceChildren(...row.modes.map(mode=>{
-        const tag=document.createElement("span");
-        tag.textContent=label(mode);
-        return tag;
-      }));
-      const state=document.createElement("small");
-      const guide=guides[row.skeleton];
-      state.textContent=row.skeleton==="none" ? guide : "Skeleton · "+guide;
-      if(row.state==="rest") state.textContent+=" · Rest template";
-      else if(row.source!=="builtin" && row.skeleton==="none") state.textContent+=" · "+label(row.state)+" reference state";
-      get("[data-modes]").append(state);
       get("[data-evidence]").textContent=[label(row.confidence),row.evidence].filter(Boolean).join(" · ");
       const record=get("[data-record]");
       record.open=false;
@@ -528,9 +586,13 @@
       try {
         const shape=await load(row);
         if(token!==selection) return;
-        model=shape;
-        edit(row);
-        save.disabled=false;
+        const current=editor.restore(row,shape);
+        if(current.file) {
+          ribs.setAttribute("aria-pressed","true");
+          share(row);
+        }
+        display(current);
+        glb.disabled=save.disabled=false;
         status.textContent="";
         get("[data-size]").textContent=fmt(shape.points.length/3)+" vertices · "+
           fmt(shape.faces.length/3)+(shape.faces.length===3 ? " triangle" : " triangles");
@@ -632,22 +694,25 @@
     view.onpointerdown=e=>{
       if(!model || !e.isPrimary) return;
       view.setPointerCapture(e.pointerId);
+      if(editor.down(e)) return;
       drag=[e.clientX,e.clientY,pitch,yaw];
     };
     view.onpointermove=e=>{
+      if(e.isPrimary) editor.motion(e);
       if(!drag || !e.isPrimary) return;
       pitch=drag[2]+(e.clientX-drag[0])*.012;
       yaw=drag[3]-(e.clientY-drag[1])*.012;
       paint();
     };
     view.onpointerup=e=>{
+      if(editor.active) {if(e.isPrimary) editor.up(e);return;}
       if(!drag || !e.isPrimary || running || !selectAxis || !pressed(ribs) || !paths) return;
       if(Math.hypot(e.clientX-drag[0],e.clientY-drag[1])>4) return;
       const rect=view.getBoundingClientRect();
       const hit=nearestAxis(paths,e.clientX-rect.left,e.clientY-rect.top,e.pointerType==="touch"?10:6);
       if(hit) selectAxis(hit);
     };
-    view.onlostpointercapture=()=>{drag=null;};
+    view.onlostpointercapture=e=>{drag=null;editor.up(e,true);};
     view.onkeydown=e=>{
       if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Home"].includes(e.key)) return;
       e.preventDefault();
@@ -668,6 +733,18 @@
       }
     };
     save.onclick=()=>{if(model) saveOBJ(active,model);};
+    glb.onclick=()=>{
+      if(!model) return;
+      const {credit,license,url}=attribution(active);
+      const source=credit+" · "+license+" "+url+" · Triangulated pose exported to glTF by "+project;
+      try {
+        const color=tones.get(active.organ) || [64,135,125];
+        const bytes=window.plantGLB(active.name,model,source,color);
+        download(active.name.replace(/[^\w.-]/g,"_")+".glb",bytes,"model/gltf-binary");
+      } catch(error) {
+        status.textContent="GLB export failed. "+error.message;
+      }
+    };
     search.value=params.get("q") || "";
     filter(params.get("mesh"));
     new ResizeObserver(()=>{

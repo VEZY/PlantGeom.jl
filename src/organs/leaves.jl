@@ -193,7 +193,10 @@ function _leaf_rotations(pose, tangents, lengths)
             arm += (downstream + ds / 2) * ds * t
             downstream += ds
             moment = cross(arm, pose.gravity)
-            turns[i] = (pose.weight_over_ei * ds) * (moment - dot(moment, t) * t)
+            # A joint rotates the two adjacent segment directions relative
+            # to each other. Integrate curvature between their midpoints.
+            spacing = (lengths[i-1] + ds) / 2
+            turns[i] = (pose.weight_over_ei * spacing) * (moment - dot(moment, t) * t)
         end
     end
     flex = _I3
@@ -270,14 +273,17 @@ function apply_point_map_to_mesh(p::_LeafPose{_LeafGuide}, params, mesh)
 end
 
 """
-    reference_mesh(ref::RefMesh; midrib, length=nothing, width=nothing, kwargs...)
+    reference_mesh(ref::RefMesh; skeleton=nothing, length=nothing, width=nothing, kwargs...)
 
-Pose a blade along an explicit midrib as in [`organ_prototype`](@ref).
+Pose a drawing with a gallery skeleton file or a measured midrib as in [`organ_prototype`](@ref).
 By default keep the original developed length and lateral span. The returned
 mesh is a snapshot, with the original triangle connectivity and material.
 """
-function reference_mesh(ref::RefMesh; midrib, length=nothing, width=nothing, kwargs...)
-    proto = _leaf_prototype(ref; midrib, kwargs...)
+function reference_mesh(ref::RefMesh; skeleton=nothing, length=nothing, width=nothing, kwargs...)
+    proto = _guided_prototype(ref, skeleton; kwargs...)
+    if proto isa _CompoundPrototype
+        return _drawing_reference(proto; length, width)
+    end
     len = Float64(something(length, last(proto.guide.distance)))
     wid = Float64(something(width, proto.guide.width))
     map = _leaf_pose(proto.guide, proto.defaults, _I3, len, wid)

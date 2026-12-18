@@ -90,7 +90,7 @@ function _detect_blade(points, faces)
     halfwidth = max(-ymin, ymax)
     # The current guide convention requires +X away from an insertion at
     # the origin, with meaningful width on both sides of Y=0.
-    xmax > 0 && -0.01 * xmax <= xmin <= 0.15 * xmax || return nothing
+    xmax > 0 && -0.01 * xmax <= xmin <= 0.40 * xmax || return nothing
     halfwidth > 0 && min(-ymin, ymax) >= 0.55 * halfwidth || return nothing
     # A short petiole can have a few vertices just behind the attachment.
     # Keep the original origin and reject any overhang of the blade itself.
@@ -99,6 +99,13 @@ function _detect_blade(points, faces)
     base = filter(p -> p[1] <= xmin + 0.02 * xmax, points)
     tip = filter(p -> p[1] >= 0.98 * xmax, points)
     minimum(p -> hypot(p[2], p[3]), base) <= 0.08 * xmax || return nothing
+    # Some drawings omit the petiole entirely. Only bridge a long gap
+    # when the blade starts on a narrow, centred attachment.
+    gap = xmin > 0.15 * xmax
+    if gap
+        maximum(p -> abs(p[2]), base) <= 0.08 * halfwidth || return nothing
+        maximum(p -> abs(p[3]), base) <= 0.08 * xmax || return nothing
+    end
     maximum(p -> abs(p[2]), base) <= 0.45 * halfwidth || return nothing
     maximum(p -> abs(p[2]), tip) <= 0.30 * halfwidth || return nothing
     _one_blade_component(points, faces, halfwidth) || return nothing
@@ -111,6 +118,11 @@ function _detect_blade(points, faces)
     notches = Int[]
     intervals = Tuple{Float64,Float64}[]
     start = max(0.0, xmin)
+    if gap
+        zlo, zhi = extrema(p[3] for p in base if p[1] == xmin)
+        zhi - zlo <= 0.05 * xmax || return nothing
+        push!(path, (xmin, 0.0, (zlo + zhi) / 2))
+    end
     for i in 1:n-1
         x = start + (i / n) * (xmax - start)
         cut = _blade_slice(points, faces, x, intervals)

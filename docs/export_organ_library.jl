@@ -1,24 +1,13 @@
 import JSON, PlantGeom
 
-# Encode the change of frame for each measured segment. Indices into arrays
-# are zero-based in the browser. The root has no parent.
-function drawing_bindings(ref)
-    tree = PlantGeom._estimate_guide(ref, :compound)
-    b = PlantGeom._drawing_bindings(PlantGeom.GeometryBasics.coordinates(ref.mesh), tree)
-    axes = [(; id=i-1, parent=i == 1 ? -1 : 0) for i in eachindex(tree.paths)]
-    segments = [(; parent=s.parent-1, axis=s.axis-1, s.length, s.u0, s.u1,
-                  frame=Tuple(s.frame)) for s in b.segments]
-    vertices = [(k-1, t, offset...) for (k,t,offset) in b.vertices]
-    return (; axes, segments, vertices)
-end
-
 # Static chunks work over HTTP and file://. Ship only the selected shapes.
 function export_organ_library(folder; historical=true)
     rows = PlantGeom.mesh_catalogue(; historical)
     isdir(folder) && !isempty(readdir(folder)) &&
         error("Export to an empty folder to avoid mixing collections.")
     mkpath(joinpath(folder, "data"))
-    for file in ("index.html", "gallery.js", "gallery.css", "blades.js", "compound.js", "wind.js")
+    for file in ("index.html", "gallery.js", "gallery.css", "blades.js", "compound.js", "wind.js",
+                 "skeleton.js", "editor.js", "gltf.js")
         cp(joinpath(@__DIR__, "organ-library", file), joinpath(folder, file))
     end
     if historical
@@ -60,8 +49,9 @@ function export_organ_library(folder; historical=true)
                 rest = [v for p in gb.coordinates(flat) for v in p]
                 shapes[row.name] = (; points, faces, rest, options, segments=PlantGeom._LEAF_SEGMENTS)
             elseif row.skeleton === :compound
-                bindings = drawing_bindings(ref)
-                shapes[row.name] = (; points=Float64.(points), faces, bindings, options)
+                guide = PlantGeom._estimate_guide(ref, :compound)
+                tree = (; guide.paths, owners=guide.owners .- 1)
+                shapes[row.name] = (; points=Float64.(points), faces, tree, options)
             elseif row.skeleton in (:traced, :blade)
                 # Match the guide's precision. A rounded Float32 abscissa on
                 # a joint can otherwise fall on the far side of the joint in JS.
@@ -69,7 +59,7 @@ function export_organ_library(folder; historical=true)
                 guide = PlantGeom._drawing_midrib(ref)
                 shapes[row.name] = (; points, faces, guide)
             else
-                shapes[row.name] = (; points, faces)
+                shapes[row.name] = (; points=Float64.(points), faces)
             end
             args = join(("$k=$v" for (k,v) in pairs(options)), ", ")
             suffix = isempty(args) ? "" : "; $args"

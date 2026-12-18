@@ -9,6 +9,9 @@
   <script defer src="blades.js"></script>
   <script defer src="compound.js"></script>
   <script defer src="wind.js"></script>
+  <script defer src="skeleton.js"></script>
+  <script defer src="editor.js"></script>
+  <script defer src="gltf.js"></script>
   <script defer src="gallery.js"></script>
 </head>
 <body>
@@ -48,7 +51,7 @@
     <div class="mesh-stage">
       <div class="stage-caption">
         <span data-size></span>
-        <span>Drag to rotate</span>
+        <span data-hint>Drag to rotate</span>
       </div>
       <canvas tabindex="0" aria-label="Rotate the selected mesh with the arrow keys. Press Home to reset."></canvas>
       <canvas data-gpu aria-hidden="true" hidden></canvas>
@@ -66,6 +69,46 @@
       <h2 data-title></h2>
       <div class="identity"><code data-name></code><span data-taxa></span></div>
       <div data-modes></div>
+      <div class="trace-actions" hidden>
+        <button data-trace></button>
+        <button data-download hidden>Save JSON</button>
+        <button data-revert hidden>Use original</button>
+        <small data-saved></small>
+      </div>
+      <section class="trace" aria-label="Skeleton editor" hidden>
+        <div class="trace-row">
+          <strong>Skeleton editor</strong>
+          <button data-undo>Undo</button><button data-redo>Redo</button>
+        </div>
+        <p data-instruction></p>
+        <div class="trace-row">
+          <label>Axis <select data-path></select></label>
+          <label>Station <select data-station></select></label>
+        </div>
+        <div class="trace-row">
+          <label data-hub hidden>Insertion <select data-insertion></select></label>
+          <button data-side>+ Side axis</button>
+          <button data-cut>Delete point</button>
+          <button data-prune>Delete axis</button>
+        </div>
+        <div class="trace-row coordinates">
+          <label>X<input type="number" step="any"></label>
+          <label>Y<input type="number" step="any"></label>
+          <label>Z<input type="number" step="any"></label>
+        </div>
+        <div class="trace-row">
+          <button data-test aria-pressed="false">Test bend</button>
+          <button data-assign>Assign by distance</button>
+          <button data-empty>Start over</button>
+          <button data-import>Load JSON</button>
+          <input data-file type="file" accept=".json,application/json" hidden>
+        </div>
+        <small data-feedback role="status"></small>
+        <div class="trace-row">
+          <button data-apply>Apply skeleton</button>
+          <button data-cancel>Cancel</button>
+        </div>
+      </section>
       <div data-evidence></div>
       <div class="pose" hidden>
         <label class="behavior">Behavior <select data-behavior aria-label="Leaf behavior"></select></label>
@@ -83,6 +126,7 @@
       <div class="mesh-actions">
         <button data-copy>Copy Julia</button>
         <button data-export disabled>Save OBJ</button>
+        <button data-glb disabled title="Binary glTF with the current pose and any available skeleton">Save GLB</button>
       </div>
       <small data-license></small>
     </div>
@@ -107,6 +151,10 @@
       <dd>Estimated guides follow the mesh geometry. A blade has one estimated axis, a compound guide has several. Side axes may follow lobes or leaflets. Traced guides follow manually marked points. Procedural guides come from the shape generator. Drawings without a guide stay fixed.</dd>
       <dt>Compound leaves</dt>
       <dd>Bend the main support to move the whole leaf. On a bipinnate leaf, bending one pinna carries its leaflets with it. Choose a leaflet under Edit to adjust just its midrib. With Skeleton on, you can also click a line to select it.</dd>
+      <dt>Draw a skeleton</dt>
+      <dd>On an AMAPSim leaf or leaflet, choose Create skeleton or Edit skeleton. The base is fixed at the origin. Click the surface to extend an axis, click a line to insert a station or drag a dot to move it. Use XYZ for gaps. Select a main station to start a side axis. Apply keeps a local copy in this browser. Save JSON to reuse the skeleton in Julia or load it on another device.</dd>
+      <dt>Exchange with 3D tools</dt>
+      <dd>Save GLB writes a binary glTF file. The displayed pose becomes the bind pose for the skeleton. Fixed drawings without a guide export as static meshes. Wind and preview links stay in the gallery. Use Save JSON for editing the original guide in PlantGeom.</dd>
       <dt>Wind</dt>
       <dd>WebGL 2 animates the preview only. Copy Julia and Save OBJ keep the selected static pose. Wireframe, XYZ axes and Skeleton return to that pose.</dd>
       <dt>Evidence</dt>

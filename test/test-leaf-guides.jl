@@ -8,7 +8,7 @@
     midrib = [(0,0,0), (0.25,0,0), (1,0,-0.25)]
     developed = 0.25 + hypot(0.75, 0.25)
     coords(r) = GeometryBasics.coordinates(r.mesh)
-    pose(; kwargs...) = reference_mesh(ref; midrib, kwargs...)
+    pose(; kwargs...) = reference_mesh(ref; skeleton=midrib, kwargs...)
     @test coords(pose()) == points
     @test coords(pose(length=2developed, width=0.6)) ≈ 2 .* points
     @test coords(pose(twist=50))[[1,4,5]] ≈ points[[1,4,5]]
@@ -22,16 +22,25 @@
     @test_throws ArgumentError pose(load=0.01, rigidity=1)
     loaded = pose(load=0.01, rigidity=1, assume_unloaded=true)
     @test last(coords(loaded))[3] < last(points)[3]
+    # The joint is 0.5 m from midpoint to midpoint. Its downstream
+    # 0.75 m of blade supplies the moment of a uniform line load.
+    straight = [(0,0,0), (0.25,0,0), (1,0,0)]
+    flat_points = copy(points)
+    flat_points[end] = GeometryBasics.Point3d(1,0,0)
+    flat = RefMesh("flat", GeometryBasics.Mesh(flat_points, faces))
+    weighted = reference_mesh(flat; skeleton=straight, load=0.1, rigidity=1, assume_unloaded=true)
+    rotation = 0.1 * 0.75^2 / 2 * 0.5
+    @test last(coords(weighted))[3] ≈ -0.75 * sin(rotation)
     @test coords(pose(load=0, rigidity=1, assume_unloaded=true)) == points
     for bad in ([], [(1,0,0), (2,0,0)], [(0,0,0), (0.5,0,0)],
                 [(0,0,0), (0.2,1,0), (1,0,0)], [(0,0,0), (0,0,1), (1,0,0)])
-        @test_throws ArgumentError reference_mesh(ref; midrib=bad)
+        @test_throws ArgumentError reference_mesh(ref; skeleton=bad)
     end
-    @test_throws ArgumentError reference_mesh(ref; midrib=[(0,0,0), (1,0,0)], bend=1)
+    @test_throws ArgumentError reference_mesh(ref; skeleton=[(0,0,0), (1,0,0)], bend=1)
 
     tree = MultiScaleTreeGraph.Node(NodeMTG(:/, :Plant, 1, 1))
     leaf = emit_leaf!(tree; link=:/, length=developed, width=0.3)
-    proto = organ_prototype(ref; midrib, twist=10)
+    proto = organ_prototype(ref; skeleton=midrib, twist=10)
     leaf[:LeafTwist] = 50
     rebuild_geometry!(tree, Dict(:Leaf => proto); root_align=false)
     geom = leaf[:geometry]

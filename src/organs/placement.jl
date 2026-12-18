@@ -16,7 +16,7 @@ end
     organ_prototype(name; kwargs...)
     organ_prototype(ref::RefMesh; anchor=(0,0,0), tangent=(1,0,0), up=(0,0,1),
                     reference_length=nothing, reference_width=nothing)
-    organ_prototype(ref::RefMesh; midrib, assume_unloaded=false, kwargs...)
+    organ_prototype(ref::RefMesh; skeleton, assume_unloaded=false, kwargs...)
 
 Choose a reusable prototype for MTG reconstruction in the AMAP convention.
 For example, use `Dict(:Leaf => organ_prototype(:cereal; bend=30, twist=12))`.
@@ -36,9 +36,11 @@ Read a drawing with [`reference_mesh`](@ref) or browse [`mesh_catalogue`](@ref).
   with a nested `leaflets` list for an intermediate support. Each attachment
   uses its parent's local frame. `branch_bend` and `branch_twist` control these
   supports. Vector angles follow depth-first order within each type.
-* To deform an existing blade, supply a `midrib` polyline from the origin
+* Set `skeleton="feujaca.skeleton.json"` to use a gallery file with the matching
+  drawing. The main and side axes accept prescribed angles in degrees.
+* For a measured blade, supply `skeleton` as a midrib polyline from the origin
   with strictly increasing X in the XZ plane, spanning the drawing. For example,
-  `midrib=[(0,0,0), (0.5,0,0), (1,0,-0.1)]`. The first segment stays fixed.
+  `skeleton=[(0,0,0), (0.5,0,0), (1,0,-0.1)]`. The first segment stays fixed.
   Angles add to the existing shape. `Length` scales the developed midrib
   and relief, and `Width` scales the original Y span. Only use a mechanical
   load if the drawing represents the unloaded blade (`assume_unloaded=true`).
@@ -50,11 +52,25 @@ Read a drawing with [`reference_mesh`](@ref) or browse [`mesh_catalogue`](@ref).
 * `:internode` constructs a procedural tube with `n_sides` and `cap_ends`.
   The node attribute `BaseDiameterRatio` sets the basal to distal ratio.
 """
-function organ_prototype(ref::RefMesh; midrib=nothing, kwargs...)
-    if !isnothing(midrib)
-        return _leaf_prototype(ref; midrib, kwargs...)
+function organ_prototype(ref::RefMesh; skeleton=nothing, kwargs...)
+    if isnothing(skeleton) && !any(k -> haskey(kwargs, k),
+        (:bend, :twist, :leaflet_bend, :leaflet_twist, :rest_bend, :load, :rigidity,
+         :assume_unloaded))
+        return _attached_organ(ref; kwargs...)
     end
-    return _attached_organ(ref; kwargs...)
+    return _guided_prototype(ref, skeleton; kwargs...)
+end
+
+function _guided_prototype(ref, skeleton; kwargs...)
+    if skeleton isa AbstractString
+        return _drawing_prototype(ref, _read_skeleton(skeleton, ref); kwargs...)
+    elseif isnothing(skeleton)
+        if _guide_kind(ref.name) === :compound
+            return _drawing_prototype(ref, _estimate_guide(ref, :compound); kwargs...)
+        end
+        skeleton = _drawing_midrib(ref)
+    end
+    return _leaf_prototype(ref; midrib=skeleton, kwargs...)
 end
 
 function _attached_organ(ref::RefMesh; anchor=(0,0,0), tangent=(1,0,0), up=(0,0,1),
@@ -103,16 +119,7 @@ function organ_prototype(name::Union{Symbol,AbstractString}; kwargs...)
     elseif key == "internode"
         return _internode_prototype(; kwargs...)
     end
-    ref = reference_mesh(key)
-    if !haskey(kwargs, :midrib) && haskey(_DRAWING_INDEX, key) &&
-       any(k -> haskey(kwargs, k), (:bend, :twist, :leaflet_bend, :leaflet_twist,
-                                    :rest_bend, :load, :rigidity, :assume_unloaded))
-        if _guide_kind(key) === :compound
-            return _drawing_prototype(ref, _estimate_guide(ref, :compound); kwargs...)
-        end
-        return organ_prototype(ref; midrib=_drawing_midrib(ref), kwargs...)
-    end
-    organ_prototype(ref; kwargs...)
+    return organ_prototype(reference_mesh(key); kwargs...)
 end
 
 function _geometry_from_prototype(
