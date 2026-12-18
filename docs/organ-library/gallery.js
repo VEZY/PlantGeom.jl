@@ -156,10 +156,16 @@
       terms.set(row,fold([row.title,row.name,row.organ,row.source,row.evidence,...row.group,...row.species,
                           ...row.aliases,...row.uses,...row.modes].join(" ")));
     }
+    const params=new URLSearchParams(location.search);
     for(const facet of facets) {
       const keys=new Set(rows.flatMap(r=>values(r,facet.id)));
       for(const key of [...keys].sort((a,b)=>a.localeCompare(b,"en")))
         facet.add(new Option(key ? label(key) : "Unspecified",key || "-"));
+      facet.disabled=keys.size<2;
+      if(facet.disabled && facet.id==="species") facet.options[0].textContent="No species data";
+      const requested=params.get(facet.id);
+      if(requested && !facet.disabled && (keys.has(requested) || (requested==="-" && keys.has(""))))
+        facet.value=requested;
     }
     let active, model, filtered, page=0, pitch, yaw, drag, pending=false, selection=0;
     const pressed=button=>button.getAttribute("aria-pressed")==="true";
@@ -176,6 +182,12 @@
       const url=new URL(location.href);
       if(row) url.searchParams.set("mesh",row.name);
       else url.searchParams.delete("mesh");
+      for(const field of facets) {
+        if(field.value) url.searchParams.set(field.id,field.value);
+        else url.searchParams.delete(field.id);
+      }
+      if(search.value.trim()) url.searchParams.set("q",search.value.trim());
+      else url.searchParams.delete("q");
       open.href=url.href;
       open.hidden=!embedded;
       try {history.replaceState(null,"",url);} catch { /* local file or sandboxed frame */ }
@@ -343,7 +355,8 @@
       }
     };
     save.onclick=()=>{if(model) saveOBJ(active.name,model);};
-    filter(new URLSearchParams(location.search).get("mesh"));
+    search.value=params.get("q") || "";
+    filter(params.get("mesh"));
     new ResizeObserver(()=>{
       paint();
       for(const [canvas,item] of previews)

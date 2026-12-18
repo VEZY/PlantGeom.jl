@@ -5,7 +5,7 @@ Try the cereal blade, then the broadleaf. Both start at the origin. Turn on
 **XYZ axes** to see how they attach to a shoot.
 
 ```@raw html
-<iframe :src="'../organ-library/index.html'" title="Interactive PlantGeom organ library" loading="lazy" style="border:0;width:100%;height:840px"></iframe>
+<iframe :src="'../organ-library/index.html'" title="Interactive PlantGeom organ library" loading="lazy" style="border:0;width:100%;height:1020px"></iframe>
 ```
 
 ```@example fixed_drawing
@@ -63,7 +63,8 @@ b = GeometryBasics.coordinates(curved.mesh)
 
 fig = Figure(size=(760, 340))
 ax = Axis3(fig[1, 1]; aspect=:data, azimuth=-1.2, elevation=0.45,
-           xlabel="X (m)", ylabel="Y (m)", zlabel="Z (m)")
+           xlabel="X (m)", zlabel="Z (m)",
+           yticklabelsvisible=false, yticksvisible=false, ylabelvisible=false, ygridvisible=false)
 mesh!(ax, flat.mesh; color=:silver)
 mesh!(ax, curved.mesh; color=:seagreen)
 scatter!(ax, [0.0], [0.0], [0.0]; color=:black, markersize=9)
@@ -192,7 +193,9 @@ joinpath(folder, "index.html")
 ```
 
 Open the returned file locally. Search by model or alias, or combine a
-species with an organ. Each item lists the associated models. The viewer
+species with an organ. Open the full gallery to share a filtered view.
+For example, append `?species=Wild+cherry` or `?group=Conifers&organ=needle`
+to its URL. Each item lists the associated models. The viewer
 fits each drawing to its own frame. OBJ export preserves the local coordinates
 of the displayed representative. When dimensions matter, load an alias by
 its exact name in Julia. Keep the archive and local preview private unless
