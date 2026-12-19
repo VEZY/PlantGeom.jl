@@ -20,7 +20,7 @@ include(joinpath(pkgdir(PlantGeom), "docs", "src", "getting_started", "tree_demo
 
 files_dir = joinpath(pkgdir(PlantGeom), "test", "files")
 
-imported = read_opf(joinpath(files_dir, "simple_plant.opf"); mtg_type=NodeMTG)
+imported = read_opf(joinpath(files_dir, "simple_plant.opf"))
 generated = build_demo_tree_with_growth_api()
 
 scene = make_scene(domain=(0.0, 0.0, 8.0, 4.0)) do sc
@@ -162,9 +162,10 @@ scene = make_scene(domain=(0.0, 0.0, 10.0, 6.0)) do sc
 end
 ```
 
-In mixed scenes, use the same MTG encoding type for the scene root and imported objects.
-By default, [`make_scene`](@ref) creates a `NodeMTG` scene root. If your objects
-use `MutableNodeMTG`, pass the same type to `make_scene`:
+Passing an OPF path or the result of `read_opf` works with the default scene.
+The builder copies an imported tree into the scene's encoding and leaves the
+original tree unchanged. Choose `MutableNodeMTG` if you want to edit the
+encoding of the assembled nodes in place.
 
 ```julia
 oak = read_opf("plants/oak.opf"; mtg_type=MutableNodeMTG)
@@ -413,23 +414,16 @@ And by default it also:
 Two separate objects often both start at node id `1`, so relabeling matters when
 you attach multiple roots under one scene.
 
-## MTG Type Constraint
+## Choosing an MTG encoding
 
-Scene assembly attaches multiple independent MTG roots under one `:Scene` root.
-Those roots must use the same MTG encoding type.
+[`make_scene`](@ref) uses `NodeMTG` by default. Its builder converts between
+`NodeMTG` and `MutableNodeMTG` as it copies plants and objects. A path is
+read directly into the scene's encoding. When loading a file yourself,
+passing a matching `mtg_type` skips the conversion.
 
-The simplest mixed-scene workflow is:
-
-- create or let `make_scene` create a `NodeMTG` scene root
-- read imported OPF/GWA objects with `mtg_type=NodeMTG`
-- build generated plants with the growth API, which already uses `NodeMTG`
-
-If your input objects use `MutableNodeMTG`, call
-`make_scene(...; mtg_type=MutableNodeMTG)` and load all imported objects with
-`mtg_type=MutableNodeMTG`.
-
-If you mix `NodeMTG` and `MutableNodeMTG` roots in the same manual scene,
-`addchild!` will fail.
+When attaching nodes directly with `addchild!` or [`place_in_scene!`](@ref),
+the two trees still need matching encodings. These operations attach the
+original nodes.
 
 ## When Not To Build A Scene
 
