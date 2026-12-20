@@ -1274,10 +1274,10 @@ end
 function _copy_scene_object(object::Node, mtg_type)
     source_type = typeof(node_mtg(object))
     if source_type === mtg_type
-        MultiScaleTreeGraph.isroot(object) && return deepcopy(object)
-        if isdefined(MultiScaleTreeGraph, :copy_subtree)
-            return MultiScaleTreeGraph.copy_subtree(object)
-        end
+        copied = deepcopy(object)
+        # Older MTG versions also copy the parent of an attached object.
+        MultiScaleTreeGraph.isroot(copied) || MultiScaleTreeGraph.reparent!(copied, nothing)
+        return copied
     end
     supported = (NodeMTG, MutableNodeMTG)
     source_type in supported && mtg_type in supported || throw(ArgumentError(

@@ -140,7 +140,14 @@ The coordinates are computed using [`coordinates!`](@ref) if missing, or if
 `force = true`.
 """
 function mtg_coordinates_df(mtg, attr=:YY; force=false)
-    mtg_coordinates_df!(deepcopy(mtg), attr; force=force)
+    # Drawing a branch needs its incoming edge. Copy the tree and the selected
+    # node together so that the copy keeps its parent and traversal starts here.
+    copied = if MultiScaleTreeGraph.isroot(mtg)
+        deepcopy(mtg)
+    else
+        last(deepcopy((get_root(mtg), mtg)))
+    end
+    mtg_coordinates_df!(copied, attr; force=force)
 end
 
 function mtg_coordinates_df!(mtg, attr=:YY; force=false)
