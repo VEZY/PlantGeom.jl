@@ -85,6 +85,93 @@ function _approx_scene_mesh(a, b; atol=1e-10)
     _approx_scene_value(GeometryBasics.coordinates(a), GeometryBasics.coordinates(b); atol=atol)
 end
 
+@testset "Scene builder accepts loaded OPF/GWA with either encoding" begin
+    for (path, reader) in (("files/simple_plant.opf", read_opf), ("files/pave1x1.gwa", read_gwa))
+        for (incoming, scene_type) in ((MutableNodeMTG, NodeMTG), (NodeMTG, MutableNodeMTG))
+            original = reader(path; mtg_type=incoming)
+            source_ids = traverse(original, node_id)
+            original[:user_data] = [1]
+            function assemble(input)
+                make_scene(domain=(0.0, 0.0, 2.0, 2.0), mtg_type=scene_type) do builder
+                    add_plant!(builder, input; group="imported", id=1, at=(0.25, 0.5, 0.0))
+                end
+            end
+            from_file = assemble(path)
+            from_tree = assemble(original)
+            inserted = only(children(from_tree.mtg))
+            @test all(n -> node_mtg(n) isa scene_type, traverse(inserted, identity))
+            @test _approx_scene_mesh(from_file.merged_mesh, from_tree.merged_mesh)
+            @test from_file.face2node == from_tree.face2node
+            @test source_owners(from_file) == source_owners(from_tree)
+            @test node_areas(from_file) == node_areas(from_tree)
+            push!(inserted[:user_data], 2)
+            @test original[:user_data] == [1]
+            @test MultiScaleTreeGraph.isroot(original)
+            @test node_mtg(original) isa incoming
+            @test traverse(original, node_id) == source_ids
+        end
+    end
+end
+
+@testset "Scene file inputs preserve explicit OPS export paths" begin
+    mktempdir() do directory
+        scene = make_scene(domain=(0.0, 0.0, 2.0, 2.0)) do builder
+            add_object!(builder, "files/pave1x1.gwa"; group="plants", id=1)
+            add_plant!(builder, "files/simple_plant.opf"; group="plants", id=2,
+                file_path="export/plant.opf")
+            add_plant!(builder, "files/simple_plant.opf"; group="plants", id=3, file_path="")
+        end
+        file = joinpath(directory, "scene.ops")
+        write_ops(file, scene.mtg; write_objects=false, preserve_file_paths=true)
+        paths = [row.filePath for row in Tables.rows(read_ops_file(file).object_table)]
+        @test normpath.(paths) == normpath.(["files/pave1x1.gwa", "export/plant.opf",
+            "objects/scene1_plant3_3.opf"])
+    end
+end
+
+@testset "Re-inserting an attached plant leaves its source scene intact" begin
+    initial = make_scene(domain=(0.0, 0.0, 3.0, 3.0)) do builder
+        for id in 1:2
+            add_plant!(builder, "files/simple_plant.opf"; group="plants", id=id)
+        end
+    end
+    plant = last(children(initial.mtg))
+    owners = source_owners(initial)
+    scene = make_scene(domain=(0.0, 0.0, 3.0, 3.0)) do builder
+        add_plant!(builder, plant; group="copied", id=3)
+    end
+    @test length(children(initial.mtg)) == 2
+    @test get_root(plant) === initial.mtg
+    @test plant.object_id == 2
+    @test only(children(scene.mtg)).object_id == 3
+    @test length(scene.nodes) * 2 == length(initial.nodes)
+    @test source_owners(initial) == owners
+end
+
+@testset "Encoding conversion keeps internal node references and shared data" begin
+    plant = Node(MutableNodeMTG(:/, :Plant, 1, 1))
+    data = [1.0]
+    leaf = Node(plant, MutableNodeMTG(:/, :Leaf, 1, 2), (data=data,))
+    plant[:tip] = leaf
+    plant[:data] = data
+    copied = PlantGeom._copy_scene_object(plant, NodeMTG)
+    @test copied[:tip] === only(children(copied))
+    @test copied[:data] === copied[:tip][:data]
+    @test copied[:data] !== data
+end
+
+@testset "Raw meshes use the requested scene encoding" begin
+    mesh = GeometryBasics.Mesh(
+        [Point(0.0, 0.0, 0.0), Point(1.0, 0.0, 0.0), Point(0.0, 1.0, 0.0)],
+        [GeometryBasics.TriangleFace{Int}(1, 2, 3)],
+    )
+    scene = make_scene(domain=(0.0, 0.0, 1.0, 1.0), mtg_type=MutableNodeMTG) do builder
+        add_object!(builder, mesh; group="mesh", id=1)
+    end
+    @test only(values(node_areas(scene))) ≈ 0.5
+    @test all(n -> node_mtg(n) isa MutableNodeMTG, traverse(scene.mtg, identity))
+end
+
 function _scene_test_generated_plant()
     plant = Node(NodeMTG(:/, :Plant, 1, 1))
     axis = emit_internode!(plant; index=1, link=:/, length=0.25, width=0.03, bump_scene=false)

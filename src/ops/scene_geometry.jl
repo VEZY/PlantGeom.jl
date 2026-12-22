@@ -1252,20 +1252,57 @@ function _refresh_scene!(scene::SceneGeometry; compute_area::Bool=true, compute_
     return scene
 end
 
-function _mesh_object_mtg(mesh; type::AbstractString, name::AbstractString="object")
+function _mesh_object_mtg(mesh, mtg_type; type::AbstractString, name::AbstractString="object")
     root = MultiScaleTreeGraph.Node(
-        MultiScaleTreeGraph.NodeMTG(:/, :Object, 1, 1),
+        mtg_type(:/, :Object, 1, 1),
         Dict{Symbol,Any}(),
     )
     MultiScaleTreeGraph.Node(
         2,
         root,
-        MultiScaleTreeGraph.NodeMTG(:+, Symbol(type), 2, 2),
+        mtg_type(:+, Symbol(type), 2, 2),
         Dict{Symbol,Any}(
             :geometry => Geometry(ref_mesh=RefMesh(String(name), mesh)),
             :type => String(type),
         ),
     )
+    return root
+end
+
+# The builder owns its copy. Keep the usual fast path for matching encodings.
+# Imported OPF/GWA roots default to MutableNodeMTG, while a scene uses NodeMTG.
+function _copy_scene_object(object::Node, mtg_type)
+    source_type = typeof(node_mtg(object))
+    if source_type === mtg_type
+        copied = deepcopy(object)
+        # Older MTG versions also copy the parent of an attached object.
+        MultiScaleTreeGraph.isroot(copied) || MultiScaleTreeGraph.reparent!(copied, nothing)
+        return copied
+    end
+    supported = (NodeMTG, MutableNodeMTG)
+    source_type in supported && mtg_type in supported || throw(ArgumentError(
+        "Cannot convert $source_type to $mtg_type. Use a matching mtg_type for this scene.",
+    ))
+
+    # Rebuild the selected topology first so attributes referring to another
+    # organ in this branch resolve to its copy. Keep shared payloads shared.
+    encoding(node) = mtg_type(link(node), symbol(node), index(node), scale(node))
+    root = Node(node_id(object), encoding(object))
+    memo = IdDict{Any,Any}(object => root)
+    nodes = traverse(object, identity; type=typeof(object))
+    for node in nodes
+        node === object && continue
+        dest_parent = memo[parent(node)]::typeof(root)
+        memo[node] = Node(node_id(node), dest_parent, encoding(node))
+    end
+    for node in nodes
+        dest = memo[node]::typeof(root)
+        for (key, value) in pairs(node_attributes(node))
+            # A directly referenced node can change type during conversion.
+            dest[key] = value isa Node && haskey(memo, value) ?
+                memo[value] : Base.deepcopy_internal(value, memo)
+        end
+    end
     return root
 end
 
@@ -1438,13 +1475,14 @@ end
                 inclination_angle=0.0, transform=nothing,
                 file_path="", source_owner=nothing,
                 geometry_length_unit=nothing, kwargs...)
-    add_object!(builder::SceneBuilder, path::AbstractString; type="object", kwargs...)
+    add_object!(builder::SceneBuilder, path::AbstractString; group, id,
+                type="object", file_path=path, kwargs...)
 
 Add an object to a scene being assembled with [`make_scene`](@ref).
 
 `object` can be:
 
-- an MTG root containing geometry, such as an object read from `.opf` or `.gwa`
+- an MTG root or subtree containing geometry, such as a plant read from `.opf`
 - a `GeometryBasics.AbstractMesh`, which is wrapped in a minimal object MTG
 
 The path overload accepts `.opf` and `.gwa` files and reads them before adding
@@ -1452,6 +1490,10 @@ the object. It uses the same MTG encoding type as `builder.mtg`, so it works wit
 both `NodeMTG` and `MutableNodeMTG` scenes. For mesh formats such as `.obj` or
 `.ply`, load the mesh yourself with a suitable IO package and pass the mesh
 object directly.
+
+For a file input, `file_path` defaults to the input path. Override it to choose
+the path used by `write_ops(...; preserve_file_paths=true)`, or pass
+`file_path=""` to let the exporter generate a name.
 
 Required metadata:
 
@@ -1492,9 +1534,11 @@ root with placement metadata, applies the placement transform to all geometry
 nodes, attaches the object under `builder.mtg`, and returns `builder`.
 
 Extra keyword arguments are written as attributes on the copied object root.
-All objects added to one builder must use the same MTG encoding type as the
-scene root, for example `NodeMTG` with `NodeMTG`, or `MutableNodeMTG` with
-`MutableNodeMTG`.
+The builder converts between `NodeMTG` and `MutableNodeMTG` when copying an
+object into the scene. The source keeps its original encoding. Custom MTG
+encodings must match the scene root. A direct reference to another node in
+the copied subtree is remapped. If an attribute contains node references
+inside a collection or another struct, use a matching `mtg_type`.
 """
 function add_object!(
     builder::SceneBuilder,
@@ -1510,7 +1554,7 @@ function add_object!(
     inclination_azimut=0.0,
     inclination_angle=0.0,
     transform=nothing,
-    file_path::AbstractString="",
+    file_path::AbstractString=object isa AbstractString ? object : "",
     source_owner=nothing,
     geometry_length_unit=nothing,
     kwargs...,
@@ -1522,7 +1566,15 @@ function add_object!(
         geometry_length_unit,
         builder.units,
     )
-    obj = object isa GeometryBasics.AbstractMesh ? _mesh_object_mtg(object; type=type) : deepcopy(object)
+    mtg_type = typeof(node_mtg(builder.mtg))
+    obj = if object isa AbstractString
+        # A freshly read tree already belongs to this insertion.
+        _read_scene_object(object; type=type, mtg_type=mtg_type)
+    elseif object isa GeometryBasics.AbstractMesh
+        _mesh_object_mtg(object, mtg_type; type=type)
+    else
+        _copy_scene_object(object, mtg_type)
+    end
     _annotate_object_root!(obj; group=group, id=id, file_path=file_path, kwargs...)
     placement = _placement_transform(
         ;
@@ -1561,21 +1613,10 @@ function add_object!(
     )
     next_node_id = Ref(builder.next_node_id)
     _relabel_node_ids!(obj, next_node_id)
-    builder.next_node_id = next_node_id[]
     MultiScaleTreeGraph.addchild!(builder.mtg, obj)
+    builder.next_node_id = next_node_id[]
     builder.next_source_instance_id = source_instance_id + 1
     return builder
-end
-
-function add_object!(builder::SceneBuilder, path::AbstractString; type::AbstractString="object", kwargs...)
-    mtg_type = typeof(MultiScaleTreeGraph.node_mtg(builder.mtg))
-    add_object!(
-        builder,
-        _read_scene_object(path; type=type, mtg_type=mtg_type);
-        type=type,
-        file_path=path,
-        kwargs...,
-    )
 end
 
 """
@@ -1597,14 +1638,12 @@ Common placement keywords include `at`, `scale`, `rotate`, `deg`, `rotation`,
 `inclination_azimut`, `inclination_angle`, and `transform`; see
 [`add_object!`](@ref) for the full behavior.
 
-The input MTG is deep-copied before placement, so the same loaded plant can be
-added more than once with different ids or positions.
+The builder copies the requested plant and its descendants before placement,
+including when the plant belongs to another scene. The source keeps its original
+parent and can be added more than once with different IDs or positions.
 """
 add_plant!(builder::SceneBuilder, plant; group::AbstractString, id::Integer, kwargs...) =
     add_object!(builder, plant; group=group, id=id, kwargs...)
-
-add_plant!(builder::SceneBuilder, path::AbstractString; group::AbstractString, id::Integer, kwargs...) =
-    add_object!(builder, path; group=group, id=id, kwargs...)
 
 function _add_ground_nodes!(
     mtg,
@@ -1770,9 +1809,8 @@ Keyword arguments:
 
 - `domain`: required scene XY domain `(xmin, ymin, xmax, ymax)`. It is stored as
   scene dimensions and used as the default extent for [`add_ground!`](@ref).
-- `mtg_type`: MTG encoding type used for the scene root. Keep it consistent
-  with the objects added to the scene, e.g. `NodeMTG` with `NodeMTG` objects or
-  `MutableNodeMTG` with `MutableNodeMTG` objects.
+- `mtg_type`: MTG encoding used throughout the assembled scene. The builder
+  adapts imported objects to either `NodeMTG` (default) or `MutableNodeMTG`.
 - `source_path`: provenance label stored in the returned [`SceneGeometry`](@ref).
 - `compute_area`: compute per-node surface areas.
 - `compute_barycenter`: compute per-node area-weighted barycenters.

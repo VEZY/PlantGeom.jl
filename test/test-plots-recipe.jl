@@ -31,3 +31,17 @@
         :colorbar_entry => false
     )
 end
+
+@testset "Coordinates of an attached branch retain its incoming edge" begin
+    plant = Node(1, NodeMTG(:/, :Plant, 1, 1), (XX=2.0, YY=3.0, ZZ=4.0))
+    leaf = Node(2, plant, NodeMTG(:+, :Leaf, 1, 2), (XX=5.0, YY=6.0, ZZ=7.0))
+
+    coords = PlantGeom.mtg_coordinates_df(leaf)
+    @test only(coords.node_id) == node_id(leaf)
+    @test only(coords.parent_id) == node_id(plant)
+    @test only(coords.XX_from) == plant[:XX]
+    @test only(coords.YY_from) == plant[:YY]
+    @test only(coords.ZZ_from) == plant[:ZZ]
+    @test leaf[:ZZ] == 7.0
+    @test !haskey(node_attributes(leaf), :XX_from)
+end
