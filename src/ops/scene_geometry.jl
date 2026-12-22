@@ -1475,7 +1475,8 @@ end
                 inclination_angle=0.0, transform=nothing,
                 file_path="", source_owner=nothing,
                 geometry_length_unit=nothing, kwargs...)
-    add_object!(builder::SceneBuilder, path::AbstractString; type="object", kwargs...)
+    add_object!(builder::SceneBuilder, path::AbstractString; group, id,
+                type="object", file_path=path, kwargs...)
 
 Add an object to a scene being assembled with [`make_scene`](@ref).
 
@@ -1489,6 +1490,10 @@ the object. It uses the same MTG encoding type as `builder.mtg`, so it works wit
 both `NodeMTG` and `MutableNodeMTG` scenes. For mesh formats such as `.obj` or
 `.ply`, load the mesh yourself with a suitable IO package and pass the mesh
 object directly.
+
+For a file input, `file_path` defaults to the input path. Override it to choose
+the path used by `write_ops(...; preserve_file_paths=true)`, or pass
+`file_path=""` to let the exporter generate a name.
 
 Required metadata:
 
@@ -1531,8 +1536,9 @@ nodes, attaches the object under `builder.mtg`, and returns `builder`.
 Extra keyword arguments are written as attributes on the copied object root.
 The builder converts between `NodeMTG` and `MutableNodeMTG` when copying an
 object into the scene. The source keeps its original encoding. Custom MTG
-encodings must match the scene root. Use a matching `mtg_type` for custom
-attribute containers that require a specific concrete node type.
+encodings must match the scene root. A direct reference to another node in
+the copied subtree is remapped. If an attribute contains node references
+inside a collection or another struct, use a matching `mtg_type`.
 """
 function add_object!(
     builder::SceneBuilder,
@@ -1548,7 +1554,7 @@ function add_object!(
     inclination_azimut=0.0,
     inclination_angle=0.0,
     transform=nothing,
-    file_path::AbstractString="",
+    file_path::AbstractString=object isa AbstractString ? object : "",
     source_owner=nothing,
     geometry_length_unit=nothing,
     kwargs...,
@@ -1563,7 +1569,6 @@ function add_object!(
     mtg_type = typeof(node_mtg(builder.mtg))
     obj = if object isa AbstractString
         # A freshly read tree already belongs to this insertion.
-        file_path = object
         _read_scene_object(object; type=type, mtg_type=mtg_type)
     elseif object isa GeometryBasics.AbstractMesh
         _mesh_object_mtg(object, mtg_type; type=type)

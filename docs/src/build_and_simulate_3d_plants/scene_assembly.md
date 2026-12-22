@@ -421,6 +421,10 @@ you attach multiple roots under one scene.
 read directly into the scene's encoding. When loading a file yourself,
 passing a matching `mtg_type` skips the conversion.
 
+The builder updates direct links between nodes in the copied subtree. If
+you store nodes inside a collection such as `plant[:tips] = [leaf]`, use
+the same `mtg_type` for the plant and the scene.
+
 When attaching nodes directly with `addchild!` or [`place_in_scene!`](@ref),
 the two trees still need matching encodings. These operations attach the
 original nodes.

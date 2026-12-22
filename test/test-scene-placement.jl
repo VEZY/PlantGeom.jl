@@ -113,6 +113,22 @@ end
     end
 end
 
+@testset "Scene file inputs preserve explicit OPS export paths" begin
+    mktempdir() do directory
+        scene = make_scene(domain=(0.0, 0.0, 2.0, 2.0)) do builder
+            add_object!(builder, "files/pave1x1.gwa"; group="plants", id=1)
+            add_plant!(builder, "files/simple_plant.opf"; group="plants", id=2,
+                file_path="export/plant.opf")
+            add_plant!(builder, "files/simple_plant.opf"; group="plants", id=3, file_path="")
+        end
+        file = joinpath(directory, "scene.ops")
+        write_ops(file, scene.mtg; write_objects=false, preserve_file_paths=true)
+        paths = [row.filePath for row in Tables.rows(read_ops_file(file).object_table)]
+        @test normpath.(paths) == normpath.(["files/pave1x1.gwa", "export/plant.opf",
+            "objects/scene1_plant3_3.opf"])
+    end
+end
+
 @testset "Re-inserting an attached plant leaves its source scene intact" begin
     initial = make_scene(domain=(0.0, 0.0, 3.0, 3.0)) do builder
         for id in 1:2
