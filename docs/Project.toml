@@ -22,4 +22,4 @@ PlantGeom = {path = ".."}
 
 [compat]
 JSON = "1"
-PlantSimEngine = "0.15"
+PlantSimEngine = "0.15, 0.16"
