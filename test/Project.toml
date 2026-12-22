@@ -22,4 +22,4 @@ Unitful = "1986cc42-f94f-5a68-af5c-568840ba703d"
 PlantGeom = {path = ".."}
 
 [compat]
-PlantSimEngine = "0.15"
+PlantSimEngine = "0.15, 0.16"

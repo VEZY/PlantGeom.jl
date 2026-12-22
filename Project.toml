@@ -1,6 +1,6 @@
 name = "PlantGeom"
 uuid = "5edaa67e-25db-4eb9-bf81-05d793b2238d"
-version = "0.21.0"
+version = "0.21.1"
 authors = ["remi.vezy <VEZY@users.noreply.github.com> and contributors"]
 
 [deps]
@@ -46,7 +46,7 @@ Makie = "0.24"
 Meshes = "0.56, 0.57, 0.58, 0.59, 0.60"
 MultiScaleTreeGraph = "0.16"
 OrderedCollections = "1.7.0, 2.0"
-PlantSimEngine = "0.15"
+PlantSimEngine = "0.15, 0.16"
 Printf = "1.10"
 RecipesBase = "1"
 Rotations = "1"

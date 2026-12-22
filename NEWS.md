@@ -1,3 +1,11 @@
+# PlantGeom 0.21.1
+
+- Use the PlantSimEngine extension with either PlantSimEngine 0.15 or 0.16.
+- Mix OPF and GWA paths, loaded plants and meshes in the same [scene builder](https://github.com/VEZY/PlantGeom.jl/blob/v0.21.1/docs/src/build_and_simulate_3d_plants/scene_assembly.md). The builder adapts `NodeMTG` and `MutableNodeMTG` trees to the scene and leaves the original plant attached to its source. Reading a path avoids an extra copy.
+- Preserve the incoming edge when plotting a branch and honor an explicit `file_path` when exporting a scene to OPS.
+
+[Full changelog](https://github.com/VEZY/PlantGeom.jl/compare/v0.21.0...v0.21.1)
+
 # PlantGeom 0.21.0
 
 ## Organ library and interactive gallery

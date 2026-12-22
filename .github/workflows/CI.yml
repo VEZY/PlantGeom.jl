@@ -27,17 +27,21 @@ jobs:
           - os: ubuntu-latest
             arch: x64
             version: "1"
+            pse: "0.16.0"
           - os: windows-latest
             arch: x64
             version: "1"
+            pse: "0.16.0"
           # macOS - aarch64 (ARM) only, both Julia versions
           - os: macOS-latest
             arch: aarch64
             version: "1"
+            pse: "0.16.0"
           # Also test Julia 1.10 on windows for retrocompatibility (most common OS)
           - os: windows-latest
             arch: x64
             version: "1.10"
+            pse: "0.15.0"
     steps:
       - uses: actions/checkout@v7
       - uses: julia-actions/setup-julia@v3
@@ -51,14 +55,17 @@ jobs:
           save-always: false
       - uses: julia-actions/julia-buildpkg@v1
       - name: Configure test environment
+        env:
+          PSE_VERSION: ${{ matrix.pse }}
         shell: julia --project=test --color=yes {0}
         run: |
           using Pkg
           Pkg.develop(PackageSpec(path=pwd()))
-          Pkg.add(PackageSpec(name="PlantSimEngine", version="0.15.0"))
+          pse_version = VersionNumber(ENV["PSE_VERSION"])
+          Pkg.add(PackageSpec(name="PlantSimEngine", version=pse_version))
           Pkg.instantiate()
           using PlantGeom, PlantSimEngine
-          @assert pkgversion(PlantSimEngine) == v"0.15.0"
+          @assert pkgversion(PlantSimEngine) == pse_version
           @info "Release dependencies" plantgeom=pathof(PlantGeom) plantsimengine=pathof(PlantSimEngine)
       - name: Run tests
         shell: julia --project=test --color=yes --check-bounds=yes --depwarn=yes --code-coverage=user {0}
@@ -87,10 +94,10 @@ jobs:
         run: |
           using Pkg
           Pkg.develop(PackageSpec(path=pwd()))
-          Pkg.add(PackageSpec(name="PlantSimEngine", version="0.15.0"))
+          Pkg.add(PackageSpec(name="PlantSimEngine", version="0.16.0"))
           Pkg.instantiate()
           using PlantGeom, PlantSimEngine
-          @assert pkgversion(PlantSimEngine) == v"0.15.0"
+          @assert pkgversion(PlantSimEngine) == v"0.16.0"
           @info "Release dependencies" plantgeom=pathof(PlantGeom) plantsimengine=pathof(PlantSimEngine)
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-docdeploy@v1
