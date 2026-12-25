@@ -1,3 +1,9 @@
+# PlantGeom 0.21.2
+
+- Use MultiScaleTreeGraph 0.17 or 0.16 with PlantGeom. When using the PlantSimEngine extension with MultiScaleTreeGraph 0.17, choose PlantSimEngine 0.16.
+
+[Full changelog](https://github.com/VEZY/PlantGeom.jl/compare/v0.21.1...v0.21.2)
+
 # PlantGeom 0.21.1
 
 - Use the PlantSimEngine extension with either PlantSimEngine 0.15 or 0.16.
