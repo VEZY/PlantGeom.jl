@@ -1,3 +1,11 @@
+# PlantGeom 0.21.3
+
+- Assemble scenes faster by writing transformed vertices and triangles directly into the scene mesh. Individual organ meshes remain available through `refmesh_to_mesh`.
+- Use [`refresh_scene(previous; changed_nodes=ids)`](https://github.com/VEZY/PlantGeom.jl/blob/v0.21.3/docs/src/build_and_simulate_3d_plants/scene_assembly.md#update-a-scene-after-growth) to reuse unchanged geometry in an MTG scene. PlantGeom detects added, removed and replaced geometries. For in-place edits, call `bump_scene_version!(mtg)` and pass the MTG node IDs of all affected organs, including those sharing an edited prototype. Recompute light interception after geometry changes.
+- Convert sequential transformations to matrices faster while preserving the order of transformations.
+
+[Full changelog](https://github.com/VEZY/PlantGeom.jl/compare/v0.21.2...v0.21.3)
+
 # PlantGeom 0.21.2
 
 - Use MultiScaleTreeGraph 0.17 or 0.16 with PlantGeom. When using the PlantSimEngine extension with MultiScaleTreeGraph 0.17, choose PlantSimEngine 0.16.
