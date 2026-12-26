@@ -14,7 +14,10 @@ function ownership_one_face_organ_scene(n_organs::Int=1000)
             GeometryBasics.TriangleFace{Int}(1, 2, 3),
         ],
     )
-    shared_ref = RefMesh("one-face-organ", mesh)
+    return ownership_organ_scene(RefMesh("one-face-organ", mesh), n_organs)
+end
+
+function ownership_organ_scene(shared_ref, n_organs)
     plant = Node(NodeMTG(:/, :Plant, 1, 1), Dict{Symbol,Any}())
     for i in 1:n_organs
         Node(
@@ -64,6 +67,26 @@ if isdefined(PlantGeom, :SourceOwnerKey)
 end
 
 const SCENE_OWNERSHIP_SUITE = BenchmarkGroup()
+
+# Many triangles per node expose per-vertex allocation regressions that the
+# one-face ownership fixtures miss. Exclude template creation from timing.
+const LEAF_SCENE_TEMPLATE = ownership_organ_scene(
+    PlantGeom.reference_mesh(:lobed; bend=25, twist=14), 1000,
+)
+SCENE_OWNERSHIP_SUITE["prepare 1000 detailed leaves"] =
+    @benchmarkable prepare_scene(tree) setup = (
+        tree = deepcopy($LEAF_SCENE_TEMPLATE)
+    ) evals = 1
+
+if isdefined(PlantGeom, :refresh_scene)
+    const LEAF_SCENE_SNAPSHOT = prepare_scene(deepcopy(LEAF_SCENE_TEMPLATE))
+    const DIRTY_LEAF_IDS = scene_node_ids(LEAF_SCENE_SNAPSHOT)[1:10:end]
+    SCENE_OWNERSHIP_SUITE["refresh 10% of 1000 detailed leaves"] =
+        @benchmarkable PlantGeom.refresh_scene(
+            $LEAF_SCENE_SNAPSHOT; changed_nodes=$DIRTY_LEAF_IDS,
+        ) evals = 1
+end
+
 SCENE_OWNERSHIP_SUITE["prepare defaults, raw"] = @benchmarkable prepare_scene(tree) setup = (
     tree = deepcopy($OWNERSHIP_ONE_FACE_TEMPLATE)
 ) evals = 1

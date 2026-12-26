@@ -44,8 +44,8 @@ function geometry_to_mesh(geom::PointMappedGeometry)
     apply_transformation(geom.transformation, local_mesh)
 end
 
-function geometry_to_mesh(geom::ExtrudedTubeGeometry)
-    local_mesh = extrude_tube_mesh(
+function _local_tube_mesh(geom::ExtrudedTubeGeometry)
+    return extrude_tube_mesh(
         geom.path;
         n_sides=geom.n_sides,
         radius=geom.radius,
@@ -56,8 +56,10 @@ function geometry_to_mesh(geom::ExtrudedTubeGeometry)
         torsion=geom.torsion,
         cap_ends=geom.cap_ends,
     )
-    apply_transformation_to_mesh(geom.transformation, local_mesh)
 end
+
+geometry_to_mesh(geom::ExtrudedTubeGeometry) =
+    apply_transformation_to_mesh(geom.transformation, _local_tube_mesh(geom))
 
 function refmesh_to_mesh(node)
     if has_geometry(node)

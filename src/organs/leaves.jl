@@ -262,14 +262,13 @@ end
 (p::_LeafPose{_LeafGuide})(point) =
     _leaf_sections(p)(_leaf_binding(p.guide.path, point, p.guide.basal_margin))
 
-function apply_point_map_to_mesh(p::_LeafPose{Nothing}, params, mesh)
-    return apply_point_map_to_mesh(_leaf_sections(p), params, mesh)
+function _mapped_points(p::_LeafPose{Nothing}, params, mesh)
+    return _mapped_points(_leaf_sections(p), params, mesh)
 end
 
-function apply_point_map_to_mesh(p::_LeafPose{_LeafGuide}, params, mesh)
+function _mapped_points(p::_LeafPose{_LeafGuide}, params, mesh)
     section = _leaf_sections(p)
-    vertices = [point3(section(b)) for b in p.guide.bindings]
-    return _mesh(vertices, _faces(mesh))
+    return (point3(section(b)) for b in p.guide.bindings)
 end
 
 """

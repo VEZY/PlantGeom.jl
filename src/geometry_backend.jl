@@ -40,11 +40,43 @@ function _mesh(vertices::AbstractVector, faces::AbstractVector)
     GeometryBasics.Mesh(point3.(vertices), face3.(faces))
 end
 
+@inline _mesh_counts(mesh) =
+    (length(GeometryBasics.coordinates(mesh)), length(GeometryBasics.faces(mesh)))
+
+# All scene paths share this writer. Convert offset indices (e.g. GLIndex)
+# into local 1-based indices before shifting into the destination.
+function _append_mesh!(points, faces, vertices, triangles, flip::Bool)
+    offset = length(points)
+    for p in vertices
+        push!(points, p)
+    end
+    nv = length(points) - offset
+    for f in triangles
+        a, b, c = face3(f)
+        1 <= min(a, b, c) && max(a, b, c) <= nv ||
+            throw(ArgumentError("face index outside its source mesh"))
+        push!(faces, flip ? Face3(a + offset, c + offset, b + offset) :
+            Face3(a + offset, b + offset, c + offset))
+    end
+    return nothing
+end
+
+_append_mesh!(points, faces, mesh) =
+    _append_mesh!(points, faces, GeometryBasics.coordinates(mesh), GeometryBasics.faces(mesh), false)
+
 function _merge_meshes(meshes::AbstractVector)
-    isempty(meshes) && return _mesh(_Point3[], Face3[])
-    normalized = [_mesh(_vertices(m), _faces(m)) for m in meshes]
-    merged = GeometryBasics.merge(normalized)
-    _mesh(_vertices(merged), _faces(merged))
+    nv = nf = 0
+    for mesh in meshes
+        npoints, nfaces = _mesh_counts(mesh)
+        nv += npoints
+        nf += nfaces
+    end
+    points = sizehint!(_Point3[], nv)
+    faces = sizehint!(Face3[], nf)
+    for mesh in meshes
+        _append_mesh!(points, faces, mesh)
+    end
+    return GeometryBasics.Mesh(points, faces)
 end
 
 function apply_transformation_to_point(transformation::Transformation, p)
@@ -189,9 +221,15 @@ end
     return point_map(p)
 end
 
+# Prepare a pose once per organ. Both individual meshes and scene assembly
+# consume the same lazy sequence of local points, including skeleton bindings.
+function _mapped_points(point_map, params, mesh)
+    return (point3(_apply_point_map(point_map, p, params)) for p in GeometryBasics.coordinates(mesh))
+end
+
 function apply_point_map_to_mesh(point_map, params, mesh)
-    transformed_vertices = [point3(_apply_point_map(point_map, p, params)) for p in _vertices(mesh)]
-    _mesh(transformed_vertices, _faces_after_map(point_map, mesh))
+    vertices = collect(_Point3, _mapped_points(point_map, params, mesh))
+    return GeometryBasics.Mesh(vertices, face3.(_faces_after_map(point_map, mesh)))
 end
 
 function _matrix_derivative(transformation::Transformation, origin)
