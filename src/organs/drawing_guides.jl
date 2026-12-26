@@ -90,15 +90,14 @@ function _drawing_poses(bindings, params)
     return poses
 end
 
-function apply_point_map_to_mesh(b::_DrawingBindings, p, mesh)
+function _mapped_points(b::_DrawingBindings, p, mesh)
     sx = p.length / b.length
     scale = SVector(sx, p.width / b.width, sx)
     poses = _drawing_poses(b, p)
-    points = map(b.vertices) do (k, t, offset)
+    return Iterators.map(b.vertices) do (k, t, offset)
         centre, frame = _compound_section(poses[k], t)
         point3(scale .* (centre + frame * offset))
     end
-    return _mesh(points, _faces(mesh))
 end
 
 function _drawing_prototype(ref, skeleton; bend=0, twist=0, leaflet_bend=0,

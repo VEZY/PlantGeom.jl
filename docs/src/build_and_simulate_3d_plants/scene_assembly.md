@@ -55,6 +55,42 @@ The `domain` is `(xmin, ymin, xmax, ymax)` in scene coordinates. It is also used
 as the default ground extent when you call [`add_ground!`](@ref) inside the
 builder block.
 
+## Update a scene after growth
+
+Each organ keeps its geometry on the MTG. [`prepare_scene`](@ref) writes the
+placed vertices and triangles into a shared mesh. For example,
+`scene.face2node[10]` identifies the organ that produced triangle 10.
+You can still inspect an individual organ with `refmesh_to_mesh(leaf)`.
+
+When only a few organs change, [`refresh_scene`](@ref) can reuse the geometry
+of the others. Here we bend a bipinnate leaf by 30 degrees and compare the
+position of its centre of area before and after bending.
+
+```@example updatescene
+using PlantGeom, MultiScaleTreeGraph
+
+tree = MultiScaleTreeGraph.Node(NodeMTG(:/, :Plant, 1, 1))
+leaf = emit_leaf!(tree; link=:/, length=0.25, width=0.1)
+shapes = Dict(:Leaf => organ_prototype(:bipinnate))
+rebuild_geometry!(tree, shapes; root_align=false)
+before = prepare_scene(tree)
+
+leaf[:LeafBend] = 30
+rebuild_geometry!(tree, shapes; root_align=false)
+bump_scene_version!(tree)
+id = MultiScaleTreeGraph.node_id(leaf)
+after = refresh_scene(before; changed_nodes=[id])
+
+(scene_node(before, id).barycenter, scene_node(after, id).barycenter)
+```
+
+The two scenes have independent mesh arrays and share the same MTG.
+Pass the **MTG node IDs** of all geometries edited in place, including every
+organ that uses a modified reference mesh. PlantGeom detects additions,
+removals and replacements automatically. If these are your only changes,
+use `changed_nodes=Int[]`. If you do not know which organs changed, call
+`prepare_scene` again. Recompute light interception after the geometry changes.
+
 ## Coordinate Units
 
 PlantGeom keeps mesh coordinates and geometry summaries as plain numeric arrays

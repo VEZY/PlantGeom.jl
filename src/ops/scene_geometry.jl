@@ -123,6 +123,7 @@ Fields:
 - `scene_xy_bounds`: scene domain as `(xmin, ymin, xmax, ymax)`, or `nothing`
   when no domain is known.
 - `units`: metadata describing the physical length unit of scene coordinates.
+- `spans`: internal block layout for incremental mesh updates.
 """
 mutable struct SceneGeometry{MTG,Mesh,T}
     mtg::MTG
@@ -132,6 +133,14 @@ mutable struct SceneGeometry{MTG,Mesh,T}
     source_path::String
     scene_xy_bounds::Union{Nothing,NTuple{4,T}}
     units::SceneUnits
+    spans::Dict{Int,_SceneSpan}
+end
+
+SceneGeometry(mtg, mesh, faces, nodes::Dict{Int,SceneNodeData{T}}, path, bounds, units) where {T} =
+    SceneGeometry{typeof(mtg),typeof(mesh),T}(mtg, mesh, faces, nodes, path, bounds, units)
+
+function SceneGeometry{M,G,T}(mtg, mesh, faces, nodes, path, bounds, units) where {M,G,T}
+    return SceneGeometry{M,G,T}(mtg, mesh, faces, nodes, path, bounds, units, Dict{Int,_SceneSpan}())
 end
 
 # Keep both historical six-argument constructors. Scene units are metadata, so
@@ -1053,50 +1062,68 @@ function _ensure_source_ownership_before_relabel!(roots, newly_namespaced_roots)
     return nothing
 end
 
-function _populate_scene_node_summaries!(
-    nodes,
-    geometry_node_ids,
-    geometry_nelems,
-    geometry_nodes,
-    geometry_ownership,
-    geometry_seqs,
-    node_area,
-    bary_acc,
-    source_roots,
-    ::Val{COMPUTE_AREA},
-    ::Val{COMPUTE_BARYCENTER},
-    ::Val{SOURCE_TOPOLOGY_ID},
-) where {COMPUTE_AREA,COMPUTE_BARYCENTER,SOURCE_TOPOLOGY_ID}
-    @inbounds for i in eachindex(geometry_node_ids)
-        geometry_nelems[i] > 0 || continue
-        nid = geometry_node_ids[i]
-        geometry_seq = geometry_seqs[i]
-        node = geometry_nodes[geometry_seq]
-        area = COMPUTE_AREA ? get(node_area, nid, 0.0) : nothing
-        barycenter = if COMPUTE_BARYCENTER
-            denom = get(node_area, nid, 0.0)
-            if denom > 0
-                sx, sy, sz = get(bary_acc, nid, (0.0, 0.0, 0.0))
-                (sx / denom, sy / denom, sz / denom)
-            else
-                (NaN, NaN, NaN)
-            end
-        else
-            nothing
+# Accumulate in face order, with one lookup per block. For manually assembled
+# scenes with repeated node IDs, resume the running moments of that ID.
+function _scene_moments(points, faces, indices, compute_barycenter, initial)
+    area, sx, sy, sz = initial
+    for i in indices
+        a, b, c = faces[i]
+        p, q, r = points[a], points[b], points[c]
+        weight = _scene_triangle_area3d(p, q, r)
+        area += weight
+        if compute_barycenter
+            sx += weight * ((p[1] + q[1] + r[1]) / 3.0)
+            sy += weight * ((p[2] + q[2] + r[2]) / 3.0)
+            sz += weight * ((p[3] + q[3] + r[3]) / 3.0)
         end
-        sid = if SOURCE_TOPOLOGY_ID
-            something(_source_topology_id(node), nid)
-        else
-            nothing
-        end
-        owner = _source_owner_key_from_compiled!(
-            node,
-            geometry_ownership[geometry_seq],
-            source_roots,
-        )
-        nodes[nid] = SceneNodeData{Float64}(area, barycenter, sid, owner)
     end
-    return nodes
+    return (area, sx, sy, sz)
+end
+
+function _assemble_scene(mtg, roots, new_roots, path, bounds, units;
+                         compute_area, compute_barycenter, source_topology_id,
+                         previous=nothing, dirty=nothing)
+    spans = Dict{Int,_SceneSpan}()
+    mesh, face2node, ids, counts, geometry_nodes, ownership, seqs =
+        _build_merged_mesh_with_map(Val(true), mtg; spans, previous, dirty,
+            filter_fun=_is_scene_geometry_node, source_roots=roots,
+            newly_namespaced_roots=new_roots)
+    points = GeometryBasics.coordinates(mesh)
+    faces = GeometryBasics.faces(mesh)
+    nodes = sizehint!(Dict{Int,SceneNodeData{Float64}}(), length(ids))
+    shared = isempty(spans) ? Dict{Int,NTuple{4,Float64}}() : nothing
+    zero_moments = (0.0, 0.0, 0.0, 0.0)
+    offset = 0
+    for i in eachindex(ids)
+        iszero(counts[i]) && continue
+        id, seq = ids[i], seqs[i]
+        node = geometry_nodes[seq]
+        indices = offset+1:offset+counts[i]
+        offset += counts[i]
+        old = previous === nothing ? nothing : get(previous.spans, id, nothing)
+        data = if old !== nothing && old.geometry === spans[id].geometry && !(id in dirty)
+            get(previous.nodes, id, nothing)
+        end
+        area = center = nothing
+        if data !== nothing && (!compute_area || data.area !== nothing) &&
+           (!compute_barycenter || data.barycenter !== nothing)
+            compute_area && (area = data.area)
+            compute_barycenter && (center = data.barycenter)
+        elseif compute_area || compute_barycenter
+            initial = shared === nothing ? zero_moments : get(shared, id, zero_moments)
+            moments = _scene_moments(points, faces, indices, compute_barycenter, initial)
+            shared === nothing || (shared[id] = moments)
+            total, sx, sy, sz = moments
+            compute_area && (area = total)
+            if compute_barycenter
+                center = total > 0 ? (sx / total, sy / total, sz / total) : (NaN, NaN, NaN)
+            end
+        end
+        sid = source_topology_id ? something(_source_topology_id(node), id) : nothing
+        owner = _source_owner_key_from_compiled!(node, ownership[seq], roots)
+        nodes[id] = SceneNodeData{Float64}(area, center, sid, owner)
+    end
+    return SceneGeometry(mtg, mesh, face2node, nodes, String(path), bounds, units, spans)
 end
 
 """
@@ -1110,7 +1137,8 @@ Prepare an MTG scene root for geometry-level downstream work.
 `prepare_scene` expects an MTG whose geometry-bearing descendants already live
 in scene coordinates. It merges all geometry nodes into one mesh and builds a
 face-to-node map so every face in the merged mesh can be traced back to the MTG
-node that produced it.
+node that produced it. Transformed vertices and triangles are written directly
+into the merged arrays. The original organ geometries remain attached to the MTG.
 
 Keyword arguments:
 
@@ -1164,71 +1192,8 @@ function prepare_scene(
     bounds = bounds === nothing ? _scene_xy_bounds_from_mtg(mtg) : _coerce_scene_domain(bounds)
     bounds === nothing || _set_scene_dimensions!(mtg, bounds)
 
-    merged_mesh,
-    face2node,
-    geometry_node_ids,
-    geometry_nelems,
-    geometry_nodes,
-    geometry_ownership,
-    geometry_seqs =
-        _build_merged_mesh_with_map(
-            Val(true),
-            mtg;
-            filter_fun=_is_scene_geometry_node,
-            source_roots=source_roots,
-            newly_namespaced_roots=newly_namespaced_roots,
-        )
-    nodes = Dict{Int,SceneNodeData{Float64}}()
-    sizehint!(nodes, length(geometry_node_ids))
-
-    node_area = Dict{Int,Float64}()
-    bary_acc = Dict{Int,NTuple{3,Float64}}()
-    if compute_area || compute_barycenter
-        sizehint!(node_area, length(geometry_node_ids))
-        compute_barycenter && sizehint!(bary_acc, length(geometry_node_ids))
-        verts = GeometryBasics.decompose(GeometryBasics.Point3, merged_mesh)
-        faces = GeometryBasics.decompose(Face3, merged_mesh)
-        for (i, f) in enumerate(faces)
-            nid = face2node[i]
-            p1 = verts[f[1]]
-            p2 = verts[f[2]]
-            p3 = verts[f[3]]
-            area = _scene_triangle_area3d(p1, p2, p3)
-            (compute_area || compute_barycenter) && (node_area[nid] = get(node_area, nid, 0.0) + area)
-            if compute_barycenter
-                cx = (p1[1] + p2[1] + p3[1]) / 3.0
-                cy = (p1[2] + p2[2] + p3[2]) / 3.0
-                cz = (p1[3] + p2[3] + p3[3]) / 3.0
-                sx, sy, sz = get(bary_acc, nid, (0.0, 0.0, 0.0))
-                bary_acc[nid] = (sx + area * cx, sy + area * cy, sz + area * cz)
-            end
-        end
-    end
-
-    _populate_scene_node_summaries!(
-        nodes,
-        geometry_node_ids,
-        geometry_nelems,
-        geometry_nodes,
-        geometry_ownership,
-        geometry_seqs,
-        node_area,
-        bary_acc,
-        source_roots,
-        Val(compute_area),
-        Val(compute_barycenter),
-        Val(source_topology_id),
-    )
-
-    return SceneGeometry(
-        mtg,
-        merged_mesh,
-        face2node,
-        nodes,
-        String(source_path),
-        bounds,
-        units,
-    )
+    return _assemble_scene(mtg, source_roots, newly_namespaced_roots, source_path,
+        bounds, units; compute_area, compute_barycenter, source_topology_id)
 end
 
 function _refresh_scene!(scene::SceneGeometry; compute_area::Bool=true, compute_barycenter::Bool=true, source_topology_id::Bool=true)
@@ -1249,6 +1214,7 @@ function _refresh_scene!(scene::SceneGeometry; compute_area::Bool=true, compute_
     scene.nodes = refreshed.nodes
     scene.scene_xy_bounds = refreshed.scene_xy_bounds
     scene.units = refreshed.units
+    scene.spans = refreshed.spans
     return scene
 end
 

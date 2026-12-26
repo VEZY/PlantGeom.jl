@@ -84,7 +84,7 @@ end
 end
 
 function _compile_geometry_jobs!(
-    batches::GeometryJobBatches,
+    batches::Union{Nothing,GeometryJobBatches},
     mtg;
     seq::Base.RefValue{Int},
     filter_fun=nothing,
@@ -149,7 +149,9 @@ function _compile_geometry_jobs!(
                 source_owner_resolver,
             ),
         )
-        _compile_node_geometry_jobs!(batches, seq[], MultiScaleTreeGraph.node_id(node), geom)
+        if batches !== nothing
+            _compile_node_geometry_jobs!(batches, seq[], MultiScaleTreeGraph.node_id(node), geom)
+        end
     end
 
     return any_node_selected
@@ -182,6 +184,7 @@ end
 
 function _compile_scene_geometry_jobs(
     source_roots;
+    batches=GeometryJobBatches(),
     newly_namespaced_roots,
     filter_fun=nothing,
     symbol=nothing,
@@ -190,7 +193,6 @@ function _compile_scene_geometry_jobs(
     geometry_nodes,
     geometry_ownership,
 )
-    batches = GeometryJobBatches()
     seq = Ref(0)
     any_node_selected = false
     for (source_root_index, root) in enumerate(source_roots)
@@ -291,107 +293,140 @@ function materialize_geometry_jobs(batches::GeometryJobBatches)
     return meshes, node_ids, ne_per_mesh
 end
 
-function _materialize_merged_geometry(batches::GeometryJobBatches)
-    meshes, node_ids, ne_per_mesh, seqs = _materialize_geometry_jobs(batches)
-    isempty(meshes) && error("No geometry meshes found to merge.")
+struct _SceneSpan
+    vertices::UnitRange{Int}
+    faces::UnitRange{Int}
+    geometry::Any
+end
 
-    face2node = Vector{Int}(undef, sum(ne_per_mesh))
-    ofs = 0
-    @inbounds for i in eachindex(meshes)
-        ne = ne_per_mesh[i]
-        if ne > 0
-            face2node[ofs+1:ofs+ne] .= node_ids[i]
-            ofs += ne
-        end
+# Size the arrays for the current stand, including new organs. Using only
+# the last mesh size would force all three buffers to grow after bud break.
+_geometry_counts(geom::Union{Geometry,PointMappedGeometry}, node, previous) =
+    _mesh_counts(geom.ref_mesh.mesh)
+
+function _geometry_counts(geom, node, previous)
+    # A previous block is a useful estimate for procedural geometry. Never
+    # call a custom materializer just to discover its size.
+    previous === nothing && return (0, 0)
+    span = get(previous.spans, MultiScaleTreeGraph.node_id(node), nothing)
+    return span === nothing ? (0, 0) : (length(span.vertices), length(span.faces))
+end
+
+function _scene_capacity(geometry_nodes, previous)
+    nv = nf = 0
+    for node in geometry_nodes
+        np, nt = _geometry_counts(node[:geometry], node, previous)
+        nv += np
+        nf += nt
     end
+    return nv, nf
+end
 
-    merged_mesh = merge_simple_meshes(meshes)
-    return merged_mesh, face2node, node_ids, ne_per_mesh, seqs
+function _append_transformed!(points, faces, mesh, transformation,
+                              vertices=GeometryBasics.coordinates(mesh), reflected=false)
+    flip = xor(reflected, _affine_orientation_parity(transformation) === -1)
+    placed = (apply_transformation_to_point(transformation, p) for p in vertices)
+    _append_mesh!(points, faces, placed, GeometryBasics.faces(mesh), flip)
+    return true
+end
+
+function _append_scene_geometry!(points, faces, geom::Geometry)
+    mesh = geom.ref_mesh.mesh
+    if geom.ref_mesh.taper && _needs_taper(geom.dUp, geom.dDwn)
+        vertices = _tapered_points(mesh, geom.dUp, geom.dDwn)
+        return _append_transformed!(points, faces, mesh, geom.transformation, vertices)
+    end
+    return _append_transformed!(points, faces, mesh, geom.transformation)
+end
+
+function _append_scene_geometry!(points, faces, geom::PointMappedGeometry)
+    # The local deformation and placement independently affect triangle winding.
+    mesh = geom.ref_mesh.mesh
+    vertices = _mapped_points(geom.point_map, geom.params, mesh)
+    reflected = _affine_orientation_parity(geom.point_map) === -1
+    return _append_transformed!(points, faces, mesh, geom.transformation, vertices, reflected)
+end
+
+_append_scene_geometry!(points, faces, geom::ExtrudedTubeGeometry) =
+    _append_transformed!(points, faces, _local_tube_mesh(geom), geom.transformation)
+
+function _append_scene_geometry!(points, faces, geom)
+    mesh = geometry_to_mesh(geom)
+    mesh === nothing && return false
+    _append_mesh!(points, faces, mesh)
+    return true
 end
 
 function _build_merged_mesh_with_map(
-    ::Val{false},
+    ::Val{COLLECT},
     mtg;
+    spans=nothing,
+    previous=nothing,
+    dirty=nothing,
     filter_fun=nothing,
     symbol=nothing,
     scale=nothing,
     link=nothing,
     source_roots=nothing,
     newly_namespaced_roots=nothing,
-)
-    batches, any_node_selected = if source_roots === nothing
-        compile_geometry_jobs(
-            mtg;
-            filter_fun=filter_fun,
-            symbol=symbol,
-            scale=scale,
-            link=link,
-        )
-    else
-        geometry_nodes = typeof(mtg)[]
-        geometry_ownership = _CompiledSceneOwnership[]
-        _compile_scene_geometry_jobs(
-            source_roots;
-            newly_namespaced_roots=newly_namespaced_roots,
-            filter_fun=filter_fun,
-            symbol=symbol,
-            scale=scale,
-            link=link,
-            geometry_nodes=geometry_nodes,
-            geometry_ownership=geometry_ownership,
-        )
-    end
-    any_node_selected || error("No corresponding node found for the selection given as the combination of `symbol`, `scale`, `link` and `filter_fun` arguments. ")
-
-    merged_mesh, face2node, _, _, _ = _materialize_merged_geometry(batches)
-    return merged_mesh, face2node
-end
-
-function _build_merged_mesh_with_map(
-    ::Val{true},
-    mtg;
-    filter_fun=nothing,
-    symbol=nothing,
-    scale=nothing,
-    link=nothing,
-    source_roots=nothing,
-    newly_namespaced_roots=nothing,
-)
+) where {COLLECT}
     geometry_nodes = typeof(mtg)[]
-    geometry_ownership =
-        source_roots === nothing ? nothing : _CompiledSceneOwnership[]
-    batches, any_node_selected = if source_roots === nothing
-        compile_geometry_jobs(
-            mtg;
-            filter_fun=filter_fun,
-            symbol=symbol,
-            scale=scale,
-            link=link,
-            geometry_nodes=geometry_nodes,
-        )
+    ownership = source_roots === nothing ? nothing : _CompiledSceneOwnership[]
+    if source_roots === nothing
+        _compile_geometry_jobs!(nothing, mtg; seq=Ref(0), filter_fun, symbol, scale,
+            link, geometry_nodes)
     else
-        _compile_scene_geometry_jobs(
-            source_roots;
-            newly_namespaced_roots=newly_namespaced_roots,
-            filter_fun=filter_fun,
-            symbol=symbol,
-            scale=scale,
-            link=link,
-            geometry_nodes=geometry_nodes,
-            geometry_ownership=geometry_ownership,
-        )
+        _compile_scene_geometry_jobs(source_roots; batches=nothing, newly_namespaced_roots,
+            filter_fun, symbol, scale, link, geometry_nodes, geometry_ownership=ownership)
     end
-    any_node_selected || error("No corresponding node found for the selection given as the combination of `symbol`, `scale`, `link` and `filter_fun` arguments. ")
+    isempty(geometry_nodes) && error("No corresponding node found for the selection given as the combination of `symbol`, `scale`, `link` and `filter_fun` arguments. ")
 
-    merged_mesh, face2node, node_ids, ne_per_mesh, seqs =
-        _materialize_merged_geometry(batches)
-    return merged_mesh,
-        face2node,
-        node_ids,
-        ne_per_mesh,
-        geometry_nodes,
-        geometry_ownership,
-        seqs
+    nv, nf = _scene_capacity(geometry_nodes, previous)
+    points = sizehint!(_Point3[], nv)
+    faces = sizehint!(Face3[], nf)
+    face2node = sizehint!(Int[], nf)
+    count = length(geometry_nodes)
+    if COLLECT
+        ids = sizehint!(Int[], count)
+        nelems = sizehint!(Int[], count)
+        seqs = sizehint!(Int[], count)
+    end
+    spans === nothing || sizehint!(spans, count)
+    parts = 0
+    for (seq, node) in enumerate(geometry_nodes)
+        id = MultiScaleTreeGraph.node_id(node)
+        geom = node[:geometry]
+        old = previous === nothing ? nothing : get(previous.spans, id, nothing)
+        first_vertex, first_face = length(points) + 1, length(faces) + 1
+        if old !== nothing && old.geometry === geom && !(id in dirty)
+            _copy_scene_part!(points, faces, previous, old)
+        else
+            _append_scene_geometry!(points, faces, geom) || continue
+        end
+        parts += 1
+        triangles = first_face:length(faces)
+        if spans !== nothing
+            spans[id] = _SceneSpan(first_vertex:length(points), triangles, geom)
+        end
+        if COLLECT
+            push!(ids, id)
+            push!(nelems, length(triangles))
+            push!(seqs, seq)
+        end
+        resize!(face2node, length(faces))
+        fill!(view(face2node, triangles), id)
+    end
+    iszero(parts) && error("No geometry meshes found to merge.")
+    if spans !== nothing && length(spans) != parts
+        previous === nothing || throw(ArgumentError(
+            "Repeated geometry node IDs. Rebuild with prepare_scene(mtg; relabel_ids=true).",
+        ))
+        # Multiple blocks sharing an ID cannot be cached independently.
+        empty!(spans)
+    end
+    mesh = GeometryBasics.Mesh(points, faces)
+    COLLECT || return mesh, face2node
+    return mesh, face2node, ids, nelems, geometry_nodes, ownership, seqs
 end
 
 # Backwards-compatible private wrapper. Hot internal paths dispatch directly on

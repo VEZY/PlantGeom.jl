@@ -9,26 +9,23 @@
 This package bridges Plant MTGs with meshes and high‑performance visualization.
 
 ```text
-OPF/OPS files ──► read_opf/read_ops ──► MTG (MultiScaleTreeGraph)
-                                  │
-                                  ▼
-                         Reference Meshes (RefMesh)
-                                  │
-                                  ▼
-                    Geometry (ref_mesh + transform)
-                                  │
-                    (lazy) refmesh_to_mesh per node
-                                  │
-                                  ▼
-            Merge all meshes into a single GeometryBasics.Mesh geometry
-                                  │
-                                  ▼
-             plantviz (Makie recipe) ──► Makie Figure/Axis
+Import or grow a plant ──► MTG with organ geometries
+                                │
+                                ├──► refmesh_to_mesh(node) ──► One organ
+                                │
+                                ▼
+                       Direct scene assembly ◄── Unchanged blocks on refresh
+                                │
+                                ▼
+                 GeometryBasics.Mesh + face2node
+                                │
+                                ├──► SceneGeometry with per-node summaries
+                                └──► plantviz (Makie)
 ```
 
 - Core types: `RefMesh` stores template geometry; `Geometry` attaches a `ref_mesh` and a `CoordinateTransformations.Transformation` (`Translation`, `LinearMap`, `AffineMap`, composed with `∘`) to an MTG node attribute `:geometry`; `PointMappedGeometry` reuses a `RefMesh` while deforming it through a concrete point map; `ExtrudedTubeGeometry` stores per-node procedural tube parameters (path/profile scaling/material/transform) and generates meshes on demand.
 - IO: `read_opf`/`read_ops` populate MTG nodes and scene transforms; `write_opf`/`write_ops` serialize meshes and transforms back to disk. `read_opf` stores root `:ref_meshes` as `Dict{Int,RefMesh}` keyed by OPF shape IDs (preserved as file values, typically 0-based). It supports `<faces><face>...</face></faces>` meshes (including polygon triangulation), and `read_ops` can read legacy OPS rows via `read_ops(...; relaxed=true, assume_scale_column=false, ...)`. OPS object transforms (`rotation`, `scale`, `inclinationAzimut`/`inclinationAngle`, `pos`) are applied at load time. `#[Archimed] ...` section headers are optional; missing `functional_group` values default to `""` unless strict mode is requested.
-- Computation: meshes are computed lazily; call `refmesh_to_mesh` to materialize `Geometry(ref_mesh=...)` nodes. Point-mapped and procedural nodes (`PointMappedGeometry`, `ExtrudedTubeGeometry`) are also materialized lazily during scene merge. Matrix generation uses `get_transformation_matrix`. At render time, node meshes are merged to a single `GeometryBasics.Mesh`.
+- Use `refmesh_to_mesh(node)` when you need one organ in scene coordinates. When building a whole scene, PlantGeom writes placed points straight into the scene arrays. Extruded tubes still generate a local surface before placement.
 - Visualization: `plantviz` builds on Makie’s ComputeGraph. It maps colors from attributes or user dictionaries via `get_mtg_color`/`get_color`/`get_colormap`, wires them as compute nodes with `map!`, and renders the merged mesh once.
 
 Minimal example
@@ -70,14 +67,15 @@ Per-node color values (or per-refmesh/per-vertex inputs)
 
 ### Rendering Model (Merged by Default)
 
-- Build: traverses selected nodes, transforms ref meshes, materializes node meshes if needed, and merges them into one `GeometryBasics.Mesh` for rendering. The merge is performed in a single pass for performance.
+- `prepare_scene` and the renderer share a mesh writer. It visits selected nodes in MTG order, estimates capacity from known reference meshes and writes transformed vertices and triangles into the final arrays. Each leaf computes its skeleton pose once. Custom geometry sources can still implement `geometry_to_mesh`.
 - Colors: computes a single per-vertex color array and passes it to Makie. Attribute colors honor `colormap` and `colorrange`; dictionary inputs by refmesh are supported; per-vertex dictionaries pass through directly.
 - Mapping: `face2node` is stored alongside the merged mesh in `:_scene_cache` to map triangles back to node IDs. This enables expanding per-node color vectors to per-face arrays.
 - Use: `plantviz(opf, color=:z_max)`; invalidate cache after geometry/attribute changes via `bump_scene_version!(opf)`. The merged mesh and `face2node` are reused across color updates.
 
 ## Key Components
 
-- `build_merged_mesh_with_map(mtg; ...)`: collects selected node meshes and returns `(merged::GeometryBasics.Mesh, face2node::Vector{Int})`. The `face2node` array maps each element of the merged mesh back to its originating node id.
+- `build_merged_mesh_with_map(mtg; ...)` returns `(merged::GeometryBasics.Mesh, face2node::Vector{Int})`. The `face2node` array maps each triangle back to its originating node ID.
+- `refresh_scene` copies unchanged blocks into a new mesh and adjusts their vertex indices when an earlier organ has changed size or disappeared. See [Update a scene after growth](build_and_simulate_3d_plants/scene_assembly.md#Update-a-scene-after-growth).
 - Scene cache helpers:
   - `scene_version`, `bump_scene_version!`: version the scene to invalidate cache.
   - `scene_cache_key`: builds a stable key for the current selection/options.

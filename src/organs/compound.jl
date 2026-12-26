@@ -230,7 +230,7 @@ end
 
 function _compound_points(bindings, p)
     poses = _compound_poses(bindings, p)
-    map(bindings.vertices) do (index, t, w, h)
+    return Iterators.map(bindings.vertices) do (index, t, w, h)
         centre, frame = _compound_section(poses[index], t)
         point3(centre + frame * SVector(0.0, p.width * w, p.length * h))
     end
@@ -258,7 +258,7 @@ function _compound_params(len, width, angles)
 end
 
 function _compound_rest(name, bindings, faces, params)
-    mesh = _mesh(_compound_points(bindings, params), faces)
+    mesh = _mesh(collect(_compound_points(bindings, params)), faces)
     return RefMesh(String(name), mesh, RGB(0.18, 0.52, 0.24))
 end
 
@@ -276,9 +276,7 @@ function _compound_prototype(name; carrier=nothing, leaflets=nothing, kwargs...)
     return _CompoundPrototype(ref, bindings, _compound_angles(bindings; kwargs...))
 end
 
-function apply_point_map_to_mesh(bindings::_CompoundBindings, params, mesh)
-    return _mesh(_compound_points(bindings, params), GeometryBasics.faces(mesh))
-end
+_mapped_points(bindings::_CompoundBindings, params, mesh) = _compound_points(bindings, params)
 
 function _geometry_from_prototype(
     node, proto::_CompoundPrototype, params, convention::GeometryConvention,

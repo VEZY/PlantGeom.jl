@@ -74,6 +74,7 @@ include("organs/placement.jl")
 include("meshes/scene_merge.jl")
 include("ops/scene_units.jl")
 include("ops/scene_geometry.jl")
+include("ops/scene_refresh.jl")
 include("plots_recipes/plots_recipe.jl")
 include("colors/get_color_type.jl")
 include("colors/get_mtg_color.jl")
@@ -100,6 +101,7 @@ export scene_boundary_mesh
 export scene_object_transformation, place_in_scene!
 export SceneGeometry, SceneNodeData, SceneBuilder, SceneUnits, SourceOwnerKey
 export make_scene, prepare_scene, add_plant!, add_object!, add_ground!
+export refresh_scene
 export scene_node, scene_node_ids, source_owner, source_owners, node_areas, node_barycenters
 export compile_source_owner_map, source_owner_map_iscurrent
 export scene_length_unit, scene_area_unit

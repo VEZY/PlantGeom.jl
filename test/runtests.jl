@@ -39,6 +39,8 @@ end
 include("test-write-cache-sanitization.jl")
 include("test-scene-placement.jl")
 include("test-scene-ownership.jl")
+include("test-scene-direct.jl")
+include("test-scene-refresh.jl")
 include("test-source-owner-map.jl")
 include("test-scene-units.jl")
 
