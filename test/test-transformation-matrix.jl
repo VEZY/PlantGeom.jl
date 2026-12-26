@@ -22,6 +22,17 @@ struct NoDerivative <: PlantGeom.Transformation
     evaluations::Base.RefValue{Int}
 end
 
+# The generic missing-derivative error formats its argument. Count those
+# calls without relying on timings or a Julia-version-specific byte limit.
+struct DisplayProbe <: PlantGeom.Transformation
+    displays::Base.RefValue{Int}
+end
+(::DisplayProbe)(point) = point
+function Base.show(io::IO, probe::DisplayProbe)
+    probe.displays[] += 1
+    print(io, "DisplayProbe()")
+end
+
 function (transformation::NoDerivative)(point)
     transformation.evaluations[] += 1
     return SVector(point[1] + point[1]^2, point[2] + point[2] * point[3], point[3])
@@ -83,6 +94,33 @@ end
             expected_matrix(linear, offset),
         )
         @test probe.evaluations[] == 1
+    end
+
+    @testset "sequential maps keep their original evaluation order" begin
+        seq = PlantGeom.SequentialTransformation
+        outer = PlantGeom.Translation(SVector(1.1, -3.2, 0.7))
+        inner = PlantGeom.AffineMap([1.3 0.2 0.0; 0.0 0.5 -0.3; 0.4 0.0 0.7], offset)
+        t = seq(outer, inner)
+        origin = t(zeros(SVector{3,Float64}))
+        basis = (SVector(1., 0., 0.), SVector(0., 1., 0.), SVector(0., 0., 1.))
+        linear = hcat((t(v) - origin for v in basis)...)
+        @test isequal(PlantGeom.transformation_matrix4(t), expected_matrix(linear, origin))
+        @test isequal(PlantGeom.get_transformation_matrix(t; coordinate_scale=100.0),
+                      expected_matrix(linear, 100.0 * origin))
+
+        probe = fixtures.DisplayProbe(Ref(0))
+        nonlinear = fixtures.NoDerivative(Ref(0))
+        nested = seq(probe, seq(PlantGeom.Translation(offset), nonlinear))
+        @test isequal(PlantGeom.transformation_matrix4(nested),
+                      expected_matrix(Diagonal([2.0, 1.0, 1.0]), offset))
+        @test nonlinear.evaluations[] == 4
+        @test probe.displays[] == 0
+
+        # CoordinateTransformations' own composition has a valid derivative.
+        far = SVector(2.0^54, -2.0^54, 2.0^54)
+        composed = PlantGeom.ComposedTransformation(PlantGeom.Translation(far), inner)
+        @test isequal(PlantGeom.transformation_matrix4(composed),
+                      expected_matrix(inner.linear, far + offset))
     end
 
     @testset "unusable derivatives retain the basis-vector fallback" begin
