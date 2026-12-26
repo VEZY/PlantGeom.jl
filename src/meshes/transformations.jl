@@ -453,6 +453,10 @@ end
 
 (t::SequentialTransformation)(x) = t.outer(t.inner(x))
 
+# This wrapper has no derivative. Go straight to the basis-vector fallback
+# to preserve sequential rounding without formatting an exception per organ.
+_matrix_derivative(::SequentialTransformation, origin) = nothing
+
 @inline function _compose_transformation(outer::Transformation, inner::Transformation)
     if outer isa IdentityTransformation
         return inner

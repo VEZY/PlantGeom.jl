@@ -194,11 +194,8 @@ function apply_point_map_to_mesh(point_map, params, mesh)
     _mesh(transformed_vertices, _faces_after_map(point_map, mesh))
 end
 
-function transformation_matrix4(transformation::Transformation)
-    origin = SVector{3,Float64}(0.0, 0.0, 0.0)
-    p0 = _svec3(transformation(origin))
-
-    linear = try
+function _matrix_derivative(transformation::Transformation, origin)
+    try
         derivative = CoordinateTransformations.transform_deriv(transformation, origin)
         # Identity and translation derivatives are dimensionless `I`. Supplying
         # the dimension avoids throwing before the basis-vector fallback.
@@ -207,7 +204,12 @@ function transformation_matrix4(transformation::Transformation)
     catch
         nothing
     end
+end
 
+function transformation_matrix4(transformation::Transformation)
+    origin = SVector{3,Float64}(0.0, 0.0, 0.0)
+    p0 = _svec3(transformation(origin))
+    linear = _matrix_derivative(transformation, origin)
     if linear === nothing || size(linear) != (3, 3) || any(x -> !isfinite(x), linear)
         px = _svec3(transformation(SVector{3,Float64}(1.0, 0.0, 0.0)))
         py = _svec3(transformation(SVector{3,Float64}(0.0, 1.0, 0.0)))
