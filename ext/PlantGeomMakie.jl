@@ -19,6 +19,7 @@ import Unitful
 include("makie_recipes/opf_recipe.jl")
 include("makie_recipes/RefMeshes_recipes.jl")
 include("makie_recipes/opf/meshes_to_makie.jl")
+include("makie_recipes/opf/ground.jl")
 include("makie_recipes/opf/plot_opf.jl")
 include("makie_recipes/opf/scene_mesh.jl")
 include("makie_recipes/mtg_tree_recipe.jl")

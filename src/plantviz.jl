@@ -1,5 +1,6 @@
 """
     plantviz(mtg::MultiScaleTreeGraph.Node; kwargs...)
+    plantviz(scene::SceneGeometry; kwargs...)
     plantviz!(mtg::MultiScaleTreeGraph.Node; kwargs...)
 
 Vizualise the 3D geometry of an MTG (usually read from an OPF). This function search for
@@ -23,6 +24,11 @@ reference meshes and the associated transformation matrix.
     - `show_scene_boundary=false`: Draw the pure OPS `scene_dimensions` outline
       without adding geometry or a plotting cache to the MTG. See
       [`scene_boundary_mesh`](@ref).
+    - `ground=false`: By default, draw existing geometry without projected
+      shadows. Pass `ground=:auto` (or `true`) to project the visible plant
+      triangles onto horizontal [`add_ground!`](@ref) cells at their own
+      elevations. If the MTG has no such cells, render a temporary plane
+      at z = 0. This option bypasses the MTG plot cache.
     
 # Examples
 

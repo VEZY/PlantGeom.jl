@@ -54,6 +54,7 @@ end
 const _SCENE_SOURCE_INSTANCE_ID_ATTRIBUTE = :_scene_source_instance_id
 const _SCENE_SOURCE_OWNERSHIP_ATTRIBUTE = :_scene_source_ownership
 const _SCENE_SOURCE_OWNER_RESOLVER_ATTRIBUTE = :_scene_source_owner_resolver
+const _SCENE_GROUND_ATTRIBUTE = :_scene_ground
 
 """
     SceneNodeData
@@ -1611,6 +1612,11 @@ parent and can be added more than once with different IDs or positions.
 add_plant!(builder::SceneBuilder, plant; group::AbstractString, id::Integer, kwargs...) =
     add_object!(builder, plant; group=group, id=id, kwargs...)
 
+# A scene object's group, type and id are user-defined and can coincide with
+# those of a ground tile. Only add_ground! assigns this private in-memory role.
+@inline _is_ground_node(node) =
+    haskey(node, _SCENE_GROUND_ATTRIBUTE) && node[_SCENE_GROUND_ATTRIBUTE] === true
+
 function _add_ground_nodes!(
     mtg,
     bounds::NTuple{4,Float64};
@@ -1656,6 +1662,7 @@ function _add_ground_nodes!(
         for (k, v) in kwargs
             attrs[Symbol(k)] = v
         end
+        attrs[_SCENE_GROUND_ATTRIBUTE] = true
         MultiScaleTreeGraph.Node(
             nid,
             mtg,
@@ -1694,6 +1701,10 @@ By default, the ground extent comes from the scene domain:
 
 Pass `xy_bounds=(xmin, ymin, xmax, ymax)` to override that extent. The `z`
 keyword sets the elevation of all ground vertices.
+
+`plantviz` can identify these cells as shadow receivers with `ground=:auto`,
+including cells with custom group names, types or ids. This role is private
+scene metadata and is omitted from OPF exports.
 
 When called inside a `make_scene do builder ... end` block, this method mutates
 the builder and returns it. When called on an already prepared `SceneGeometry`,
