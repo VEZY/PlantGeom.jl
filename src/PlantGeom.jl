@@ -11,6 +11,7 @@ import CoordinateTransformations: compose, ∘, recenter
 import GeometryBasics
 import Rotations: Rotation, RotX, RotY, RotZ
 import Rotations: AngleAxis, RotMatrix
+import Rotations: RotYZ, RotZY, RotZYX
 import Unitful
 import Unitful: @u_str
 import Tables
@@ -42,6 +43,8 @@ include("geometry/types.jl")
 include("geometry/pointmaps.jl")
 include("geometry/materialize.jl")
 include("geometry/metadata.jl")
+include("geometry/section_moments.jl")
+include("geometry/axis_bending.jl")
 include("reconstruction/amap_reconstruction.jl")
 include("reconstruction/prototypes.jl")
 include("reconstruction/conventions.jl")
@@ -117,6 +120,7 @@ export RationalBezierCurve, lamina_midrib, lamina_mesh, lamina_refmesh
 export compose_point_maps
 export with_point_map_frame
 export final_angle, local_flexion, calculate_segment_angles, update_segment_angles!, BiomechanicalBendingTransform
+export bend_axis
 export extrusion_make_path, extrusion_make_spline, extrusion_make_interpolation, extrusion_make_curve
 export lathe_gen_mesh, lathe_gen_refmesh, lathe_mesh, lathe_refmesh
 export circle_section_profile, leaflet_midrib_profile
