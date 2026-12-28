@@ -38,6 +38,33 @@ plantviz(mtg)
 
 Note that the plot is interactive. This is because we use `WGLMakie` as a plotting backend. You can also use `GLMakie` for better performance, or `CairoMakie` if you want a fast, non-interactive plot.
 
+## Ground and shadows
+
+Use `ground=:auto` to see a directional shadow. On a plant with no ground
+cells this adds a neutral plane at z = 0 for display only. It leaves the
+camera bounds unchanged. If you already used [`add_ground!`](@ref), pass
+the prepared scene or its MTG to `plantviz`. For example, with the MTG above,
+
+```julia
+scene = prepare_scene(mtg)
+add_ground!(scene; xy_bounds=(-2., -2., 2., 2.), nx=3, ny=4, z=-0.1)
+plantviz(scene; ground=:auto)
+```
+
+The preview uses the existing ground at its own elevation. It subdivides
+the displayed triangles to capture a shadow even within a single large
+tile. Colours and transparency come from the original mesh. Filtering out
+ground cells hides them, and ground cells never cast shadows themselves.
+The default `ground=false` keeps existing cells visible with ordinary
+lighting. `ground=true` is an alias for `:auto`.
+
+The projection uses a fixed light direction and a coverage mask. It is
+intended for inspection, with no change to scene area, radiation calculations
+or exported geometry. The receiver marker belongs to the in-memory scene.
+Reloaded OPF surfaces and arbitrary flat meshes have no such marker.
+For picking on the refined mesh, `plot.render_face2node[]` gives the owning
+node of each displayed face. `plot.face2node[]` still describes the native mesh.
+
 ## Colors
 
 ```@setup 2

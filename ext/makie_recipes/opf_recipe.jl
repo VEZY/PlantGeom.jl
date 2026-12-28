@@ -29,16 +29,27 @@ Makie.@recipe PlantViz (mtg,) begin
     cache = true
     "Draw the OPS `scene_dimensions` as a pure outline overlay."
     show_scene_boundary = false
+    "With :auto or true, cast shadows onto add_ground! cells or a display-only floor."
+    ground = false
 end
 
 Makie.args_preferred_axis(mtg::MultiScaleTreeGraph.Node) = Makie.LScene
+Makie.args_preferred_axis(::PlantGeom.SceneGeometry) = Makie.LScene
+
+function Makie.convert_arguments(::Type{<:PlantViz}, scene::PlantGeom.SceneGeometry)
+    isnothing(scene.mtg) && throw(ArgumentError("plantviz requires an MTG-backed scene"))
+    return (scene.mtg,)
+end
 
 function Makie.plot!(plot::PlantViz{<:Tuple{MultiScaleTreeGraph.Node}})
     show_scene_boundary = Makie.to_value(plot[:show_scene_boundary])
+    ground = Makie.to_value(plot[:ground])
+    ground === false || ground === true || ground === :auto ||
+        throw(ArgumentError("ground must be false, :auto or true"))
     plot_opf(
         plot,
         :mtg;
-        cache=show_scene_boundary ? false : Makie.to_value(plot[:cache]),
+        cache=show_scene_boundary || ground !== false ? false : Makie.to_value(plot[:cache]),
     )
     if show_scene_boundary
         mesh = PlantGeom.scene_boundary_mesh(Makie.to_value(plot[:mtg]))

@@ -105,7 +105,13 @@ function plot_opf_merged(plot, mtg_name, cache=true)
         return meshes_to_makie(mesh)
     end
 
-    Makie.mesh!(plot, Makie.Attributes(plot), plot[:vertices], plot[:faces], color=plot[:vertex_colors], colormap=plot[:colormap_resolved], colorrange=plot[:colorrange_resolved])
+    if Makie.to_value(plot[:ground]) === false
+        Makie.mesh!(plot, Makie.Attributes(plot), plot[:vertices], plot[:faces],
+            color=plot[:vertex_colors], colormap=plot[:colormap_resolved],
+            colorrange=plot[:colorrange_resolved])
+    else
+        plot_ground_shadows!(plot, mtg_name)
+    end
 
     return plot
 end
