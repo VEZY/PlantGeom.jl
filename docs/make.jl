@@ -55,6 +55,7 @@ makedocs(;
                 "Organ library" => "geometry/organ_library.md",
                 "Reference Meshes" => "geometry/refmesh.md",
                 "Procedural / Extrusion Geometry" => "geometry/procedural_geometry.md",
+                "Axis Bending and Torsion" => "geometry/axis_bending.md",
                 "Prototype Mesh API" => "geometry/prototype_mesh_api.md",
                 "Merging Meshes" => "geometry/merging_geometry.md",
             ],
