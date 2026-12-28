@@ -12,11 +12,12 @@ need a `PlantGeom.` prefix. In particular, the shape coefficients on
     - **Time:** 20 minutes
     - **Output:** Parametric/extruded organ geometry and low-level control (Level 3 concept page)
 
-PlantGeom supports two complementary geometry workflows:
+PlantGeom supports several complementary geometry workflows:
 
 - shared geometry with `RefMesh` + `Geometry(ref_mesh=..., transformation=...)`
 - shared geometry with per-node shape deformation via `PointMappedGeometry`
 - per-node procedural geometry with `ExtrudedTubeGeometry` and extrusion helpers
+- groups of individual tubes, curved blades and ellipsoids with `OrganMeshBuilder`
 
 If you already know the `RefMesh` workflow, this page is the extrusion counterpart.
 
@@ -50,6 +51,82 @@ Use procedural extrusion when:
 - each axis/organ needs its own path or profile
 - geometry is easier to define from centerlines and section evolution
 - you want to build geometry directly from node parameters
+
+## Assemble an organ from measured dimensions
+
+Use [`OrganMeshBuilder`](@ref) to construct surfaces in one coordinate system.
+For example, build a shoot with one leaf and two fruits. These illustrative
+measurements are in centimetres. The insertion points are explicit. No growth
+model, photograph, or external mesh is needed.
+
+```@example procgeom
+using PlantGeom
+
+stalk = OrganMeshBuilder()
+leaf = OrganMeshBuilder()
+fruit = OrganMeshBuilder()
+
+base = (0, 0, 0)
+node = (0, 0, 6)
+insertion = (2, 0, 7)
+add_tube!(stalk, base, node, 0.19, 0.13)
+add_tube!(stalk, node, insertion, 0.09, 0.06)
+
+rib = add_lamina!(leaf, insertion, 0.0, deg2rad(28), 10.0, 4.0;
+                   form=:oval, drop=deg2rad(82), roll=deg2rad(18))
+add_tube!(stalk, rib, range(0.06, 0.01; length=length(rib)))
+
+for s in (-1, 1)
+    tip = (-1.0, 0.8s, 5.2)
+    add_tube!(stalk, node, tip, 0.055, 0.04)
+    add_ellipsoid!(fruit, (-1.0, 0.8s, 4.3), (0, 0, 1), 1.8, 0.55)
+end
+leaf_ref = RefMesh("blade", to_geometrybasics(leaf))
+nothing # hide
+```
+
+The blade returns its actual midrib polyline. Use those points to attach a
+vein even when bend and twist vary. Each surface has its own vertices and
+triangles. A builder combines them without computing a solid union.
+Keep parts requiring different materials in separate builders. The mesh
+returned by [`to_geometrybasics`](@ref) is a snapshot, ready to plot or
+wrap as a [reference mesh](refmesh.md).
+
+```@example procgeom
+using CairoMakie
+
+fig = Figure(size=(680, 420))
+ax = Axis3(fig[1, 1]; aspect=:data, azimuth=-1.05, elevation=0.52, yticks=-2:2:2,
+           xlabel="x (cm)", ylabel="y (cm)", zlabel="z (cm)")
+mesh!(ax, to_geometrybasics(stalk); color=:olivedrab)
+mesh!(ax, leaf_ref.mesh; color=:forestgreen)
+mesh!(ax, to_geometrybasics(fruit); color=:tomato)
+fig
+```
+
+### Fit a different outline
+
+[`add_lamina!`](@ref) accepts a function of distance along the midrib,
+expressed as a fraction of its length. Supply relative widths from measurements
+or a smooth curve. The samples are rescaled to the requested maximum width.
+Here three relative widths define a piecewise linear outline with its widest
+section at 30% of the length.
+
+```@example procgeom
+outline(t) = t <= 0.3 ? 0.2 + 0.8 * t / 0.3 : (1 - t) / 0.7
+blade = OrganMeshBuilder()
+path = add_lamina!(blade, (0, 0, 0), 0.0, 0.0, 10.0, 2.0;
+                   form=outline, steps=30, drop=0, wave=0, camber=0)
+length(path)
+```
+
+Angles in these builders are radians. Azimuth runs from +x towards +y,
+and positive elevation points up. The blade length follows its polyline.
+[`add_tube!`](@ref) takes absolute radii. For custom sections, caps or
+control over the moving frame, use the extrusion tools below.
+[`add_ellipsoid!`](@ref) accepts the full axial length and equatorial radius.
+These are geometric operations. The caller decides when a leaf appears,
+where a flower sits and how each dimension changes with age.
 
 ## Face Orientation and Normals
 

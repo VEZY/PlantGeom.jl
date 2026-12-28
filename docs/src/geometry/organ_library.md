@@ -37,6 +37,10 @@ A **reference mesh** is a snapshot you can plot or export. A **prototype**
 is the rule PlantGeom uses to build geometry on each node of a multiscale
 tree graph (MTG). A single prototype can serve many leaves.
 
+To combine your own stem, leaf, vein and fruits, follow the
+[organ assembly example](procedural_geometry.md#Assemble-an-organ-from-measured-dimensions).
+It also shows how to supply an outline measured along a midrib.
+
 In the gallery, **Behavior** lists the choices supported by the selected
 shape. **Copy Julia**, **Save OBJ** and **Save GLB** follow the current static pose.
 **Wind** adds motion in a WebGL 2 vertex shader. The base stays attached
