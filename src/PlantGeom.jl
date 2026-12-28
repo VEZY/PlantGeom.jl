@@ -63,6 +63,7 @@ include("meshes/summary_coordinates.jl")
 include("meshes/transformations.jl")
 include("meshes/extrusion.jl")
 include("organs/mesh_builder.jl")
+include("organs/lamina_metrics.jl")
 include("organs/smb.jl")
 include("organs/leaves.jl")
 include("organs/compound.jl")
@@ -113,6 +114,7 @@ export transform_mesh!
 export pose, scale3, rotate_x, rotate_y, rotate_z
 export extrude_profile_mesh, extrude_profile_refmesh, extrude_tube_mesh
 export OrganMeshBuilder, add_tube!, add_ellipsoid!, add_lamina!
+export lamina_metrics
 export ExtrudedTubeGeometry
 export PointMappedGeometry, OrientedPointMap
 export RationalBezierCurve, lamina_midrib, lamina_mesh, lamina_refmesh

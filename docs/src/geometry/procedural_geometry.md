@@ -120,6 +120,21 @@ path = add_lamina!(blade, (0, 0, 0), 0.0, 0.0, 10.0, 2.0;
 length(path)
 ```
 
+Measure the one-sided surface and midrib on this blade before adding any
+tubes or other surfaces. The default four intervals per half blade produce
+nine points per section. For example, take the distal 35% of the blade.
+
+```@example procgeom
+mesh = to_geometrybasics(blade)
+distal = lamina_metrics(mesh; samples_per_section=9, interval=(0.65, 1.0))
+@assert distal.midrib_length ≈ 3.5
+distal
+```
+
+The interval refers to the mesh you supply. If the blade was already
+constructed from the exposed tip, measure the entire strip to obtain its
+visible length. Subtracting the enclosing sheath again would count it twice.
+
 Angles in these builders are radians. Azimuth runs from +x towards +y,
 and positive elevation points up. The blade length follows its polyline.
 [`add_tube!`](@ref) takes absolute radii. For custom sections, caps or
