@@ -1,3 +1,11 @@
+# PlantGeom 0.21.4
+
+- Build compound organ meshes with `OrganMeshBuilder`, `add_tube!`, `add_ellipsoid!` and `add_lamina!`. Use `lamina_metrics` to measure midrib length and one-sided area over all or part of a blade. [#195](https://github.com/VEZY/PlantGeom.jl/pull/195)
+- Compute bending and torsion along a loaded plant axis with `bend_axis`. Use the default `mode=:balanced` for bilateral loads or `mode=:vpalm` to reproduce the original VPalm calculation. [#193](https://github.com/VEZY/PlantGeom.jl/pull/193)
+- Preview shadows with `plantviz(scene; ground=:auto)` on existing horizontal ground cells or a temporary floor. The preview leaves the simulation geometry unchanged. [#194](https://github.com/VEZY/PlantGeom.jl/pull/194)
+
+[Full changelog](https://github.com/VEZY/PlantGeom.jl/compare/v0.21.3...v0.21.4)
+
 # PlantGeom 0.21.3
 
 - Assemble scenes faster by writing transformed vertices and triangles directly into the scene mesh. Individual organ meshes remain available through `refmesh_to_mesh`.
