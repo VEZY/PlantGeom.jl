@@ -25,6 +25,23 @@ PlantGeom includes 908 drawings from the AMAPSim symbol library, AMAP (CIRAD),
 under [CC BY 4.0](data/AMAPSim-LICENSE.md). The code and procedural examples
 use the [MIT licence](LICENSE).
 
+## Build a custom leaf
+
+Supply a single system of length units and angles in radians. The curve
+returned by `add_lamina!` gives the centerline for a vein of decreasing radius.
+
+```julia
+using PlantGeom
+
+organ = OrganMeshBuilder()
+rib = add_lamina!(organ, (0, 0, 0), 0.0, deg2rad(28), 10.0, 4.0; drop=deg2rad(82))
+add_tube!(organ, rib, range(0.06, 0.01; length=length(rib)))
+leaf = RefMesh("leaf", to_geometrybasics(organ))
+```
+
+See the [assembly example](docs/src/geometry/procedural_geometry.md#assemble-an-organ-from-measured-dimensions)
+for a custom outline, a petiole, two fruits and a 3D plot.
+
 ## Introduction
 
 The package is designed around [MultiScaleTreeGraph](https://github.com/VEZY/MultiScaleTreeGraph.jl) that serves as the basic structure for the plant topology and attributes.
