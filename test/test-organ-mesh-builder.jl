@@ -81,6 +81,73 @@ end
     @test all(isfinite, Iterators.flatten(ref.normals))
 end
 
+@testset "One-sided lamina area and unchanged nominal width" begin
+    base = (1, 2, 3)
+    for (steps, across) in ((6, 1), (18, 4)), scale in (0.01, 1.0),
+        form in (:oval, :point, :elliptic, :grass, t -> 1 - t^2)
+        b = OrganMeshBuilder()
+        add_tube!(b, (0, 0, 0), base, 0.1, 0.05)
+        points, faces = copy(b.points), copy(b.faces)
+        len, width = 12scale, 4scale
+        args = (base, 0.3, -0.5, len, width)
+        kwargs = (; form, steps, across, drop=0.8, sweep=0.2, roll=-0.3, wave=0.0)
+        rib = add_lamina!(OrganMeshBuilder(), args...; kwargs...)
+        target = 0.66 * len * width
+        @test add_lamina!(b, args...; kwargs..., target_area=target) == rib
+        @test b.points[1:length(points)] == points
+        @test b.faces[1:length(faces)] == faces
+        chord = 2across + 1
+        added = b.points[length(points)+1:end]
+        @test added[across+1:chord:end] == rib
+        @test maximum(norm, added[1:chord:end] - added[chord:chord:end]) ≈ width
+        mesh = to_geometrybasics(b)
+        area = sum(GB.faces(mesh)[length(faces)+1:end]) do face
+            a, p, q = triangle(mesh, face)
+            norm(cross(p - a, q - a)) / 2
+        end
+        @test area ≈ target rtol=1e-8
+    end
+end
+
+@testset "Target area limits and rollback" begin
+    b = OrganMeshBuilder()
+    a = (0, 0, 0)
+    add_lamina!(b, a, 0, 0, 12, 4; wave=0.06, phase=1.2, target_area=32)
+    mesh = to_geometrybasics(b)
+    area = sum(GB.faces(mesh)) do face
+        x, y, z = triangle(mesh, face)
+        norm(cross(y - x, z - x)) / 2
+    end
+    @test area ≈ 32 rtol=1e-8
+    for target_area in (0, -1, NaN, Inf, true, :invalid, 0.1, 96.0)
+        @test_throws ArgumentError add_lamina!(b, a, 0, 0, 12, 4; target_area)
+        @test b.points == GB.coordinates(mesh)
+        @test b.faces == GB.faces(mesh)
+    end
+    # A rectangular strip has no adjustable widths.
+    kwargs = (; form=t -> 1, drop=0, wave=0, camber=0)
+    @test_throws ArgumentError add_lamina!(b, a, 0, 0, 12, 4; kwargs..., target_area=32)
+    @test b.points == GB.coordinates(mesh)
+    @test b.faces == GB.faces(mesh)
+    plain = OrganMeshBuilder()
+    fitted = OrganMeshBuilder()
+    add_lamina!(plain, a, 0, 0, 12, 4; kwargs..., target_area=nothing)
+    add_lamina!(fitted, a, 0, 0, 12, 4; kwargs..., target_area=48)
+    @test plain.points == fitted.points && plain.faces == fitted.faces
+
+    # Flat profile [f, 0.5, 1, 0.5, f]. Both limiting profiles are attainable.
+    for q in (-1, 1)
+        edge = OrganMeshBuilder()
+        f = 0.005
+        w = 0.5 + q * (0.5 - f) * 0.5 / (1 - f)
+        target_area = 48 * (1 + 2w + f) / 4
+        add_lamina!(edge, a, 0, 0, 12, 4; form=t -> 1 - abs(2t - 1), steps=4,
+                    across=1, drop=0, wave=0, camber=0, target_area)
+        widths = norm.(edge.points[1:3:end] - edge.points[3:3:end])
+        @test widths ≈ 4 .* [f, w, 1, w, f]
+    end
+end
+
 @testset "Bad input cannot partially append an organ" begin
     b = OrganMeshBuilder()
     a, d = (0, 0, 0), (0, 0, 2)
