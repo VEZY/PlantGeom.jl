@@ -162,10 +162,61 @@ function _organ_outline(form::Symbol, t)
 end
 _organ_outline(form, t) = Float64(form(t))
 
+const _LAMINA_FLOOR = 0.005
+
+function _lamina_area(m, first_face)
+    twice = 0.0
+    @inbounds for i in first_face:length(m.faces)
+        f = m.faces[i]
+        a, b, c = m.points[f[1]], m.points[f[2]], m.points[f[3]]
+        twice += norm(cross(b - a, c - a))
+    end
+    return twice / 2
+end
+
+# Adjust relative widths w to w + q*(w-floor)*(1-w)/(1-floor).
+# For |q| <= 1 this is monotone in w and fixes both the floor and the maximum.
+function _fit_lamina_area!(m, rib, widths, peak, chord, first_point, first_face, target)
+    area = _lamina_area(m, first_face)
+    abs(area - target) <= 1e-8 * target && return
+    # Trapezoidal integration gives the exact slope for a flat blade. Reuse
+    # the outline buffer for fractional changes at each midrib station.
+    mass = slope = 0.0
+    for i in eachindex(widths)
+        w = max(_LAMINA_FLOOR, widths[i] / peak)
+        weight = (w - _LAMINA_FLOOR) * (1 - w) / (1 - _LAMINA_FLOOR)
+        widths[i] = weight / w
+        factor = i == 1 || i == length(widths) ? 0.5 : 1.0
+        mass += factor * w
+        slope += factor * weight
+    end
+    q = 0.0
+    derivative = area * slope / mass
+    for _ in 1:8
+        isfinite(derivative) && derivative > 0 || break
+        next_q = clamp(q + (target - area) / derivative, -1.0, 1.0)
+        next_q == q && break
+        @inbounds for i in eachindex(rib)
+            b = widths[i]
+            iszero(b) && continue
+            scale = (next_q - q) * b / (1 + q * b)
+            start = first_point + (i - 1) * chord
+            for j in start:start+chord-1
+                m.points[j] += scale * (m.points[j] - rib[i])
+            end
+        end
+        updated = _lamina_area(m, first_face)
+        abs(updated - target) <= 1e-8 * target && return
+        derivative = (updated - area) / (next_q - q)
+        area, q = updated, next_q
+    end
+    throw(ArgumentError("Cannot reach target_area=$target with this sampled outline and width"))
+end
+
 """
     add_lamina!(builder, base, azimuth, elevation, len, width;
                 form=:oval, drop=1.0, roll=0.0, sweep=0.0, phase=0.0,
-                camber=-0.15, wave=0.05, steps=24, across=4)
+                camber=-0.15, wave=0.05, steps=24, across=4, target_area=nothing)
 
 Append a curved lamina and **return its sampled midrib**, from base to tip.
 Its polyline length is `len`. Azimuth starts at +x towards +y. Elevation is
@@ -179,14 +230,29 @@ relative arc length in [0, 1] returning nonnegative relative widths. The largest
 sampled width before folding is `width`. A 0.5% floor keeps the end strips
 triangulable. `steps` counts longitudinal intervals and `across` intervals
 per half blade. Textures, growth timing and material are left to the caller.
+
+Set `target_area` to a positive finite one-sided triangle area in squared
+length units to adjust the sampled outline without moving the midrib or
+changing its nominal maximum width. Relative widths `w` in `[f, 1]` with
+`f = 0.005` become `w + q * (w - f) * (1 - w) / (1 - f)` for a single
+`q` in `[-1, 1]`. If the target cannot be reached to relative tolerance
+`1e-8` in this range, an `ArgumentError` leaves the builder unchanged.
+Omit the keyword to keep the original outline.
 """
 function add_lamina!(m::OrganMeshBuilder, base, azimuth, elevation, len, width;
                      form=:oval, drop=1., roll=0., sweep=0., phase=0.,
-                     camber=-0.15, wave=0.05, steps::Integer=24, across::Integer=4)
+                     camber=-0.15, wave=0.05, steps::Integer=24, across::Integer=4,
+                     target_area=nothing)
     steps >= 2 || throw(ArgumentError("Use at least two longitudinal intervals"))
     across >= 1 || throw(ArgumentError("Use at least one interval per half blade"))
     _organ_dimension(len)
     _organ_dimension(width)
+    if !isnothing(target_area)
+        target_area isa Real && !(target_area isa Bool) ||
+            throw(ArgumentError("target_area must be a positive finite number"))
+        target_area = Float64(target_area)
+        _organ_dimension(target_area)
+    end
     all(isfinite, (azimuth, elevation, drop, roll, sweep, phase, camber, wave)) ||
         throw(ArgumentError("Lamina angles and shape coefficients must be finite"))
     p = _organ_vector(base)
@@ -197,6 +263,7 @@ function add_lamina!(m::OrganMeshBuilder, base, azimuth, elevation, len, width;
     normwidth > 0 || throw(ArgumentError("The sampled outline must include a positive width"))
     rib = sizehint!(_OrganVector[], steps + 1)
     chord = 2across + 1
+    npoints, nfaces = length(m.points), length(m.faces)
     for j in 0:steps
         t = j / steps
         a = azimuth + sweep * sinpi(t / 2)
@@ -210,7 +277,7 @@ function add_lamina!(m::OrganMeshBuilder, base, azimuth, elevation, len, width;
         side, upper = _organ_radial(a + pi / 2), _organ_dir(a, b + pi / 2)
         x = cos(angle) * side + sin(angle) * upper
         y = cos(angle) * upper - sin(angle) * side
-        half = width * 0.5 * max(0.005, widths[j + 1] / normwidth)
+        half = width * 0.5 * max(_LAMINA_FLOOR, widths[j + 1] / normwidth)
         for k in -across:across
             f = k / across
             bend = camber * (form === :grass ? 1 - t : 1.)
@@ -220,6 +287,15 @@ function add_lamina!(m::OrganMeshBuilder, base, azimuth, elevation, len, width;
             i = length(m.points)
             push!(m.faces, _OrganFace(i - chord - 1, i - 1, i - chord),
                   _OrganFace(i - chord, i - 1, i))
+        end
+    end
+    if !isnothing(target_area)
+        try
+            _fit_lamina_area!(m, rib, widths, normwidth, chord, npoints + 1, nfaces + 1, target_area)
+        catch
+            resize!(m.points, npoints)
+            resize!(m.faces, nfaces)
+            rethrow()
         end
     end
     return rib

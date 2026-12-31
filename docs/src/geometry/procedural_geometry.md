@@ -135,6 +135,29 @@ The interval refers to the mesh you supply. If the blade was already
 constructed from the exposed tip, measure the entire strip to obtain its
 visible length. Subtracting the enclosing sheath again would count it twice.
 
+### Preserve a measured area
+
+When length, maximum width and one-sided area are known, an approximate
+outline can give different areas at different mesh resolutions. Supply
+`target_area` in squared length units to adjust the intermediate widths
+while keeping the sampled midrib and peak width fixed.
+
+```@example procgeom
+for (steps, across) in ((6, 1), (18, 4))
+    lamina = OrganMeshBuilder()
+    add_lamina!(lamina, (0, 0, 0), 0.0, 0.2, 12.0, 4.0;
+                steps, across, form=:oval, target_area=32.0)
+    m = lamina_metrics(to_geometrybasics(lamina); samples_per_section=2across+1)
+    @assert isapprox(m.area, 32.0; rtol=1e-8)
+    @assert m.midrib_length ≈ 12.0
+end
+```
+
+Only the newly appended lamina contributes to the target. An incompatible
+area raises an error and leaves earlier surfaces intact. Check units,
+the outline and its sampling before changing a measured width. Omit
+`target_area` to preserve the original sampled outline.
+
 Angles in these builders are radians. Azimuth runs from +x towards +y,
 and positive elevation points up. The blade length follows its polyline.
 [`add_tube!`](@ref) takes absolute radii. For custom sections, caps or
