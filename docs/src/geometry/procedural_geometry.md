@@ -153,6 +153,11 @@ for (steps, across) in ((6, 1), (18, 4))
 end
 ```
 
+This option applies to blades built by `add_lamina!` with any built-in
+outline or a custom width function. It cannot reshape imported meshes.
+A rectangular strip with constant width has no intermediate widths to
+adjust, so only its original area is attainable.
+
 Only the newly appended lamina contributes to the target. An incompatible
 area raises an error and leaves earlier surfaces intact. Check units,
 the outline and its sampling before changing a measured width. Omit
