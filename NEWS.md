@@ -1,3 +1,9 @@
+# PlantGeom 0.21.5
+
+- Set the optional `target_area` keyword in `add_lamina!` to match a measured one-sided blade area in squared length units. The builder adjusts intermediate widths while preserving the midrib and nominal maximum width. This works with built-in and custom outlines when the requested area is attainable. Existing calls keep their original shape. [#197](https://github.com/VEZY/PlantGeom.jl/pull/197)
+
+[Full changelog](https://github.com/VEZY/PlantGeom.jl/compare/v0.21.4...v0.21.5)
+
 # PlantGeom 0.21.4
 
 - Build compound organ meshes with `OrganMeshBuilder`, `add_tube!`, `add_ellipsoid!` and `add_lamina!`. Use `lamina_metrics` to measure midrib length and one-sided area over all or part of a blade. [#195](https://github.com/VEZY/PlantGeom.jl/pull/195)
