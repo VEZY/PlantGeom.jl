@@ -59,6 +59,7 @@ end
 include("test-simplify_geometry.jl")
 include("test-extrusion-mesh.jl")
 include("test-axis-bending.jl")
+include("test-axis-equilibrium.jl")
 include("test-procedural-geometry.jl")
 include("test-normal-orientation.jl")
 include("test-manual-transform-helpers.jl")

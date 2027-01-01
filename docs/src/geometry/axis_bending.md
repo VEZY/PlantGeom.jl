@@ -11,6 +11,11 @@ supplies updated masses or dimensions, call the solver on that new
 **unloaded** geometry. Reusing the previous loaded shape as input would
 apply gravity again.
 
+For a forward axis in one vertical plane, call `bend_axis` directly.
+It recomputes the moment of every weight on the deformed shape until
+the whole axis is in static balance. For a drawing with a known path,
+skip the mechanics and use [profile extrusion](procedural_geometry.md).
+
 ## From measurements to a mesh
 
 The following example uses illustrative dimensions for an inclined axis.
@@ -31,7 +36,7 @@ beam = bend_axis(
     lever_arm=[0.10, 0.07], initial_twist=deg2rad(4),
     elastic_modulus=2.2e9, shear_modulus=6.8e7,
 )
-(beam.s[end], beam.points[end], rad2deg(beam.twist[end]), beam.clipped)
+(beam.s[end], beam.points[end], rad2deg(beam.twist[end]), beam.equilibrium.residual)
 ```
 
 The solution includes the base, so 100 points give 99 intervals. The
@@ -58,7 +63,29 @@ A placement transform applied afterwards should preserve the gravity
 direction. If the base tilts, first rotate the input stations into their
 world orientation.
 
-## Mechanics and conventions
+## Interpreting the physical calculation
+
+The axis starts at the clamp, then moves forward in the vertical plane
+defined by the origin and the station with the largest horizontal radius.
+Vertical intervals are allowed. The material can roll about the tangent.
+The model omits bending out of the plane and explicit warping.
+
+The default calculation evaluates the full load at each iteration.
+Forces and moments accumulate from the free end. Each model interval
+is split at the measured stations to preserve the input mass. At every
+cut, the weights farther along the axis act with their current horizontal
+lever arms. Two-point Gauss quadrature integrates bending and twist
+curvatures from the clamp. These rotations apply to the **unloaded**
+tangent and roll. Damping changes how quickly the shape moves towards
+the solution while the stopping criterion tests the undamped correction.
+
+Inspect `beam.equilibrium.residual` for the maximum absolute angular
+residual in radians, and `beam.equilibrium.iterations` for the number of
+evaluations. A failure to reach `tolerance` within `maxiter` iterations
+throws an error. Check units, initial geometry and section sizes before
+increasing the iteration budget. A small residual establishes balance
+on the chosen grid. Refine `npoints` separately to check spatial resolution.
+Convergence alone cannot establish biological validity or uniqueness.
 
 The solver adapts the complete
 [VPalm bending kernel](https://github.com/PalmStudio/XPalm.jl/tree/101d03b2869d03cd205324eb4a09c800fdee0212/src/vpalm/biomechanics/complete)
@@ -66,51 +93,51 @@ from XPalm.jl under the MIT license. It uses numerical cross-section
 moments from triangular, rectangular, inverted triangular, elliptical and
 circular sections (codes 1 through 5). The circle diameter is the smaller
 input dimension. The orientation-dependent second moment of area is updated
-at each equal increment of weight. The polar moment is the sum of the two
+at each iteration. The polar moment is the sum of the two
 centroidal moments. Its use as the torsion constant is an approximation for
 noncircular sections.
 
-### Balanced distributed loads
+## Estimating interval masses
 
-The default `mode=:balanced` spreads each interval mass uniformly over
-its measured length. Every computational segment is split at intervening
-measurement stations when integrating loads. For interval length `L`,
-elevation `e`, mid-piece roll `a`, lateral offset `r` and gravity increment
-`g`, the transverse force per metre and axial couple per metre are
+If you have cross-sections and a fresh tissue density estimate, use
+[`axis_interval_volumes`](@ref) to construct the axial loads.
 
-```math
-q = (m + m_L + m_R) g \cos(e) / L, \qquad
-t = (m_L - m_R) g r \cos(e) \cos(a) / L.
+```@example axis_bending
+stations = [(0.35, 0., 0.35), (0.7, 0., 0.7)]
+sizes = (; sections=[2,4], width=[0.036,0.013], height=[0.023,0.012])
+volumes = axis_interval_volumes(stations; sizes...)
+trial = bend_axis(stations; sizes..., mass=800 .* volumes,
+                  elastic_modulus=2e9, shear_modulus=7e7)
+trial.equilibrium
 ```
 
-Here positive torque is assigned to the left load. Equal loads give zero
-additional torque and leave the prescribed material twist in place.
-Shear, bending moment and internal torque accumulate from a free tip.
-Two-point Gauss quadrature integrates the bending and twisting curvatures
-`M/(E I)` and `T/(G J)` on each piece. Incremental rotations start at zero
-at the base. Segment lengths are restored after each deformation.
+The example density is illustrative. The volume uses trapezoidal
+integration of the same cross-sectional areas as the bending model.
+The interval from the clamp to the first station uses the first area.
+Supply lateral masses separately. Account for applied loads separately
+when estimating tissue density from a mass measurement.
 
-For a horizontal axis with uniform twist loading `t` and constant `G J`,
-the one-step small-deflection solution is
-`twist(s) = t * (L*s - s^2/2) / (G*J)`. The tests check this result and
-invariance to splitting a uniform load into unequal input intervals.
+## Reproducing earlier calculations
 
-### Historical VPalm comparison
+The numerical default has changed. Recheck fitted stiffness and load
+parameters before comparing with earlier shapes. Increasing the number
+of load steps in an incremental calculation leaves previously applied
+weights at their former moment arms.
 
-Select `mode=:vpalm` to reproduce the original numerical conventions.
-For direct comparison use the same local input frame and set `npoints`
-to one plus the rounded ratio of length to the original target step.
-The original solver interpolates the station load densities and the local
-interval couples and uses rectangular sums. The torque selects the left
-load at positive twist, the right at negative twist and neither at zero.
-It projects these weights with the first station-count segment directions.
-The original initial interpolation uses a negative azimuth for intervals
-after the first. These conventions are retained only in this mode.
+| Earlier call | Explicit reproduction |
+|---|---|
+| Former `mode=:gravity` with incremental loading | `mode=:gravity, solver=:incremental` |
+| Former default with segment-wise projection | `mode=:balanced` |
+| VPalm conventions from XPalm.jl revision 101d03b | `mode=:vpalm` |
 
-The numerical test compares all 100 samples of a rank-17 VPalm example
-before conversion to drawing segments. The raw tip twist in this example
-exceeds 90 degrees. Both modes apply `angle_limit` to individual increments.
-Inspect `beam.clipped` for the number of load steps that exceeded the cap.
-A clipped solution warrants a convergence check with more steps. Agreement
-with the historical example establishes numerical reproducibility. Field
-measurements are required to assess either convention as a biological model.
+These compatibility settings use `steps` increments and report capped
+rotations in `clipped`. The current default uses `clipped` only to report
+iteration updates shortened by the angular limit. Full-load equilibrium
+is independent of `steps`.
+
+With the mode omitted, an input path that turns back or leaves a single
+vertical plane triggers a warning and uses the legacy `:balanced`
+approximation. To reject such paths in a batch simulation, specify
+`mode=:gravity`. A request for equilibrium, a rest elevation function or
+nonzero centroid offsets also requires a forward planar path. The model
+never changes on failure to converge.

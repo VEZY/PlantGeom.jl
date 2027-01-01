@@ -1,3 +1,12 @@
+# Unreleased
+
+- `bend_axis` now solves static equilibrium under the complete gravitational
+  load on a forward planar path, including calls with `mode=:gravity`.
+  This changes predicted shapes. Recheck calibrations or use the
+  [compatibility settings](docs/src/geometry/axis_bending.md#reproducing-earlier-calculations)
+  to reproduce earlier predictions. Use `axis_interval_volumes` to estimate
+  axial mass from the same sections used for bending.
+
 # PlantGeom 0.21.5
 
 - Set the optional `target_area` keyword in `add_lamina!` to match a measured one-sided blade area in squared length units. The builder adjusts intermediate widths while preserving the midrib and nominal maximum width. This works with built-in and custom outlines when the requested area is attainable. Existing calls keep their original shape. [#197](https://github.com/VEZY/PlantGeom.jl/pull/197)
