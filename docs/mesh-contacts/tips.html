@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="@LANG@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@TITLE@ · PlantGeom.jl</title>
+<style>@CSS@</style>
+</head>
+<body class="@CLASS@">
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 34 31" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M3 27 9 10 31 3 26 21 3 27Z M3 27 31 3 M9 10 26 21 M5.9 18.5 20 6.5 28.5 12 14.5 24Z"/></svg>PlantGeom.jl</div>
+<h1>@TITLE@</h1>
+</header>
+<nav id="scenes"></nav>
+<section id="viewer">
+<div class="controls">
+<div id="views" class="buttons"></div>
+<div class="buttons" id="layers"></div>
+</div>
+<div class="panels">
+<div class="panel">
+<span class="tag" id="before"></span><canvas tabindex="0" id="left"></canvas>
+<div class="scale"><span></span><i></i></div>
+</div>
+<div class="panel">
+<span class="tag" id="after"></span><canvas tabindex="0" id="right"></canvas>
+<div id="zoom" class="buttons"></div>
+</div>
+</div>
+<div id="settings">
+<div class="setting">
+<div><label for="ratio"></label><output for="ratio"></output></div>
+<input id="ratio" type="range" min="0" step="1">
+<div class="ticks" aria-hidden="true"></div>
+</div>
+<div class="setting">
+<div><label for="angle"></label><output for="angle"></output></div>
+<input id="angle" type="range" min="0" step="1">
+<div class="ticks" aria-hidden="true"></div>
+</div>
+</div>
+<div id="legend" aria-live="polite"></div>
+</section>
+<div class="foot">
+<p id="caption"></p>
+<div id="tips"></div>
+</div>
+</main>
+<script type="application/json" id="data">@DATA@</script>
+<script>@JS@</script>
+</body>
+</html>
