@@ -37,6 +37,7 @@ makedocs(;
             ],
             "Plotting" => [
                 "3D Plotting with Makie.jl" => "getting_started/makie_3d.md",
+                "Botanical materials and Blender" => "getting_started/botanical_materials.md",
                 "Diagram with Makie.jl" => "plot_diagram/makie_diagram.md",
                 "Diagram with Plots.jl" => "plot_diagram/plots_diagram.md",
             ],

@@ -17,6 +17,7 @@ import UUIDs
 import Unitful
 
 include("makie_recipes/opf_recipe.jl")
+include("makie_recipes/botanical.jl")
 include("makie_recipes/RefMeshes_recipes.jl")
 include("makie_recipes/opf/meshes_to_makie.jl")
 include("makie_recipes/opf/ground.jl")

@@ -4,6 +4,7 @@ using MultiScaleTreeGraph
 
 # For 3D (OPF):
 import JSON
+import Zlib_jll
 import Tar
 import CoordinateTransformations
 import CoordinateTransformations: Transformation, IdentityTransformation, Translation, LinearMap, AffineMap, ComposedTransformation
@@ -87,6 +88,14 @@ include("colors/colors.jl")
 include("opf/mtg_recipe_helpers.jl")
 include("opf/diagram.jl")
 include("mesh_simplification.jl")
+include("materials/scans.jl")
+include("materials/textures.jl")
+include("materials/foliage.jl")
+include("materials/fruits.jl")
+include("materials/bark.jl")
+include("materials/uv.jl")
+include("materials/scene.jl")
+include("materials/glb.jl")
 include("deprecated.jl")
 
 # function viz2 end
@@ -129,6 +138,9 @@ export extrusion_make_path, extrusion_make_spline, extrusion_make_interpolation,
 export lathe_gen_mesh, lathe_gen_refmesh, lathe_mesh, lathe_refmesh
 export circle_section_profile, leaflet_midrib_profile
 export Material, Phong
+export BotanicalMaterial, BotanicalScan, BotanicalMesh, botanical_meshes, botanical_textures
+export leaf_material, fruit_material, cherry_material, bark_material, write_glb
+export leaf_presets, fruit_presets, bark_presets
 export RefMesh
 export mesh_catalogue, reference_mesh, organ_prototype
 export (==), names

@@ -29,6 +29,11 @@ reference meshes and the associated transformation matrix.
       triangles onto horizontal [`add_ground!`](@ref) cells at their own
       elevations. If the MTG has no such cells, render a temporary plane
       at z = 0. This option bypasses the MTG plot cache.
+    - `materials=nothing`: Set `:auto`, a botanical material or a function of
+      each node for a textured snapshot. See [`botanical_meshes`](@ref). You can
+      also plot its result directly. Leave `ground=false` for textured meshes.
+      Activate RayMakie for physical shading.
+    - `texture_resolution=512`: Width of the botanical texture maps.
     
 # Examples
 
