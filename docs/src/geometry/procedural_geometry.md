@@ -171,6 +171,9 @@ control over the moving frame, use the extrusion tools below.
 These are geometric operations. The caller decides when a leaf appears,
 where a flower sits and how each dimension changes with age.
 
+When neighbouring blades cross, use the [local bending example](mesh_contacts.md)
+to adjust a strip while keeping its base, midrib length and one-sided area.
+
 ## Face Orientation and Normals
 
 A flat `lamina_mesh` has its upper (adaxial) face toward local `+Z`. Closed

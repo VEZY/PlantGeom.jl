@@ -43,6 +43,8 @@ include("geometry/types.jl")
 include("geometry/pointmaps.jl")
 include("geometry/materialize.jl")
 include("geometry/metadata.jl")
+include("meshes/contacts.jl")
+include("meshes/contact_spheres.jl")
 include("geometry/section_moments.jl")
 include("geometry/torsion_constant.jl")
 include("geometry/axis_bending.jl")
@@ -68,6 +70,8 @@ include("meshes/transformations.jl")
 include("meshes/extrusion.jl")
 include("organs/mesh_builder.jl")
 include("organs/lamina_metrics.jl")
+include("organs/lamina_contacts.jl")
+include("meshes/avoidance.jl")
 include("organs/smb.jl")
 include("organs/leaves.jl")
 include("organs/compound.jl")
@@ -113,12 +117,14 @@ export compile_source_owner_map, source_owner_map_iscurrent
 export scene_length_unit, scene_area_unit
 export taper
 export refmesh_to_mesh, get_ref_meshes_color
+export mesh_contacts, MeshContactIndex, has_mesh_contact
+export OrganPivot, pivot_angles, avoid_collisions!, ContactSphere, contact_penalty
 export xmax, ymax, zmax, xmin, ymin, zmin
 export transform_mesh!
 export pose, scale3, rotate_x, rotate_y, rotate_z
 export extrude_profile_mesh, extrude_profile_refmesh, extrude_tube_mesh
 export OrganMeshBuilder, add_tube!, add_ellipsoid!, add_lamina!
-export lamina_metrics
+export lamina_metrics, relax_laminae!
 export ExtrudedTubeGeometry
 export PointMappedGeometry, OrientedPointMap
 export RationalBezierCurve, lamina_midrib, lamina_mesh, lamina_refmesh

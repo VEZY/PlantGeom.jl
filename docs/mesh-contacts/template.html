@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="@LANG@">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@TITLE@ · PlantGeom.jl</title>
+<style>@CSS@</style>
+</head>
+<body class="@CLASS@">
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 34 31" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"><path d="M3 27 9 10 31 3 26 21 3 27Z M3 27 31 3 M9 10 26 21 M5.9 18.5 20 6.5 28.5 12 14.5 24Z"/></svg>PlantGeom.jl</div>
+<h1>@TITLE@</h1>
+</header>
+<section id="settings">
+<div id="heading"><h2 id="scope"></h2><span id="intro"></span><button type="button" id="defaults"></button></div>
+<div id="sliders"></div>
+<p id="hint"></p>
+<div id="whole">
+<div id="stats" aria-live="polite"></div>
+<div id="plot"><svg id="cloud" viewBox="0 0 270 120" tabindex="0" role="group"></svg></div>
+</div>
+</section>
+<nav id="scenes"></nav>
+<section id="viewer">
+<div class="controls">
+<div id="views" class="buttons"></div>
+<div class="buttons" id="layers"></div>
+</div>
+<div class="panels">
+<div class="panel">
+<span class="tag" id="before"></span><canvas tabindex="0" id="left"></canvas>
+<div class="scale"><span></span><i></i></div>
+</div>
+<div class="panel">
+<span class="tag" id="after"></span><canvas tabindex="0" id="right"></canvas>
+<div id="zoom" class="buttons"></div>
+</div>
+</div>
+<div id="legend" aria-live="polite"></div>
+</section>
+<div class="foot">
+
+<div id="tips"></div>
+</div>
+</main>
+<script type="application/json" id="data">@SCENES@</script>
+<script>@JS@</script>
+</body>
+</html>
