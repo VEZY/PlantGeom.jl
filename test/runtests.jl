@@ -44,6 +44,13 @@ include("test-scene-direct.jl")
 include("test-scene-refresh.jl")
 include("test-source-owner-map.jl")
 include("test-scene-units.jl")
+include("test-botanical.jl")
+include("test-botanical-foliage.jl")
+include("test-botanical-fruits.jl")
+include("test-botanical-bark.jl")
+include("test-botanical-scans.jl")
+include("test-botanical-uv.jl")
+include("test-botanical-glb.jl")
 
 @testset "Makie recipes" begin
     include("test-makie-recipes.jl")

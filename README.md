@@ -42,6 +42,26 @@ leaf = RefMesh("leaf", to_geometrybasics(organ))
 See the [assembly example](docs/src/geometry/procedural_geometry.md#assemble-an-organ-from-measured-dimensions)
 for a custom outline, a petiole, two fruits and a 3D plot.
 
+## Botanical materials
+
+```julia
+using PlantGeom
+
+leaf = BotanicalMesh(1, lamina_mesh(0.13, 0.05), leaf_material(age=0.8))
+write_glb("leaf.glb", [leaf])
+
+skin = fruit_material(:blueberry; ripeness=0.8)
+fruit = BotanicalMesh(2, reference_mesh(:berry).mesh, skin)
+write_glb("fruit.glb", [fruit])
+```
+
+[Render a branch with RayMakie or open the GLB in Blender](docs/src/getting_started/botanical_materials.md).
+Explore `leaf_presets()`, `fruit_presets()` and `bark_presets()` or blend your
+own texture maps with a procedural surface using `BotanicalScan`. The Julia
+exporter embeds the textures and keeps the organ IDs.
+The [scan example](examples/botanical/scanned_surfaces.jl) shows both sides
+of a leaf at three ages and apple and mango skins at three stages of ripeness.
+
 ## Introduction
 
 The package is designed around [MultiScaleTreeGraph](https://github.com/VEZY/MultiScaleTreeGraph.jl) that serves as the basic structure for the plant topology and attributes.

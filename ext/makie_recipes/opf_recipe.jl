@@ -1,5 +1,9 @@
 # Implementing our own plot recipe for PlantViz (plantviz and plantviz!):
 Makie.@recipe PlantViz (mtg,) begin
+    "Use botanical materials with :auto, a material or a function of each node."
+    materials = nothing
+    "Width of the procedural texture maps in pixels."
+    texture_resolution = 512
     color = nothing
     "How to interpret attribute arrays: `:auto`, `:node`, or `:vertex`."
     color_mode = :auto
@@ -35,6 +39,7 @@ end
 
 Makie.args_preferred_axis(mtg::MultiScaleTreeGraph.Node) = Makie.LScene
 Makie.args_preferred_axis(::PlantGeom.SceneGeometry) = Makie.LScene
+Makie.args_preferred_axis(::AbstractVector{PlantGeom.BotanicalMesh}) = Makie.LScene
 
 function Makie.convert_arguments(::Type{<:PlantViz}, scene::PlantGeom.SceneGeometry)
     isnothing(scene.mtg) && throw(ArgumentError("plantviz requires an MTG-backed scene"))
@@ -46,11 +51,18 @@ function Makie.plot!(plot::PlantViz{<:Tuple{MultiScaleTreeGraph.Node}})
     ground = Makie.to_value(plot[:ground])
     ground === false || ground === true || ground === :auto ||
         throw(ArgumentError("ground must be false, :auto or true"))
-    plot_opf(
-        plot,
-        :mtg;
-        cache=show_scene_boundary || ground !== false ? false : Makie.to_value(plot[:cache]),
-    )
+    if isnothing(plot.materials[])
+        plot_opf(
+            plot,
+            :mtg;
+            cache=show_scene_boundary || ground !== false ? false : Makie.to_value(plot[:cache]),
+        )
+    else
+        parts = PlantGeom.botanical_meshes(plot.mtg[];
+            materials=plot.materials[], filter_fun=plot.filter_fun[],
+            symbol=plot.symbol[], scale=plot.scale[], link=plot.link[])
+        _plot_botanical!(plot, parts)
+    end
     if show_scene_boundary
         mesh = PlantGeom.scene_boundary_mesh(Makie.to_value(plot[:mtg]))
         points = Makie.Point3f.(GeometryBasics.coordinates(mesh))
